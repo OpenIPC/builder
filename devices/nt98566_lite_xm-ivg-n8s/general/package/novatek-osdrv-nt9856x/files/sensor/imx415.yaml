@@ -7,3 +7,4 @@ sensor:
   stream_height: 1440
   sensor_mode: 0
   lanes: 4
+  raw_frames: 3
