@@ -8,3 +8,4 @@ sensor:
   sensor_mode: 0
   lanes: 4
   raw_frames: 3
+  stop_regs: 0x3020=0x00 0x3021=0x00 0x3022=0x00
