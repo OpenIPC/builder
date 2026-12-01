@@ -22,7 +22,8 @@ fw_setenv wlandev ssv6020-gk7201v300-xm-g2-wr-v
 # drive, so no irCutPin is set: mx2208a's follower (S96mx2208a) moves the
 # filter when night_enabled changes. Pins from the vendor's LIBXMVIDEO.json: the
 # photoresistor on gpio50 ("IRStatusGpio", "bIRStatusReversed": 1), the IR
-# LEDs on gpio13 ("IRCtrlGpio"), the white light on gpio4.
+# LEDs on gpio13 ("IRCtrlGpio"), the white light on gpio4 (PWM1's pad,
+# "UsePWMNo": 1, switched here as a plain GPIO).
 cli -s .nightMode.lightMonitor true
 cli -s .nightMode.lightSensorPin 50
 cli -s .nightMode.lightSensorInvert true
