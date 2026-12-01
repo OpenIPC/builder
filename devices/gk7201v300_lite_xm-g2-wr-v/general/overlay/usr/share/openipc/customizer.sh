@@ -18,7 +18,26 @@ cli -s .isp.sensorConfig /etc/sensors/jxh63p_i2c_720p.ini
 # Wireless driver configuration (configured via Web UI / CLI by the user)
 fw_setenv wlandev ssv6020-gk7201v300-xm-g2-wr-v
 
-# IR-cut is not set: the vendor drives it through an MX2208A bridge
-# ("Ircut": {"mode": "mx2208a"}), and which pads reach it is not known yet.
+# Day/night. The IR-cut sits behind the MX2208A, not on GPIOs majestic can
+# drive, so no irCutPin is set: openipc-mx2208a's follower moves the filter
+# when night_enabled changes. Pins from the vendor's LIBXMVIDEO.json: the
+# photoresistor on gpio50 ("IRStatusGpio", "bIRStatusReversed": 1), the IR
+# LEDs on gpio13 ("IRCtrlGpio"), the white light on gpio4.
+cli -s .nightMode.lightMonitor true
+cli -s .nightMode.lightSensorPin 50
+cli -s .nightMode.lightSensorInvert true
+cli -s .nightMode.backlightPin 13
+cli -s .nightMode.whiteLightPin 4
+cli -s .nightMode.colorToGray true
+
+# Speaker amplifier ("AudioPowerCtrlGpio": GPIO8_4)
+cli -s .audio.enabled true
+cli -s .audio.speakerPin 68
+
+# Pan/tilt: the WebUI's pad calls gpio-motors, which openipc-mx2208a provides;
+# ptz_gpio only has to be set for the WebUI to offer it (the pins are in
+# /etc/mx2208a.conf).
+fw_setenv ptz_control gpio
+fw_setenv ptz_gpio mx2208a
 
 exit 0
