@@ -6,6 +6,28 @@ fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/n
 fw_setenv sensor os05a10
 fw_setenv wlandev rtl88x2cu-nt98566-reolink-566sd664m5mp
 
+# The lens drives zoom and focus; the MS32006 head beside it pans, tilts and
+# moves the IR-cut filter. Their boards are described in /etc/ms41908.conf and
+# /etc/ms32006.conf. The WebUI finds the PTZ backend through ptz_control.
+fw_setenv ptz_control ms41908
+cli -s .system.plugins true
+cli -s .ptz.enabled true
+cli -s .ptz.actuator ms41908
+cli -s .ptz.head ms32006
+
+# The sensor's 2592x1944 frame, cropped to 4:3 at 2560x1920
+cli -s .video0.size 2560x1920
+cli -s .video0.crop 16x12x2560x1920
+cli -s .video1.size 640x480
+
+cli -s .audio.enabled true
+cli -s .audio.outputEnabled true
+cli -s .audio.speakerPin 234
+cli -s .rtsp.backchannel true
+
+cli -s .nightMode.lightMonitor true
+cli -s .nightMode.backlightPin 134
+
 # The board has no crystal for the SoC's battery-backed RTC. It runs at about a
 # quarter of real time, so keep its driver from registering.
 fw_setenv extras initcall_blacklist=nvt_rtc_init
