@@ -1,0 +1,21 @@
+#!/bin/sh
+
+# XM G2-WR-V: the "SSV6158M" is an iComm SSV6020 (SDIO 5653:2060) on the
+# second SDHCI. The vendor's XmWlanDaemon powers it from GPIO1_0 (gpio8,
+# WlanParams "PowerGpio": [1, 0]) with an active level of 0: its power
+# reset writes 1, waits, and leaves the pin at 0. Hold the pin low before
+# the driver loads, and give the card time to enumerate.
+if [ "$1" = "ssv6020-gk7201v300-xm-g2-wr-v" ]; then
+	gpio clear 8
+	sleep 1
+	modprobe ssv6x5x stacfgpath=/etc/ssv6x5x-wifi.cfg || exit 1
+	i=0
+	while [ ! -e /sys/class/net/wlan0 ] && [ $i -lt 10 ]; do
+		sleep 1
+		i=$((i + 1))
+	done
+	[ -e /sys/class/net/wlan0 ]
+	exit $?
+fi
+
+exit 1
