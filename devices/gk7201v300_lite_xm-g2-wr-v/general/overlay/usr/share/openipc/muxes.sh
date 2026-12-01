@@ -2,7 +2,8 @@
 #
 # XM G2-WR-V pads, run by S30customizer at every boot, before S71spilcd and
 # S96mx2208a. The stock firmware muxes these at run time (XmDemux), so
-# nothing earlier has done it.
+# nothing earlier has done it. Not muxed here: the reset button, GPIO0_0
+# (gpio0, the UPDATE_MODE pad; the vendor's FrontBoard "ResetGpio": [0, 0]).
 #
 # Written whole, as the vendor's XMSERVICES_MGR.json "Gpios2Env" lists them
 # (function select in bits 3:0, drive strength above):

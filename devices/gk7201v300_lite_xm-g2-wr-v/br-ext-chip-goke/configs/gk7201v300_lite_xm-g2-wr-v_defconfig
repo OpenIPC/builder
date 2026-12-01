@@ -75,7 +75,8 @@ BR2_PACKAGE_SSV6020_OPENIPC=y
 # The 240x320 SPI TFT on the front
 BR2_PACKAGE_OPENIPC_SPILCD=y
 
-# Pan/tilt steppers and the IR-cut, both behind the MX2208A
-BR2_PACKAGE_OPENIPC_MX2208A=y
+# Pan/tilt steppers and the IR-cut, both behind the MX2208A: mx2208a comes
+# with the motors package; /usr/bin/gpio-motors links to it for the WebUI
+BR2_PACKAGE_MAJESTIC_WEBUI_PTZ=y
 BR2_PACKAGE_YAML_CLI=y
 BR2_ROOTFS_POST_IMAGE_SCRIPT="$(BR2_EXTERNAL_GENERAL_PATH)/scripts/post-image-split.sh"
