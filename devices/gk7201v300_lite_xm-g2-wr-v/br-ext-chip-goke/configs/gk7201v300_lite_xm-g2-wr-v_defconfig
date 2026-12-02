@@ -72,11 +72,14 @@ BR2_PACKAGE_VTUND_OPENIPC=y
 # (SDIO 5653:2060), on the second SDHCI (sdhci@10020000)
 BR2_PACKAGE_SSV6020_OPENIPC=y
 
-# The 240x320 SPI TFT on the front
+# The 240x320 SPI TFT on the front: the NV3030B table the reference unit
+# carries, linked as /etc/lcd_cfg.json
 BR2_PACKAGE_OPENIPC_SPILCD=y
+BR2_PACKAGE_OPENIPC_SPILCD_PANEL="gk7201v300-g2-wr-v-nv3030b"
 
-# Pan/tilt steppers and the IR-cut, both behind the MX2208A: mx2208a comes
-# with the motors package; /usr/bin/gpio-motors links to it for the WebUI
+# Pan/tilt steppers and the IR-cut, both behind the MX2208A: mx2208a from the
+# motors package; /usr/bin/gpio-motors links to it for the WebUI
+BR2_PACKAGE_MOTORS_MX2208A=y
 BR2_PACKAGE_MAJESTIC_WEBUI_PTZ=y
 BR2_PACKAGE_YAML_CLI=y
 BR2_ROOTFS_POST_IMAGE_SCRIPT="$(BR2_EXTERNAL_GENERAL_PATH)/scripts/post-image-split.sh"
