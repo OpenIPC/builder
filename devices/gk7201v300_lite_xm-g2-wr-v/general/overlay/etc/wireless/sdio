@@ -1,0 +1,53 @@
+#!/bin/sh
+
+# XM G2-WR-V: the "SSV6158M" is an iComm SSV6020 (SDIO 5653:2060) on the
+# second SDHCI (mmc1). The vendor's ssv6x5x.ko brings it up itself in
+# initWlan(), before it registers the driver, and OpenIPC's build of that
+# driver does none of it, so it is done here, in the vendor's order:
+#   - power: GPIO1_0 (gpio8) pad to GPIO (0x120c0000 = 0x1000), output,
+#     1 for 20 ms, then 0 (the radio is powered while the pin is low);
+#   - the SDIO1 pads, which nothing else muxes (XMSERVICES_MGR.json lists
+#     them as fixed for XmDemux, because the Wi-Fi driver owns them):
+#     CLK 0x112c0048 = 0x1a34, CMD 0x112c004c and DATA3..0
+#     0x112c0058..0x112c0064 = 0x1124;
+#   - bsp_sdio_rescan(1): mmc1 probed at boot with no pads and no card, so
+#     it is unbound and bound again, which probes it, and the card, anew.
+#     Once per boot only: each probe of the controller takes the next slot
+#     of the driver's three-entry mci_host[] table (boot takes 0 and 1) and
+#     remove never frees one, so a second rebind would write past it.
+if [ "$1" = "ssv6020-gk7201v300-xm-g2-wr-v" ]; then
+	devmem 0x120c0000 32 0x1000
+	gpio set 8
+	usleep 20000
+	gpio clear 8
+	usleep 40000
+
+	devmem 0x112c0048 32 0x1a34
+	for reg in 0x112c004c 0x112c0058 0x112c005c 0x112c0060 0x112c0064; do
+		devmem $reg 32 0x1124
+	done
+
+	drv=/sys/bus/platform/drivers/sdhci-xmedia
+	if ! grep -qs 5653 /sys/bus/sdio/devices/*/vendor && [ ! -e /tmp/mmc1-rebound ]; then
+		touch /tmp/mmc1-rebound
+		[ -e $drv/10020000.sdhci ] && echo 10020000.sdhci > $drv/unbind
+		echo 10020000.sdhci > $drv/bind
+	fi
+
+	i=0
+	while ! grep -qs 5653 /sys/bus/sdio/devices/*/vendor && [ $i -lt 10 ]; do
+		sleep 1
+		i=$((i + 1))
+	done
+
+	modprobe ssv6x5x stacfgpath=/etc/ssv6x5x-wifi.cfg || exit 1
+	i=0
+	while [ ! -e /sys/class/net/wlan0 ] && [ $i -lt 10 ]; do
+		sleep 1
+		i=$((i + 1))
+	done
+	[ -e /sys/class/net/wlan0 ]
+	exit $?
+fi
+
+exit 1
