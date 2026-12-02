@@ -7,9 +7,9 @@
 #
 fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/t23_lite_vstarcam-c8622-nor.tgz'
 #
-# AIC8800DC USB wifi
+# AIC8800DC USB wifi, brought up by the shared aic8800-generic wireless profile
 #
-fw_setenv wlandev aic8800-t23-vstarcam-c8622
+fw_setenv wlandev aic8800-generic
 #
 #
 # Set custom majestic settings
