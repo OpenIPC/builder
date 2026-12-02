@@ -81,5 +81,10 @@ BR2_PACKAGE_OPENIPC_SPILCD_PANEL="gk7201v300-g2-wr-v-nv3030b"
 # motors package; /usr/bin/gpio-motors links to it for the WebUI
 BR2_PACKAGE_MOTORS_MX2208A=y
 BR2_PACKAGE_MAJESTIC_WEBUI_PTZ=y
+
+# Wi-Fi setup from a QR code shown to the camera, and the reset button on
+# gpio0 (button= in /usr/share/openipc/gpio.conf)
+BR2_PACKAGE_QUIRC_OPENIPC=y
+BR2_PACKAGE_RESET_BUTTON=y
 BR2_PACKAGE_YAML_CLI=y
 BR2_ROOTFS_POST_IMAGE_SCRIPT="$(BR2_EXTERNAL_GENERAL_PATH)/scripts/post-image-split.sh"

@@ -2,8 +2,7 @@
 #
 # XM G2-WR-V pads, run by S30customizer at every boot, before S71spilcd and
 # S96mx2208a. The stock firmware muxes these at run time (XmDemux), so
-# nothing earlier has done it. Not muxed here: the reset button, GPIO0_0
-# (gpio0, the UPDATE_MODE pad; the vendor's FrontBoard "ResetGpio": [0, 0]).
+# nothing earlier has done it.
 #
 # Written whole, as the vendor's XMSERVICES_MGR.json "Gpios2Env" lists them
 # (function select in bits 3:0, drive strength above):
@@ -26,6 +25,8 @@
 #                                switched as a GPIO, the kernel has no PWM)
 #   0x112c0054 0  GPIO8_4     -> gpio68, speaker amp     ("AudioPowerCtrlGpio")
 #   0x120c0000 0  GPIO1_0     -> gpio8, Wi-Fi power      ("PowerGpio")
+#   0x100c0008 0  GPIO0_0     -> gpio0, reset button     (FrontBoard "ResetGpio";
+#                                UPDATE_MODE is function 1)
 #
 # The panel table: /etc/lcd_cfg.json links to the NV3030B one the unit this
 # was taken from carries. Units ship their own in the stock firmware's
@@ -54,6 +55,7 @@ fn 0x112c0038 0
 fn 0x100c0010 0
 fn 0x112c0054 0
 fn 0x120c0000 0
+fn 0x100c0008 0
 
 # The SD slot is powered from gpio70, active low ("SdActiveLevel": 0)
 [ -d /sys/class/gpio/gpio70 ] || echo 70 >/sys/class/gpio/export
