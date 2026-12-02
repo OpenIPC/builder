@@ -28,10 +28,6 @@ cli -s .rtsp.backchannel true
 cli -s .nightMode.lightMonitor true
 cli -s .nightMode.backlightPin 134
 
-# The board has no crystal for the SoC's battery-backed RTC. It runs at about a
-# quarter of real time, so keep its driver from registering.
-fw_setenv extras initcall_blacklist=nvt_rtc_init
-
 # The factory MAC: Reolink keeps it as text in the sp partition ("CSPS", then
 # XML with <TmpMacAddr>). Stored as ethaddr, where the network scripts take it.
 sp=$(grep '"sp"' /proc/mtd | cut -d: -f1)
