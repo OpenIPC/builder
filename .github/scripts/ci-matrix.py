@@ -122,6 +122,7 @@ SMOKE_TARGETS = [
     "ak3918ev300_lite_heimvision-pe3020w",  # Anyka
     "xm530_lite_anbiux-a8b-3mp",         # Xiongmai
     "nt98566_lite_xm-ivg-n8s",           # Novatek
+    "fh8852v200_lite_tuya-f1602-d2",     # Fullhan
 ]
 
 # LICENSE and README anchored to whole filenames; unanchored they would also
