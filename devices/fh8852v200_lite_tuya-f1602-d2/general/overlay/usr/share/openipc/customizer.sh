@@ -66,11 +66,16 @@ fw_setenv ptz_caps 'pan tilt'
 # once for every later boot, and switch the controller now so the card works on
 # this first boot too.
 #
+# Empty bootargs are left alone: writing them would replace U-Boot's defaults.
 args=$(fw_printenv -n bootargs)
-case " $args " in
-	*" fh_mci.buswidth="*) ;;
-	*) [ -n "$args" ] && fw_setenv bootargs "$args fh_mci.buswidth=1" ;;
-esac
+if [ -n "$args" ]; then
+	case " $args " in
+		*" fh_mci.buswidth=1 "*) ;;
+		*" fh_mci.buswidth="*)
+			fw_setenv bootargs "$(printf '%s\n' "$args" | sed 's/fh_mci\.buswidth=[^ ]*/fh_mci.buswidth=1/')" ;;
+		*) fw_setenv bootargs "$args fh_mci.buswidth=1" ;;
+	esac
+fi
 if [ -w /sys/module/fh_mci/parameters/buswidth ]; then
 	echo 1 > /sys/module/fh_mci/parameters/buswidth
 	echo fh_mci.0 > /sys/bus/platform/drivers/fh_mci/unbind
