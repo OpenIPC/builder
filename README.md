@@ -95,6 +95,7 @@ Trassir TR-D4121IR1 v2   HI3516CV200  AR0237    -                NOR_16M   done
 Trassir TR-W2C1 v1       SSC325       GC2053    MT7601U_USB      NOR_16M   done
 Trassir TR-W2C1 v2       SSC335       GC2053    MT7601U_USB      NOR_16M   done
 Tuya GV7630-T31-PTZ      T31L         SC2336    ATBM6012B_USB    NOR_8M    in progress
+Tuya F1602-D2            FH8852V200   MIS4001   RTL8733BU_USB    NOR_8M    testing, video-ok, wifi-ok, audio-ok (two-way), day/night-ok (SADC), ir-ok, pan/tilt-ok (gpiostep), sdcard-ok (1-bit, fh_mci.buswidth=1)
 Umea QC012               GK7102C_A    MIS2003   RDA5995_USB      MOR_8M    wip
 Uniview C1L-2WN-G        SSC335DE     OS02G10   RTL8188FU_USB    NOR_16M   done
 Vixand IPC-1             GK7205V200   none      EC200N_USB       NOR_8M    frozen
