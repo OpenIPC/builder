@@ -38,6 +38,10 @@ watch() {
 
 case "$1" in
 	start)
+		if [ -f $PIDFILE ] && kill -0 "$(cat $PIDFILE)" 2>/dev/null; then
+			echo "Reset button watcher already running"
+			exit 0
+		fi
 		echo "Starting reset button watcher..."
 		setup
 		watch </dev/null >/dev/null 2>&1 &
