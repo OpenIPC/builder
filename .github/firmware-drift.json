@@ -741,6 +741,13 @@
       "blob": "8534433dca5ef19f2132ad2d1f73f6f3e83ae1f5",
       "reconciled": "2026-09-13",
       "note": "rtl8188eu variant of the generic config: R8188EU=y instead of unset, which brings WIRELESS_EXT back; identical otherwise"
+    },
+    {
+      "builder": "devices/fh8852v200_lite_tuya-f1602-d2/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-01",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
     }
   ],
   "builder_only_symbols": {
