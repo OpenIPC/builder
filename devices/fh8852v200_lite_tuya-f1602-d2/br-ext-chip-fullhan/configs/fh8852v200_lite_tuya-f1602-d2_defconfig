@@ -77,3 +77,5 @@ BR2_PACKAGE_RTL8733BU_OPENIPC=y
 # QR code shown to the lens (qrscan). Its progress is signalled by IR-cut filter
 # clicks; the "joined" sound file is excluded to make room (general/scripts/excludes).
 BR2_PACKAGE_QUIRC_OPENIPC=y
+# The MIS4001 sensor library and its tuning, built from source (OpenIPC/openfullhan).
+BR2_PACKAGE_FULLHAN_OPENSDK=y
