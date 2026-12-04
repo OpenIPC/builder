@@ -32,13 +32,6 @@
 /etc/sensors/sc2035_i2c_1080p.ini
 /etc/sensors/sc2235_i2c_dc_1080p.ini
 #
-/etc/sensors/iq/ar0130.ini
-/etc/sensors/iq/ar0230.ini
-/etc/sensors/iq/imx222.ini
-/etc/sensors/iq/ov2710.ini
-/etc/sensors/iq/ov9732.ini
-/etc/sensors/iq/ov9750.ini
-#
 /usr/lib/sensors/libsns_9m034.so
 /usr/lib/sensors/libsns_ar0130.so
 /usr/lib/sensors/libsns_ar0230.so
