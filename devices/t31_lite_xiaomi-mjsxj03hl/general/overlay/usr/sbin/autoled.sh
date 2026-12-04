@@ -16,7 +16,7 @@ show_help() {
 }
 
 # override config values with command line arguments
-while getopts H:L:i:h flag; do
+while getopts p:s:i:h flag; do
     case ${flag} in
 	p)
 	    streamerProcess=${OPTARG}
