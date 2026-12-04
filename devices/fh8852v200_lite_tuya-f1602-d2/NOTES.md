@@ -22,8 +22,10 @@ measurements, and what changed:
   too (OpenIPC/majestic#416). The stock library could leave a magenta picture
   until the next switch.
 - The Bayer table is the one measured on this camera (OpenIPC/builder#292):
-  all four orientations are right from a fresh start. This camera hangs upside
-  down and runs with both on (this SoC can't rotate).
+  all four orientations are right from a fresh start. The profile sets both
+  off, for the camera standing upright. Hung upside down it needs both on (this
+  SoC can't rotate), and the pan/tilt directions in `/etc/gpiostep.conf`
+  swapped, as its comments say.
 
 
 [logo]: https://openipc.org/assets/openipc-logo-black.svg
