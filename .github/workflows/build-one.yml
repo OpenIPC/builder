@@ -109,6 +109,17 @@ jobs:
           find /tmp/builder-dl -type f -regextype posix-extended \
             -regex '.*[-.](HEAD|master|main|dist)\.tar\.(gz|bz2|xz)' \
             -print -delete 2>/dev/null || true
+          # The kernel is the same kind of download: OpenIPC/linux's archive of a
+          # branch (<vendor>-<family>.tar.gz, e.g. goke-gk7205v200), a moving ref
+          # under a constant name with no .hash. A stale one does not fail the
+          # build by itself: olddefconfig drops the symbols it lacks without a
+          # word. It surfaced as post-image-split.sh refusing a kernel built
+          # without CONFIG_MTD_SPLIT_* (#257), from a tarball older than the
+          # branch's mtdsplit. Upstream kernels (linux-<version>.tar.*) keep
+          # their cache.
+          find /tmp/builder-dl/linux -type f -regextype posix-extended \
+            -regex '.*/[a-z]+-[a-z0-9]+\.tar\.gz' \
+            -print -delete 2>/dev/null || true
 
       # The parser is OpenIPC/firmware's, fetched rather than copied, so the
       # two repositories apply a request the same way and its tests
@@ -205,13 +216,27 @@ jobs:
           echo TIME=${TIME} >> ${GITHUB_ENV}
           COMMON=$(echo ${NAME} | awk -F_ '{print NF-1}')
 
-          NORFW=$(find output/images -name openipc*nor*)
-          if [ ! -z ${NORFW} ]; then
+          # A NOR board on the split layout makes openipc.*-nor-*-split.tgz
+          # and nothing else: it ships no fixed-slot package. The name keeps
+          # "-split" before ".tgz", where sysupgrade looks for it beside the
+          # plain URL a camera has in `upgrade`. NORFW is the plain package of
+          # a board whose SoC family has no split kernel yet.
+          NORFW=$(find output/images -name 'openipc*nor*.tgz' ! -name '*-split.tgz' | head -n 1)
+          NORSPLIT=$(find output/images -name 'openipc*nor*-split.tgz' | head -n 1)
+          if [ -n "${NORFW}" ]; then
             if [ ${COMMON} -eq 1 ]; then
               echo NORFW=openipc/${NORFW} >> ${GITHUB_ENV}
             else
               mv ${NORFW} ../${NAME}-nor.tgz
               echo NORFW=${NAME}-nor.tgz >> ${GITHUB_ENV}
+            fi
+          fi
+          if [ -n "${NORSPLIT}" ]; then
+            if [ ${COMMON} -eq 1 ]; then
+              echo NORSPLIT=openipc/${NORSPLIT} >> ${GITHUB_ENV}
+            else
+              mv ${NORSPLIT} ../${NAME}-nor-split.tgz
+              echo NORSPLIT=${NAME}-nor-split.tgz >> ${GITHUB_ENV}
             fi
           fi
 
@@ -225,7 +250,7 @@ jobs:
             fi
           fi
 
-          if [ -z ${NORFW} ] && [ -z ${NANDFW} ]; then
+          if [ -z "${NORFW}" ] && [ -z "${NORSPLIT}" ] && [ -z "${NANDFW}" ]; then
             exit 1
           fi
 
@@ -244,7 +269,7 @@ jobs:
           fi
 
       - name: Upload firmware
-        if: env.NORFW || env.NANDFW
+        if: env.NORFW || env.NORSPLIT || env.NANDFW
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.resolve.outputs.tag_name }}
@@ -261,6 +286,7 @@ jobs:
             request_not_honoured=${{ env.REQUEST_KEPT }}
           files: |
             ${{env.NORFW}}
+            ${{env.NORSPLIT}}
             ${{env.NANDFW}}
 
       - name: Reply on the build request
