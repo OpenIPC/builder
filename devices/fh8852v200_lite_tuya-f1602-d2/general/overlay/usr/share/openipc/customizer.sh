@@ -25,10 +25,11 @@ fw_setenv wlandev rtl8733bu-fh8852v200
 #
 # Set custom majestic settings
 #
-# The camera hangs upside down; this SoC can't rotate, so flip + mirror (the
-# MIS4001 library's Bayer table matches mirrored readout, OpenIPC/firmware#3027).
-cli -s .image.flip true
-cli -s .image.mirror true
+# The camera stands upright, so the picture is neither flipped nor mirrored.
+# Hung upside down it needs both true (this SoC can't rotate), and pan_left and
+# tilt_up in /etc/gpiostep.conf the other way round.
+cli -s .image.flip false
+cli -s .image.mirror false
 # Pins from the stock firmware (dgiot), checked on the camera.
 cli -s .nightMode.irCutPin1 9
 cli -s .nightMode.irCutPin2 10
