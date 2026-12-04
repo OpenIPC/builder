@@ -73,3 +73,7 @@ BR2_PACKAGE_YAML_CLI=y
 # wlandev profile are in the firmware (OpenIPC/firmware#3026); the driver is too
 # big for the generic fh8852v200 lite image, so it comes with this profile.
 BR2_PACKAGE_RTL8733BU_OPENIPC=y
+# The Ethernet socket on this board is not connected, so Wi-Fi is set up from a
+# QR code shown to the lens (qrscan). Its progress is signalled by IR-cut filter
+# clicks; the "joined" sound file is excluded to make room (general/scripts/excludes).
+BR2_PACKAGE_QUIRC_OPENIPC=y

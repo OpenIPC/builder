@@ -54,3 +54,7 @@
 /lib/modules/4.9.129/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192cu/rtl8192cu.ko
 /lib/firmware/mt7601u.bin
 /lib/firmware/mediatek/mt7601u.bin
+#
+# qrscan's "joined" sound (93 KB). The IR-cut filter already clicks the
+# result of each attempt; qrscan.sh carries on without the file.
+/usr/share/openipc/sounds/ready_48k.pcm
