@@ -1,0 +1,1 @@
+obj-m += reolink_566sd664m5mp.o

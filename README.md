@@ -68,6 +68,7 @@ OpenIPC AIO Thinker      SSC338Q      IMX335                     NOR_16M   done
 OpenIPC AIO UltraSight   SSC338Q      IMX415    RTL8812AU_USB    NOR_16M   done
 OpenIPC URLLC            SSC338Q                                 NOR_16M   done
 Qtech QVC-IPC-136W       HI3518EV200  OV9732    RTL8188EU_USB    NOR_16M   done
+Reolink E340/E1 Zoom     NT98566      OS05A10   RTL8812CU_USB    NAND      testing, hardware IPC_566SD664M5MP (E340 and E1 Zoom, both 5MP; the 4K models are not covered), video-ok, wifi-ok, pan/tilt and zoom/focus ok, autofocus not yet
 Rostelecom IPC8232SWC-WE HI3516EV300  SP2305    RTL8188FU_USB    NAND      done
 RunCam WiFiLink          SSC338Q      IMX415                     NOR_16M   done
 RVi-1NCMW2028 (2.8)      HI3516EV300  SC2330    RTL8188FU_USB    NAND      testing

@@ -1,0 +1,8 @@
+# Settings for sysupgrade; see OpenIPC/firmware general/overlay/etc/default/sysupgrade.
+
+# The Reolink U-Boot that runs first on every boot looks in `download` for its
+# own update blob, which starts with "SPUB". It applies a valid one, and skips
+# anything else without touching it, a UBI image included. OpenIPC does not use
+# the partition, and at 27.5 MiB it holds the NAND rootfs that the camera's
+# 52 MB of Linux RAM cannot hold beside majestic and the Wi-Fi driver.
+STAGE_MTD=download
