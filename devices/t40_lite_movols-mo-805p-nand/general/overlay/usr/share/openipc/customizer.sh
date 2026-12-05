@@ -2,7 +2,7 @@
 #
 # Set custom upgrade url
 #
-#fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/t40_lite_movols-mo-805p-nor.tgz'
+fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/t40_ultimate_movols-mo-805p-nand-nand.tgz'
 #
 # Set custom majestic settings
 #
