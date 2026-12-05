@@ -1,0 +1,28 @@
+#!/bin/sh
+# Copy the vendor updateEngine from the stock slot and mark the current
+# OpenIPC slot successful.  The vendor stock on the other slot is the only
+# source of the tool; if it is gone, the A/B retry eventually falls back.
+case "$1" in
+start)
+	case "$(cat /proc/cmdline 2>/dev/null)" in
+		*slot_suffix=_a*) OTHER=p7 ;;
+		*slot_suffix=_b*) OTHER=p6 ;;
+		*) OTHER=p7 ;;
+	esac
+	mkdir -p /mnt/vendor /usr/local/ue /usr/local/sbin /dev/block/by-name
+	mount -t squashfs -o ro "/dev/mmcblk0${OTHER}" /mnt/vendor 2>/dev/null || true
+	if [ -x /mnt/vendor/usr/bin/updateEngine ]; then
+		cp -f /mnt/vendor/usr/bin/updateEngine /usr/local/ue/ 2>/dev/null
+		cp -f /mnt/vendor/usr/lib/libssl.so.1.0.0 \
+		      /mnt/vendor/usr/lib/libcrypto.so.1.0.0 \
+		      /mnt/vendor/usr/lib/libcurl.so.4.5.0 /usr/local/ue/ 2>/dev/null
+		ln -sf libcurl.so.4.5.0 /usr/local/ue/libcurl.so.4
+		ln -sf libssl.so.1.0.0 /usr/local/ue/libssl.so
+		ln -sf libcrypto.so.1.0.0 /usr/local/ue/libcrypto.so
+	fi
+	ln -sf /dev/mmcblk0p3 /dev/block/by-name/misc
+	if [ -x /usr/local/ue/updateEngine ]; then
+		LD_LIBRARY_PATH=/usr/local/ue /usr/local/ue/updateEngine --misc=now >/dev/null 2>&1 || true
+	fi
+	;;
+esac
