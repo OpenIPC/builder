@@ -6,7 +6,7 @@ set_gpio() {
 }
 
 # The RTL8812CU is powered from GPIO 133, which the board's U-Boot drives low
-if [ "$1" = "rtl88x2cu-nt98566-reolink-566sd664m5mp" ]; then
+if [ "$1" = "rtl88x2cu-nt98566-reolink-ipc-566sd664m5mp" ]; then
 	set_gpio 133 1
 	modprobe 88x2cu
 	exit $?
