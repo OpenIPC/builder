@@ -12,7 +12,7 @@
 #
 # Set custom upgrade url
 #
-fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/nt98566_lite_xm-rm1-nor.tgz'
+fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/nt98566_ultimate_xm-rm1-nor.tgz'
 #
 #
 # Set wlan device and credentials if need
