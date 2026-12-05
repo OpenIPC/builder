@@ -1,5 +1,5 @@
-config BR2_PACKAGE_REOLINK_566SD664M5MP_BOARD
-	bool "reolink-566sd664m5mp-board"
+config BR2_PACKAGE_REOLINK_IPC_566SD664M5MP_BOARD
+	bool "reolink-ipc-566sd664m5mp-board"
 	depends on BR2_LINUX_KERNEL
 	help
 	  Board module for the Reolink IPC_566SD664M5MP (E340 and E1 Zoom,
@@ -9,5 +9,5 @@ config BR2_PACKAGE_REOLINK_566SD664M5MP_BOARD
 	  Reolink loader does not describe. majestic-af drives both chips
 	  from userspace. The device's muxes.sh loads it at boot.
 
-comment "reolink-566sd664m5mp-board needs a Linux kernel to be built"
+comment "reolink-ipc-566sd664m5mp-board needs a Linux kernel to be built"
 	depends on !BR2_LINUX_KERNEL

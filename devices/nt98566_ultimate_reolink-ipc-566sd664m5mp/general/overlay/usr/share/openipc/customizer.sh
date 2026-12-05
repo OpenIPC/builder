@@ -2,9 +2,9 @@
 #
 # Reolink IPC_566SD664M5MP (E340 5MP, E1 Zoom 5MP), on first boot
 #
-fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/nt98566_ultimate_reolink-566sd664m5mp-nand.tgz'
+fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/nt98566_ultimate_reolink-ipc-566sd664m5mp-nand.tgz'
 fw_setenv sensor os05a10
-fw_setenv wlandev rtl88x2cu-nt98566-reolink-566sd664m5mp
+fw_setenv wlandev rtl88x2cu-nt98566-reolink-ipc-566sd664m5mp
 
 # The lens drives zoom and focus; the MS32006 head beside it pans, tilts and
 # moves the IR-cut filter. Their boards are described in /etc/ms41908.conf and

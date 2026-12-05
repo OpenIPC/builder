@@ -19,7 +19,7 @@
 static struct clk *sp2_clk;
 static struct spi_device *lens;
 
-static int __init reolink_566sd664m5mp_init(void)
+static int __init reolink_ipc_566sd664m5mp_init(void)
 {
 	struct spi_board_info info = {
 		.modalias = "spidev",
@@ -58,14 +58,14 @@ put_clk:
 	return ret;
 }
 
-static void __exit reolink_566sd664m5mp_exit(void)
+static void __exit reolink_ipc_566sd664m5mp_exit(void)
 {
 	spi_unregister_device(lens);
 	clk_disable_unprepare(sp2_clk);
 	clk_put(sp2_clk);
 }
 
-module_init(reolink_566sd664m5mp_init);
-module_exit(reolink_566sd664m5mp_exit);
+module_init(reolink_ipc_566sd664m5mp_init);
+module_exit(reolink_ipc_566sd664m5mp_exit);
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("Reolink IPC_566SD664M5MP board: pan/tilt clock and lens on SPI 1");
