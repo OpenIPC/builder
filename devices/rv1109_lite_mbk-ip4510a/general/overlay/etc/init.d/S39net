@@ -1,7 +1,0 @@
-#!/bin/sh
-case "$1" in
-start)
-	ifconfig lo 127.0.0.1 up
-	ifup eth0 2>/dev/null || true
-	;;
-esac

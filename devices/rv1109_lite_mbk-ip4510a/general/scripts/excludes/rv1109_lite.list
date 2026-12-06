@@ -1,3 +1,0 @@
-# rv1109_lite / MBK-IP4510A eMMC: the vendor-env network script is replaced
-# by the device overlay's S39net (DHCP on eth0).
-/etc/init.d/S40network

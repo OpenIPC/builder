@@ -1,28 +1,44 @@
 #!/bin/sh
 # Copy the vendor updateEngine from the stock slot and mark the current
-# OpenIPC slot successful.  The vendor stock on the other slot is the only
+# OpenIPC slot successful. The vendor stock on the other slot is the only
 # source of the tool; if it is gone, the A/B retry eventually falls back.
+log() {
+	echo "S39slot: $1"
+	echo "<3>S39slot: $1" > /dev/kmsg 2>/dev/null
+}
 case "$1" in
 start)
 	case "$(cat /proc/cmdline 2>/dev/null)" in
-		*slot_suffix=_a*) OTHER=p7 ;;
-		*slot_suffix=_b*) OTHER=p6 ;;
-		*) OTHER=p7 ;;
+		*slot_suffix=_a*) OTHER=p7 ;;  # we run from system_a, stock is system_b
+		*slot_suffix=_b*) OTHER=p6 ;;  # we run from system_b, stock is system_a
+		*)
+			# No slot info on the command line: the slot that holds the vendor
+			# stock cannot be told apart from ours. Guessing p7 would mount
+			# whatever OpenIPC itself runs from when the FLS went to system_b.
+			log "no slot_suffix in /proc/cmdline: cannot tell the stock slot from ours, skipping the updateEngine copy (the A/B retry falls back on its own)"
+			OTHER=
+			;;
 	esac
 	mkdir -p /mnt/vendor /usr/local/ue /usr/local/sbin /dev/block/by-name
-	mount -t squashfs -o ro "/dev/mmcblk0${OTHER}" /mnt/vendor 2>/dev/null || true
-	if [ -x /mnt/vendor/usr/bin/updateEngine ]; then
-		cp -f /mnt/vendor/usr/bin/updateEngine /usr/local/ue/ 2>/dev/null
-		cp -f /mnt/vendor/usr/lib/libssl.so.1.0.0 \
-		      /mnt/vendor/usr/lib/libcrypto.so.1.0.0 \
-		      /mnt/vendor/usr/lib/libcurl.so.4.5.0 /usr/local/ue/ 2>/dev/null
-		ln -sf libcurl.so.4.5.0 /usr/local/ue/libcurl.so.4
-		ln -sf libssl.so.1.0.0 /usr/local/ue/libssl.so
-		ln -sf libcrypto.so.1.0.0 /usr/local/ue/libcrypto.so
+	if [ -n "$OTHER" ]; then
+		mount -t squashfs -o ro "/dev/mmcblk0${OTHER}" /mnt/vendor 2>/dev/null || true
+		if [ -x /mnt/vendor/usr/bin/updateEngine ]; then
+			cp -f /mnt/vendor/usr/bin/updateEngine /usr/local/ue/ 2>/dev/null
+			cp -f /mnt/vendor/usr/lib/libssl.so.1.0.0 \
+			      /mnt/vendor/usr/lib/libcrypto.so.1.0.0 \
+			      /mnt/vendor/usr/lib/libcurl.so.4.5.0 /usr/local/ue/ 2>/dev/null
+			ln -sf libcurl.so.4.5.0 /usr/local/ue/libcurl.so.4
+			ln -sf libssl.so.1.0.0 /usr/local/ue/libssl.so
+			ln -sf libcrypto.so.1.0.0 /usr/local/ue/libcrypto.so
+		else
+			log "no updateEngine on /dev/mmcblk0${OTHER}: the stock slot is gone or overwritten; A/B retry falls back on its own"
+		fi
+		umount /mnt/vendor 2>/dev/null || true
 	fi
 	ln -sf /dev/mmcblk0p3 /dev/block/by-name/misc
 	if [ -x /usr/local/ue/updateEngine ]; then
-		LD_LIBRARY_PATH=/usr/local/ue /usr/local/ue/updateEngine --misc=now >/dev/null 2>&1 || true
+		LD_LIBRARY_PATH=/usr/local/ue /usr/local/ue/updateEngine --misc=now >/dev/null 2>&1 ||
+			log "updateEngine --misc=now failed: the slot keeps its previous successful/unbootable mark"
 	fi
 	;;
 esac
