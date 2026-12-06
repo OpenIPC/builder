@@ -21,12 +21,20 @@ start)
 	esac
 	mkdir -p /mnt/vendor /usr/local/ue /usr/local/sbin /dev/block/by-name
 	if [ -n "$OTHER" ]; then
-		mount -t squashfs -o ro "/dev/mmcblk0${OTHER}" /mnt/vendor 2>/dev/null || true
+		umount /mnt/vendor 2>/dev/null || true
+		if ! mount -t squashfs -o ro "/dev/mmcblk0${OTHER}" /mnt/vendor 2>/dev/null; then
+			log "cannot mount /dev/mmcblk0${OTHER} as squashfs: the stock slot is not readable, the A/B retry falls back on its own"
+			OTHER=
+		fi
+	fi
+	if [ -n "$OTHER" ]; then
 		if [ -x /mnt/vendor/usr/bin/updateEngine ]; then
-			cp -f /mnt/vendor/usr/bin/updateEngine /usr/local/ue/ 2>/dev/null
+			cp -f /mnt/vendor/usr/bin/updateEngine /usr/local/ue/ 2>/dev/null ||
+				log "copy updateEngine from /dev/mmcblk0${OTHER} failed"
 			cp -f /mnt/vendor/usr/lib/libssl.so.1.0.0 \
 			      /mnt/vendor/usr/lib/libcrypto.so.1.0.0 \
-			      /mnt/vendor/usr/lib/libcurl.so.4.5.0 /usr/local/ue/ 2>/dev/null
+			      /mnt/vendor/usr/lib/libcurl.so.4.5.0 /usr/local/ue/ 2>/dev/null ||
+				log "copy vendor libs from /dev/mmcblk0${OTHER} failed"
 			ln -sf libcurl.so.4.5.0 /usr/local/ue/libcurl.so.4
 			ln -sf libssl.so.1.0.0 /usr/local/ue/libssl.so
 			ln -sf libcrypto.so.1.0.0 /usr/local/ue/libcrypto.so
@@ -35,7 +43,12 @@ start)
 		fi
 		umount /mnt/vendor 2>/dev/null || true
 	fi
-	ln -sf /dev/mmcblk0p3 /dev/block/by-name/misc
+	# p3 is misc in this board's GPT (p4/p5 boot_a/b, p6/p7 system_a/b).
+	if [ -b /dev/mmcblk0p3 ]; then
+		ln -sf /dev/mmcblk0p3 /dev/block/by-name/misc
+	else
+		log "no /dev/mmcblk0p3 (misc): updateEngine cannot mark the slot successful"
+	fi
 	if [ -x /usr/local/ue/updateEngine ]; then
 		LD_LIBRARY_PATH=/usr/local/ue /usr/local/ue/updateEngine --misc=now >/dev/null 2>&1 ||
 			log "updateEngine --misc=now failed: the slot keeps its previous successful/unbootable mark"
