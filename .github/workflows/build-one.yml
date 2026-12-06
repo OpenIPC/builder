@@ -250,7 +250,19 @@ jobs:
             fi
           fi
 
-          if [ -z "${NORFW}" ] && [ -z "${NORSPLIT}" ] && [ -z "${NANDFW}" ]; then
+          # eMMC boards (rv1109 boot_android) ship one package: the kernel
+          # boot image, the ext4 rootfs and the web-UI FLS.
+          EMMCFW=$(find output/images -name 'openipc*emmc*.tgz' | head -n 1)
+          if [ -n "${EMMCFW}" ]; then
+            if [ ${COMMON} -eq 1 ]; then
+              echo EMMCFW=openipc/${EMMCFW} >> ${GITHUB_ENV}
+            else
+              mv ${EMMCFW} ../${NAME}-emmc.tgz
+              echo EMMCFW=${NAME}-emmc.tgz >> ${GITHUB_ENV}
+            fi
+          fi
+
+          if [ -z "${NORFW}" ] && [ -z "${NORSPLIT}" ] && [ -z "${NANDFW}" ] && [ -z "${EMMCFW}" ]; then
             exit 1
           fi
 
@@ -269,7 +281,7 @@ jobs:
           fi
 
       - name: Upload firmware
-        if: env.NORFW || env.NORSPLIT || env.NANDFW
+        if: env.NORFW || env.NORSPLIT || env.NANDFW || env.EMMCFW
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.resolve.outputs.tag_name }}
@@ -288,6 +300,7 @@ jobs:
             ${{env.NORFW}}
             ${{env.NORSPLIT}}
             ${{env.NANDFW}}
+            ${{env.EMMCFW}}
 
       - name: Reply on the build request
         if: always() && inputs.request_issue != ''

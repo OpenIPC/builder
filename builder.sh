@@ -49,16 +49,28 @@ autoup_rootfs() {
 
 copy_to_archive() {
     echo_c 32 "Copying files to local archive"
-    mkdir -p "${BUILDER_DIR}/archive/${DEVICE}/${TIMESTAMP}"
-    cp -a \
-        ${FIRMWARE_DIR}/output/images/rootfs.squashfs.* \
-        ${FIRMWARE_DIR}/output/images/uImage.* \
-        ${FIRMWARE_DIR}/output/images/*.tar \
-        ${FIRMWARE_DIR}/output/images/openipc.*.tgz \
-        ${BUILDER_DIR}/archive/${DEVICE}/${TIMESTAMP}
+    DEST="${BUILDER_DIR}/archive/${DEVICE}/${TIMESTAMP}"
+    mkdir -p "${DEST}"
+    # Each pattern is optional: a NOR board ships squashfs + uImage, while an
+    # SD/eMMC board ships a single .tgz. For the RV1109 eMMC target also keep
+    # the boot image and rootfs that go into that package, so a local archive
+    # is usable without unpacking it. Unmatched patterns are skipped instead of
+    # handing the literal glob to cp.
+    for pattern in \
+        "${FIRMWARE_DIR}/output/images/rootfs.squashfs."* \
+        "${FIRMWARE_DIR}/output/images/uImage."* \
+        "${FIRMWARE_DIR}/output/images/"*.tar \
+        "${FIRMWARE_DIR}/output/images/openipc."*.tgz \
+        "${FIRMWARE_DIR}/output/images/zboot.img" \
+        "${FIRMWARE_DIR}/output/images/rootfs.ext2" \
+        "${FIRMWARE_DIR}/output/images/flash.fls"; do
+        if [ -e "${pattern}" ]; then
+            cp -a "${pattern}" "${DEST}/"
+        fi
+    done
 
     cp -a ${FIRMWARE_DIR}/output/images/sizes.*.json \
-        ${BUILDER_DIR}/archive/${DEVICE}/${TIMESTAMP} 2>/dev/null || true
+        "${DEST}" 2>/dev/null || true
 
     if [ -f "${FIRMWARE_DIR}/output/images/autoupdate-kernel.img" ]; then
         cp -a ${FIRMWARE_DIR}/output/images/autoupdate* ${BUILDER_DIR}/archive/${DEVICE}/${TIMESTAMP}
