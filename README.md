@@ -39,6 +39,7 @@ Emax Wyvern Link         SSC338Q      IMX415/335                 NOR_16M   done
 Escam QF002              HI3518EV100  JXH22     RTL8188EU_USB    NOR_8M    testing, video-ok, wifi-ok, ethernet-ok, pan/tilt-ok
 Foscam X5                SSC337DE     GC4653    RTL8188FU_USB    NOR_16M   done
 GARUS GSL-5030X-30AP-NM  HI3516EV200  SC2315E?  -                NOR_8M    done
+G.Craftsman PS9X5D-M8S   SSC338Q      IMX415    -                NOR_16M   testing, video-ok, day/night-ok, pan/tilt/zoom/focus-ok (pelco-d ttyS2 57600), detection-pending
 G.Craftsman GCA50        T31ZX        GC4653    -                NOR_16M   done
 EC37-T11                 T20L         SC2232    RTL8188FU_USB    MOR_16M   in progress
 H3C TC2101               SSC337       JXQ03     RTL8188FU_USB    NOR_16M   done
