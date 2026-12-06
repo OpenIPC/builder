@@ -1,0 +1,13 @@
+config BR2_PACKAGE_REOLINK_IPC_566SD664M5MP_BOARD
+	bool "reolink-ipc-566sd664m5mp-board"
+	depends on BR2_LINUX_KERNEL
+	help
+	  Board module for the Reolink IPC_566SD664M5MP (E340 and E1 Zoom,
+	  both 5MP; NT98566). It holds the SP2_CLK reference the pan/tilt
+	  driver (MS32006) steps from, and registers the zoom/focus lens
+	  driver on SPI 1 as spidev, which the device tree from the
+	  Reolink loader does not describe. majestic-af drives both chips
+	  from userspace. The device's muxes.sh loads it at boot.
+
+comment "reolink-ipc-566sd664m5mp-board needs a Linux kernel to be built"
+	depends on !BR2_LINUX_KERNEL
