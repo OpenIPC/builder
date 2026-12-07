@@ -40,5 +40,13 @@ cli -s .nightMode.backlightPwmFreq 5000
 # The white fill-light is not covered: the vendor fill-light API on this
 # board reports ledModeList = [1] (IR only), so there is no supported white
 # channel to drive.
+#
+# Board identity for userspace. The vendor U-Boot environment is not
+# reachable on this eMMC board, so /etc/fw_env.config points fw_setenv at
+# a file-backed environment in the writable rootfs (never flash). The
+# sensor comes from the DTS; these variables only name the board in the
+# hostname (S31hostname) and the shell profile.
+fw_setenv soc rv1109
+fw_setenv sensor imx335
 
 exit 0
