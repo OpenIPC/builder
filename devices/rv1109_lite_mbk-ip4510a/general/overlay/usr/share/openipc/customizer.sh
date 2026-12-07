@@ -18,12 +18,20 @@
 cli -s .nightMode.irCutPin1 105
 cli -s .nightMode.irCutPin2 104
 cli -s .nightMode.irCut auto
-# The IR lamp runs on PWM3 (pwm@ff430030). Dimmed at the default 400 Hz it
-# puts moving bars across the picture: an exposure spans few periods and
-# catches the lamp mid-flash in some rows and not others. At 5 kHz an
-# exposure spans many periods and the rows come out even.
+# The IR lamp runs on PWM3 (pwm@ff430030, the channel the DTS flash-ir
+# node used). Dimmed at the default 400 Hz it puts moving bars across the
+# picture: an exposure spans few periods and catches the lamp mid-flash in
+# some rows and not others. At 5 kHz an exposure spans many periods and
+# the rows come out even.
 cli -s .nightMode.irLightPwmChannel pwm3
 cli -s .nightMode.backlightPwmFreq 5000
+# Caveat (2026-12-07): the rv1126 majestic test build
+# (OpenIPC/majestic#427) cannot drive a PWM lamp on rockchip yet -- it
+# logs "PWM backlight init failed; falling back to the backlight pin"
+# whatever pwmN is set, and this lamp has no GPIO pad to fall back to,
+# so until majestic grows the backend the lamp stays dark in night mode.
+# The keys are kept: they name the right channel and start working as
+# soon as the build can drive it.
 # The white fill-light is not covered: the vendor fill-light API on this
 # board reports ledModeList = [1] (IR only), so there is no supported white
 # channel to drive.
