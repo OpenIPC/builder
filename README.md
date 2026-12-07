@@ -60,7 +60,7 @@ Jooan Q3R-U              T23N         SC1346    ATBM6012B_USB    NOR_8M    **INI
 JVS INGT10 GQS60EP       T10A         OV9750    -                NOR_8M    done
 Lenovo Snowman 1080P     HI3518EV200  SC2035    RTL8188EUS_USB   NOR_16M   in progress, LightSensor-no
 LSC 3215672              T23N         SC2331    ATBM6012B_USB    NOR_8M    **INIT** - progress
-MBK-IP4510A              RV1109       IMX335    -                eMMC      in progress: base OpenIPC, stock-web-UI FLS, eth/ssh/ipctool; video-no (OpenIPC/majestic#427); zoom/focus-no
+MBK-IP4510A              RV1109       IMX335    -                eMMC      testing: base OpenIPC, stock-web-UI FLS, eth/ssh/ipctool; video-ok with the rv1126 test build (no published majestic yet, OpenIPC/majestic#427); ircut-ok; irled-hw-ok (majestic PWM backend pending); audio-ok; sd-ok; zoom-no, af-no
 Meari Speed 6S           SSC333       JXF37     RTL8188FU_USB    NOR_16M   video-yes, wifi-yes, motors-no
 Misecu XM-63-AI-50W      XM550        SC5332    ATBM603X_USB     NOR_8M    testing, video-ok, wifi-ok (several-day owner test), ircut-ok, irled-ok, day/night-ok (exposure), speaker-ok, mic-ok
 Night Owl WCM-PWNVR20W-BU HI3518EV200  SC2135    RTL8188EUS_USB   NOR_8M    testing, video-ok, wifi-ok (several-day owner test), ircut-ok, irled-ok, audio-ok, lightsensor-ok
