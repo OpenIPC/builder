@@ -1,0 +1,4 @@
+# The stock OpenIPC rootfs ships /etc/custom.ok, which makes S30customizer
+# skip /usr/share/openipc/customizer.sh. Remove it so the first boot applies
+# this board's nightMode/fw_setenv settings.
+/etc/custom.ok
