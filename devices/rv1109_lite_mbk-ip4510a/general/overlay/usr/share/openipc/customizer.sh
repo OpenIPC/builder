@@ -30,8 +30,13 @@ cli -s .nightMode.backlightPwmFreq 5000
 # logs "PWM backlight init failed; falling back to the backlight pin"
 # whatever pwmN is set, and this lamp has no GPIO pad to fall back to,
 # so until majestic grows the backend the lamp stays dark in night mode.
-# The keys are kept: they name the right channel and start working as
-# soon as the build can drive it.
+# The same build also reports "the ISP reports no exposure state;
+# automatic day/night disabled": with no light sensor on the board
+# (vendor software has none either; saradc channels 1..5 are unused),
+# day/night is manual (/night/on|off) or scheduled until a build that
+# can read the ISP exposure arrives. The keys are kept: they name the
+# right pins and channel and start working as soon as the build can
+# drive them.
 # The white fill-light is not covered: the vendor fill-light API on this
 # board reports ledModeList = [1] (IR only), so there is no supported white
 # channel to drive.
