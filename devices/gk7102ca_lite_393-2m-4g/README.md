@@ -85,7 +85,10 @@ placeholder calibration values marked as such in the file.
 The light sensor is a CDS cell on an ADC, not a GPIO — it has no
 `nightMode.lightSensorPin`. The majestic `cli` lines are commented out
 because there is no majestic build for gk710x yet; uncommenting them (plus
-the `.ptz.*` lines) is all that is left when it lands.
+the `.ptz.*` lines) is all that is left when it lands. When a gk710x
+majestic binary appears, uncomment the three `BR2_PACKAGE_MAJESTIC*` lines
+in the defconfig and the `.ptz.*`/night-mode `cli` lines in
+`customizer.sh`; majestic-af then provides the gk710x PTZ engine.
 
 ## To calibrate on hardware
 
