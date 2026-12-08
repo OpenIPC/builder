@@ -41,14 +41,15 @@ config.
 The camera carries a separate RNAF380-V1.01 modem board: a SIM slot, two
 u.FL antenna connectors, power present — the two LEDs are on. The support
 is prepared in the image but the modem path has not been fully exercised on
-hardware yet:
+hardware yet. RNDIS path only, kept deliberately small for the ~450 KB of
+free rootfs space (~300–400 KB saved against the full modem set):
 
 - kernel drivers, all as modules: `option`/`usb_wwan`/`usbserial` for the
-  AT ports, `cdc_acm`, `usbnet` with `cdc_ether`, `cdc_ncm`, `rndis_host`
-  and `qmi_wwan` (+`cdc-wdm`) for the data interface, and the `ppp` stack
-  (`ppp_generic`, `ppp_async`, `ppp_deflate`, `bsd_comp`, `slhc`);
-- userland: `pppd` with `chat` (Buildroot installs both from the pppd
-  package) and `usb_modeswitch`;
+  AT ports, and `usbnet` with `rndis_host` (+`cdc_ether`) and `qmi_wwan`
+  (+`cdc-wdm`) for the data interface;
+- no PPP stack and no `usb_modeswitch` in the image — add them only if the
+  modem turns out to need PPP or a mode switch;
+- DHCP for usb0 is busybox `udhcpc`, already in the image;
 - `/etc/wireless/modem` with the modem profiles is the firmware overlay's
   own file — the profile does not duplicate it.
 
@@ -57,9 +58,6 @@ the modem up, point `wlandev` at one of the `/etc/wireless/modem` profiles,
 e.g. `fw_setenv wlandev rndis-generic` — the `S40network` dispatch tries
 `/etc/wireless/usb` and `/etc/wireless/sdio` first, then `modem`, so the two
 paths do not collide.
-
-Module size is on the order of 250 KB uncompressed; exact rootfs impact to
-be checked by CI.
 
 ## Pan/tilt head
 
