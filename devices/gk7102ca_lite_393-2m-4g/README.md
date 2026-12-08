@@ -36,6 +36,31 @@ RTL8188FU on USB, no power GPIO — `modprobe 8188fu` is enough (the common
 against the 3.4.43 kernel; cfg80211/mac80211 ship as modules in the kernel
 config.
 
+## 4G modem (prepared, link not fully tested)
+
+The camera carries a separate RNAF380-V1.01 modem board: a SIM slot, two
+u.FL antenna connectors, power present — the two LEDs are on. The support
+is prepared in the image but the modem path has not been fully exercised on
+hardware yet:
+
+- kernel drivers, all as modules: `option`/`usb_wwan`/`usbserial` for the
+  AT ports, `cdc_acm`, `usbnet` with `cdc_ether`, `cdc_ncm`, `rndis_host`
+  and `qmi_wwan` (+`cdc-wdm`) for the data interface, and the `ppp` stack
+  (`ppp_generic`, `ppp_async`, `ppp_deflate`, `bsd_comp`, `slhc`);
+- userland: `pppd` with `chat` (Buildroot installs both from the pppd
+  package) and `usb_modeswitch`;
+- `/etc/wireless/modem` with the modem profiles is the firmware overlay's
+  own file — the profile does not duplicate it.
+
+`wlandev` stays `rtl8188fu-generic`: Wi-Fi is the primary channel. To bring
+the modem up, point `wlandev` at one of the `/etc/wireless/modem` profiles,
+e.g. `fw_setenv wlandev rndis-generic` — the `S40network` dispatch tries
+`/etc/wireless/usb` and `/etc/wireless/sdio` first, then `modem`, so the two
+paths do not collide.
+
+Module size is on the order of 250 KB uncompressed; exact rootfs impact to
+be checked by CI.
+
 ## Pan/tilt head
 
 The coils sit on a 74HC595 shift register:
