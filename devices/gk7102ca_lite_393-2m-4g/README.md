@@ -13,10 +13,20 @@ product: a different sensor and a different radio.
 ## Sensor
 
 jxf37, bound by name at boot: `customizer.sh` sets `fw_setenv sensor jxf37`
-and `load_goke -i` links `/etc/sensors/jxf37_hw.bin` for `sensor.ko`
-(firmware #3137). The ISP tables are the goke-osdrv-gk710x package's own
-jxf37 copies — identical to the stock `/bak` ones, byte for byte. No vendor
-sensordetect blob is shipped; `ipctool` is the detection path.
+and `load_goke -i` links `/etc/sensors/jxf37_hw.bin` for `sensor.ko`. The
+env-lookup block in `load_goke` is **OpenIPC/firmware#3137 — not merged yet**:
+until it lands, a plain master build leaves `sensor.ko` unbound (the nightly
+gk7102s images already ship that block, md5 `3367d11b…`). The ISP tables are
+the goke-osdrv-gk710x package's own jxf37 copies — identical to the stock
+`/bak` ones, byte for byte. No vendor sensordetect blob is shipped (firmware
+#3130); `ipctool` is the detection path.
+
+## Device nodes
+
+The `/dev/gk_*` media nodes are created by the profile's `S11devnode` overlay
+script. `load_goke` creating them itself is **OpenIPC/firmware#3133 — not
+merged yet**; until then the overlay script is the only thing that makes
+them, which is why the profile ships it.
 
 ## Wi-Fi
 
