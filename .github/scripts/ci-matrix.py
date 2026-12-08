@@ -68,7 +68,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fi
 # leaves a name describing nothing and --self-test says so. Changes to these
 # narrow to nothing, exactly as they do today.
 NOT_BUILT = {
-    "gk7102ca_lite_umea-qc01x", "gk7102ca_lite_vstarcam-g8896wip",
+    "gk7102ca_lite_393-2m-4g", "gk7102ca_lite_vstarcam-g8896wip",
     "hi3518ev200_lite_lenovo-snowman-1080p",
     "t31_lite_xiaomi-mjsxj05hl",
 }

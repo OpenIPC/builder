@@ -50,105 +50,105 @@
       "note": "wfbng/lte variant"
     },
     {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/br-ext-chip-goke/board/gk710x/gk7102c.generic.config",
+      "builder": "devices/gk7102ca_lite_393-2m-4g/br-ext-chip-goke/board/gk710x/gk7102c.generic.config",
       "firmware": "br-ext-chip-goke/board/gk710x/gk710x.generic.config",
       "blob": "ad93ad88301ebadeb5f9e3ea96a9d6439610272b",
       "reconciled": "2026-08-25",
       "note": "gk7102c variant of gk710x; keeps CONFIG_INPUT for its evdev consumer"
     },
     {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/kmod/audio.ko",
+      "builder": "devices/gk7102ca_lite_393-2m-4g/general/package/goke-osdrv-gk710x/files/kmod/audio.ko",
       "firmware": "general/package/goke-osdrv-gk710x/files/kmod/audio.ko",
       "blob": "d7fd53da67d5bc3bcb12dd331a3b06b803bb94bc",
       "reconciled": "2026-08-25",
       "note": "device-local copy of a firmware file"
     },
     {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/kmod/hal.ko",
+      "builder": "devices/gk7102ca_lite_393-2m-4g/general/package/goke-osdrv-gk710x/files/kmod/hal.ko",
       "firmware": "general/package/goke-osdrv-gk710x/files/kmod/hal.ko",
       "blob": "d8233486df56140502d018abc0fc233685a4edb1",
       "reconciled": "2026-08-25",
       "note": "device-local copy of a firmware file"
     },
     {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/kmod/hw_crypto.ko",
+      "builder": "devices/gk7102ca_lite_393-2m-4g/general/package/goke-osdrv-gk710x/files/kmod/hw_crypto.ko",
       "firmware": "general/package/goke-osdrv-gk710x/files/kmod/hw_crypto.ko",
       "blob": "eb4c04f4ba4e503e4f5ab8ba4b7f08949f54cd31",
       "reconciled": "2026-08-25",
       "note": "device-local copy of a firmware file"
     },
     {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/kmod/i2s.ko",
+      "builder": "devices/gk7102ca_lite_393-2m-4g/general/package/goke-osdrv-gk710x/files/kmod/i2s.ko",
       "firmware": "general/package/goke-osdrv-gk710x/files/kmod/i2s.ko",
       "blob": "c2f1f8b313a4e93a26b9e1c235e60d082456d8d3",
       "reconciled": "2026-08-25",
       "note": "device-local copy of a firmware file"
     },
     {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/kmod/media.ko",
+      "builder": "devices/gk7102ca_lite_393-2m-4g/general/package/goke-osdrv-gk710x/files/kmod/media.ko",
       "firmware": "general/package/goke-osdrv-gk710x/files/kmod/media.ko",
       "blob": "3cec20d363cf0dde9761466c33b2ca1b6832b494",
       "reconciled": "2026-08-25",
       "note": "device-local copy of a firmware file"
     },
     {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/kmod/sensor.ko",
+      "builder": "devices/gk7102ca_lite_393-2m-4g/general/package/goke-osdrv-gk710x/files/kmod/sensor.ko",
       "firmware": "general/package/goke-osdrv-gk710x/files/kmod/sensor.ko",
       "blob": "77076209e044c7f08d569fae4d5a9cda026319bf",
       "reconciled": "2026-08-25",
       "note": "device-local copy of a firmware file"
     },
     {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/lib/libadi.so",
+      "builder": "devices/gk7102ca_lite_393-2m-4g/general/package/goke-osdrv-gk710x/files/lib/libadi.so",
       "firmware": "general/package/goke-osdrv-gk710x/files/lib/libadi.so",
       "blob": "1455b648bd6b517b8615274eacdf0a2401d014b8",
       "reconciled": "2026-08-25",
       "note": "device-local copy of a firmware file"
     },
     {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/lib/libimage.so",
+      "builder": "devices/gk7102ca_lite_393-2m-4g/general/package/goke-osdrv-gk710x/files/lib/libimage.so",
       "firmware": "general/package/goke-osdrv-gk710x/files/lib/libimage.so",
       "blob": "2d35911581d0bf18910e4117b9d468cc88b9b7ec",
       "reconciled": "2026-08-25",
       "note": "device-local copy of a firmware file"
     },
     {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/script/load_goke",
+      "builder": "devices/gk7102ca_lite_393-2m-4g/general/package/goke-osdrv-gk710x/files/script/load_goke",
       "firmware": "general/package/goke-osdrv-gk710x/files/script/load_goke",
       "blob": "b4ae2a74154a7df0a224b4886b6fd2852e87dac9",
       "reconciled": "2026-08-25",
       "note": "vendor driver loader; fleet-wide fixes here land in firmware"
     },
     {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/sensor/config/mis2003.bin",
+      "builder": "devices/gk7102ca_lite_393-2m-4g/general/package/goke-osdrv-gk710x/files/sensor/config/mis2003.bin",
       "firmware": "general/package/goke-osdrv-gk710x/files/sensor/config/mis2003.bin",
       "blob": "1c8449d8b1fc2d961ce3b8aab17143375db53df6",
       "reconciled": "2026-08-25",
       "note": "device-local copy of a firmware file"
     },
     {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/sensor/config/mis2003_hw.bin",
+      "builder": "devices/gk7102ca_lite_393-2m-4g/general/package/goke-osdrv-gk710x/files/sensor/config/mis2003_hw.bin",
       "firmware": "general/package/goke-osdrv-gk710x/files/sensor/config/mis2003_hw.bin",
       "blob": "ebcad21990816d4574b01dcd16eea5df5cfa8237",
       "reconciled": "2026-08-25",
       "note": "device-local copy of a firmware file"
     },
     {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/sensor/fw/gk_fw_710x.bin",
+      "builder": "devices/gk7102ca_lite_393-2m-4g/general/package/goke-osdrv-gk710x/files/sensor/fw/gk_fw_710x.bin",
       "firmware": "general/package/goke-osdrv-gk710x/files/sensor/fw/gk_fw_710x.bin",
       "blob": "1f3d647655e1147d1d1a314d8160233bb2f31f39",
       "reconciled": "2026-08-25",
       "note": "device-local copy of a firmware file"
     },
     {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/sensor/fw/gk_fw_710xs.bin",
+      "builder": "devices/gk7102ca_lite_393-2m-4g/general/package/goke-osdrv-gk710x/files/sensor/fw/gk_fw_710xs.bin",
       "firmware": "general/package/goke-osdrv-gk710x/files/sensor/fw/gk_fw_710xs.bin",
       "blob": "002e71c69b9e562af3c0e98a1e8fec3ee373d91d",
       "reconciled": "2026-08-25",
       "note": "device-local copy of a firmware file"
     },
     {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/goke-osdrv-gk710x.mk",
+      "builder": "devices/gk7102ca_lite_393-2m-4g/general/package/goke-osdrv-gk710x/goke-osdrv-gk710x.mk",
       "firmware": "general/package/goke-osdrv-gk710x/goke-osdrv-gk710x.mk",
       "blob": "d2d056f649b2fc9005d645a56691783375585729",
       "reconciled": "2026-08-25",
