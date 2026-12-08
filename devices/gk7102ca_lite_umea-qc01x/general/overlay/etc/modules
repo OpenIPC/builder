@@ -1,0 +1,2 @@
+vfat
+gpiostep sr_gpios=5,28,27
