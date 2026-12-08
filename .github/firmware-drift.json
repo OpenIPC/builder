@@ -456,6 +456,13 @@
       "note": "shared wireless adapter table"
     },
     {
+      "builder": "devices/ssc325_lite_mercury-ms200c/general/overlay/etc/wireless/usb",
+      "firmware": "general/overlay/etc/wireless/usb",
+      "blob": "731d2361d1fa68181a16f97f1dd685f4df6b526f",
+      "reconciled": "2026-12-09",
+      "note": "only the rtl8188fu-ssc325-mercury-ms200c arm (powers GPIO 16 before modprobe 8188fu and waits for wlan0)"
+    },
+    {
       "builder": "devices/ssc325_lite_tp-link-tapo-c310-v1/general/overlay/etc/wireless/usb",
       "firmware": "general/overlay/etc/wireless/usb",
       "blob": "f9df96bc190e8f8a11794f9410568eac10f50320",
