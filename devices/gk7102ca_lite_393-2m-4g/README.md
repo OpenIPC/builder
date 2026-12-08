@@ -1,6 +1,6 @@
 # 393-2M-4G — Goke GK7102C-A
 
-Body marking `ST393-2M-4G`. A pan/tilt indoor camera that shares the
+Body marking `393-2M-4G`. A pan/tilt indoor camera that shares the
 GK7102C-A board family with `gk7102ca_lite_umea-qc01x` but is a different
 product: a different sensor and a different radio.
 
