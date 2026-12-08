@@ -84,12 +84,13 @@ placeholder calibration values marked as such in the file.
 
 The light sensor is a CDS cell on an ADC, not a GPIO — it has no
 `nightMode.lightSensorPin`. Majestic is enabled in the defconfig
-(`BR2_PACKAGE_MAJESTIC`, `MAJESTIC_FONTS`, `MAJESTIC_AF`), but no gk710x
-binary is published yet: the build is expectedly red on the S3 download
-(403 for `majestic.gk710x.lite.master.tar.bz2`) — on purpose, the kit sits
-in the defconfig ready to go. When the binary lands, the build goes green
-and majestic-af provides the gk710x PTZ engine; the `.ptz.*`/night-mode
-`cli` lines in `customizer.sh` are the only thing left to uncomment.
+(`BR2_PACKAGE_MAJESTIC`, `MAJESTIC_FONTS`, `MAJESTIC_AF`), and the
+`.ptz.*`/night-mode `cli` lines in `customizer.sh` are active — first boot
+pins the board's night-mode/audio/codec settings and the PTZ keys. No
+gk710x binary is published yet, so the build is expectedly red on the S3
+download (403 for `majestic.gk710x.lite.master.tar.bz2`) — on purpose;
+when the binary lands, the build goes green and majestic-af provides the
+gk710x PTZ engine.
 
 ## To calibrate on hardware
 
