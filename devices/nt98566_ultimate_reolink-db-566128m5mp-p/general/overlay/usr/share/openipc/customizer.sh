@@ -16,3 +16,6 @@ cli -s .video1.size 640x480
 # puts the filter in front of the sensor, a pulse on S_GPIO 2 takes it away.
 cli -s .nightMode.irCutPin1 66
 cli -s .nightMode.irCutPin2 67
+
+# The IR LEDs are on DSI_GPIO 10 and light while it is high.
+cli -s .nightMode.backlightPin 234
