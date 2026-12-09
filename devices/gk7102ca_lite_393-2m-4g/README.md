@@ -69,6 +69,19 @@ The coils sit on a 74HC595 shift register:
 | 74HC595 SER (si) | 28 |
 | 74HC595 RCLK (rck) | 27 |
 
+On this head Q0-Q3 drive tilt and Q4-Q7 pan, the opposite of the module
+default, so `/etc/modules` asks for `pan_bits=4,5,6,7 tilt_bits=0,1,2,3`.
+
+Calibrated on hardware (2026-12-09): pan travels 1030 steps end to end,
+tilt 156; `gpiostep.conf` keeps 978/149 (5% margin), step delays 1000/1500 us
+(36/26 steps per second — the fastest clean pair; the kernel's 10 ms tick
+flattens anything above ~2500 us) and homing left off, because it runs once
+per boot and a long session can lose steps to supply sag.
+
+The WebUI PTZ pad needs a `majestic-webui` that knows `gpiostep` (the rolling
+`dist` release does; images older than late 2025 do not, and their pad only
+recognises motorsd/anjoy).
+
 `/etc/modules` loads `gpiostep sr_gpios=5,28,27`; `/etc/gpiostep.conf` holds
 placeholder calibration values marked as such in the file.
 

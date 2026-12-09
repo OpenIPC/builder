@@ -21,6 +21,7 @@ cli -s .nightMode.irCutPin1 14
 cli -s .nightMode.irCutPin2 17
 cli -s .nightMode.backlightPin 23
 cli -s .nightMode.whiteLightPin 24
+cli -s .nightMode.whiteLight manual
 cli -s .audio.speakerPin 12
 cli -s .video0.codec h264
 #
