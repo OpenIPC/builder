@@ -30,6 +30,14 @@ linked against that libadi, so the profile ships no override of the package.
 The `/dev/gk_*` media nodes are created by `load_goke` itself
 (OpenIPC/firmware#3133).
 
+## Kernel
+
+The kernel follows the firmware tree's `gk7102ca_lite` config: the
+`openipc/linux` `goke-gk710x` tree with `gk710xs.generic.config` — the same
+source the v2.1.0 SDK's modules are built against (it exports
+`gk_set_sensor_gpio` and `get_logo_{virt,pitch,size}`, which the vendor
+`media.ko` r17085 needs). The profile keeps no kernel config of its own.
+
 ## Wi-Fi
 
 RTL8188FU on USB, no power GPIO — `modprobe 8188fu` is enough (the common
