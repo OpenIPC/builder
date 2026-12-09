@@ -13,20 +13,22 @@ product: a different sensor and a different radio.
 ## Sensor
 
 jxf37, bound by name at boot: `customizer.sh` sets `fw_setenv sensor jxf37`
-and `load_goke -i` links `/etc/sensors/jxf37_hw.bin` for `sensor.ko`. The
-env-lookup block in `load_goke` is **OpenIPC/firmware#3137 — not merged yet**:
-until it lands, a plain master build leaves `sensor.ko` unbound (the nightly
-gk7102s images already ship that block, md5 `3367d11b…`). The ISP tables are
-the goke-osdrv-gk710x package's own jxf37 copies — identical to the stock
-`/bak` ones, byte for byte. No vendor sensordetect blob is shipped (firmware
-#3130); `ipctool` is the detection path.
+and `load_goke -i` links `/etc/sensors/jxf37_hw.bin` for `sensor.ko`
+(OpenIPC/firmware#3137). Keep the env set: without it `load_goke -i` falls
+back to asking ipctool. The ISP tables come from the firmware tree's own
+goke-osdrv-gk710x package, which installs the jxf37 set for `gk7102ca`. No
+vendor sensordetect blob is shipped (firmware #3130); `ipctool` is the
+detection path.
 
-## Device nodes
+## Goke SDK and device nodes
 
-The `/dev/gk_*` media nodes are created by the profile's `S11devnode` overlay
-script. `load_goke` creating them itself is **OpenIPC/firmware#3133 — not
-merged yet**; until then the overlay script is the only thing that makes
-them, which is why the profile ships it.
+The image carries the firmware tree's goke-osdrv-gk710x package as is — the
+GK710X SDK **v2.1.0** set for `gk7102ca` (OpenIPC/firmware#3174): the vendor
+DSP firmware `gk_fw_7102c_a.bin` installed as `gk_fw.bin`, `libadi` **R17041**
+and the jxf37 tables in `/etc/sensors`. The published gk710x majestic build is
+linked against that libadi, so the profile ships no override of the package.
+The `/dev/gk_*` media nodes are created by `load_goke` itself
+(OpenIPC/firmware#3133).
 
 ## Wi-Fi
 
@@ -83,7 +85,7 @@ The WebUI PTZ pad needs a `majestic-webui` that knows `gpiostep` (the rolling
 recognises motorsd/anjoy).
 
 `/etc/modules` loads `gpiostep sr_gpios=5,28,27`; `/etc/gpiostep.conf` holds
-placeholder calibration values marked as such in the file.
+the values measured on this head (see above).
 
 ## Other pins
 
@@ -99,11 +101,9 @@ The light sensor is a CDS cell on an ADC, not a GPIO — it has no
 `nightMode.lightSensorPin`. Majestic is enabled in the defconfig
 (`BR2_PACKAGE_MAJESTIC`, `MAJESTIC_FONTS`, `MAJESTIC_AF`), and the
 `.ptz.*`/night-mode `cli` lines in `customizer.sh` are active — first boot
-pins the board's night-mode/audio/codec settings and the PTZ keys. No
-gk710x binary is published yet, so the build is expectedly red on the S3
-download (403 for `majestic.gk710x.lite.master.tar.bz2`) — on purpose;
-when the binary lands, the build goes green and majestic-af provides the
-gk710x PTZ engine.
+pins the board's night-mode/audio/codec settings and the PTZ keys. The
+gk710x majestic binary is on the S3 now, so the package downloads it and
+`majestic-af` provides the gk710x PTZ engine.
 
 ## To calibrate on hardware
 

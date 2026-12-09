@@ -54,7 +54,6 @@ BR2_PACKAGE_LIBCURL_OPENIPC_CURL=y
 BR2_PACKAGE_LIBEVENT_OPENIPC=y
 BR2_PACKAGE_LIBOGG_OPENIPC=y
 BR2_PACKAGE_MAJESTIC_WEBUI=y
-# gk710x majestic binary is not published yet (S3 403 for majestic.gk710x.lite.master.tar.bz2); the build will fail until it lands.
 BR2_PACKAGE_MAJESTIC=y
 BR2_PACKAGE_MAJESTIC_FONTS=y
 BR2_PACKAGE_MAJESTIC_AF=y
