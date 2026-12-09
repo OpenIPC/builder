@@ -20,3 +20,12 @@ cli -s .nightMode.irCutPin2 67
 # The IR LEDs are on DSI_GPIO 10 and light while it is high.
 cli -s .nightMode.lightMonitor true
 cli -s .nightMode.backlightPin 234
+
+# The speaker amplifier is enabled by D_GPIO 6, high for on. The audio runs
+# at 16 kHz, the rate of the microphone stream.
+cli -s .audio.enabled true
+cli -s .audio.srate 16000
+cli -s .audio.volume 100
+cli -s .audio.outputEnabled true
+cli -s .audio.outputVolume 90
+cli -s .audio.speakerPin 134
