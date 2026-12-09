@@ -21,10 +21,11 @@ the jxf37 ISP tables. The profile carries no kernel or vendor-SDK overrides.
 
 ## Wi-Fi
 
-The RTL8188FU has **no antenna connected** on this board: the case antennas
-belong to the 4G module, so Wi-Fi is weak — prefer Ethernet. `wlandev` is set
-to `rtl8188fu-generic` on first boot; change the network with
-`fw_setenv wlanssid` / `fw_setenv wlanpass` and reboot.
+The Wi-Fi module has its own **u.FL connector, but nothing is plugged into it**:
+both case antennas are connected to the 4G module, so Wi-Fi is weak. If 4G is
+not used, move one antenna cable to the RTL8188FU's u.FL and Wi-Fi reception
+becomes normal. `wlandev` is set to `rtl8188fu-generic` on first boot; change
+the network with `fw_setenv wlanssid` / `fw_setenv wlanpass` and reboot.
 
 ## 4G
 
