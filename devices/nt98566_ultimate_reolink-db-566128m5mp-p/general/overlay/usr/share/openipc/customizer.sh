@@ -18,4 +18,5 @@ cli -s .nightMode.irCutPin1 66
 cli -s .nightMode.irCutPin2 67
 
 # The IR LEDs are on DSI_GPIO 10 and light while it is high.
+cli -s .nightMode.lightMonitor true
 cli -s .nightMode.backlightPin 234
