@@ -21,10 +21,11 @@ cli -s .nightMode.irCutPin2 67
 cli -s .nightMode.lightMonitor true
 cli -s .nightMode.backlightPin 234
 
-# The speaker amplifier is enabled by D_GPIO 6, high for on. The audio runs
-# at 16 kHz, the rate of the microphone stream.
+# The microphones reach the SoC over I2S from the TH14, which clocks the bus
+# at 16 kHz. The speaker amplifier is enabled by D_GPIO 6, high for on.
 cli -s .audio.enabled true
 cli -s .audio.srate 16000
+cli -s .audio.inputSource i2s
 cli -s .audio.volume 100
 cli -s .audio.outputEnabled true
 cli -s .audio.outputVolume 90
