@@ -21,6 +21,7 @@ cli -s .video0.crop 16x12x2560x1920
 cli -s .video1.size 640x480
 
 cli -s .audio.enabled true
+cli -s .audio.srate 16000
 cli -s .audio.outputEnabled true
 cli -s .audio.speakerPin 234
 cli -s .rtsp.backchannel true
