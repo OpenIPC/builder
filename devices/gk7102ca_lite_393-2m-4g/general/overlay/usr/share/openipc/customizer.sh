@@ -40,6 +40,12 @@ cli -s .ptz.actuator gpiostep
 # Set wlan device and credentials if need
 #
 fw_setenv wlandev rtl8188fu-generic
+#
+# Ethernet gets its address from DHCP, wi-fi stays available in parallel.
+# With netmode=wifi, S40network skips the carrier watcher and pins eth0 to
+# the 192.168.2.10 fallback; any other value (dual) hands eth0 to DHCP.
+#
+fw_setenv netmode dual
 #fw_setenv wlanssid Router
 #fw_setenv wlanpass 12345678
 #

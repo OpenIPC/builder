@@ -11,6 +11,13 @@ BR2_TOOLCHAIN_EXTERNAL_CUSTOM_PREFIX="arm-openipc-linux-musleabi"
 BR2_TOOLCHAIN_EXTERNAL_HEADERS_3_4=y
 BR2_TOOLCHAIN_EXTERNAL_CUSTOM_MUSL=y
 BR2_TOOLCHAIN_EXTERNAL_CXX=y
+# armv6 word/halfword stores to unaligned addresses (compiler memcpy
+# expansion) sporadically lose their last byte on this SoC: one byte of a
+# 6-byte MAC copy came back wrong once in 2000 iterations on a GK7102C,
+# which desynced the wpa_supplicant PTK and killed the 4-way handshake with
+# reason=15 at a correct PSK. Byte-wise access to potentially unaligned
+# members costs nothing measurable and applies to every target package.
+BR2_TARGET_OPTIMIZATION="-mno-unaligned-access"
 
 # Kernel
 BR2_LINUX_KERNEL=y

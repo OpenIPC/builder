@@ -1,11 +1,11 @@
-# 393-2M-4G — Goke GK7102C-A
+# 393-2M-4G — Goke GK7102C
 
 Outdoor pan/tilt camera: dual light (IR + white LEDs), two antennas, SIM slot,
 Ethernet on an RJ45 pigtail.
 
 | | |
 |---|---|
-| SoC | Goke GK7102C-A (ARM1176), 64 MiB RAM |
+| SoC | Goke GK7102C (ARM1176), 64 MiB RAM. The die reads `GK7102C 7GKP32 1745`; the SDK reports chip id 5 |
 | Flash | 8 MiB SPI NOR |
 | Sensor | GalaxyCore JXF37 |
 | Wi-Fi | RTL8188FU (USB) |
@@ -21,15 +21,29 @@ the jxf37 ISP tables. The profile carries no kernel or vendor-SDK overrides.
 
 ## Wi-Fi
 
-The Wi-Fi module has its own **u.FL connector, but nothing is plugged into it**:
-both case antennas are connected to the 4G module, so Wi-Fi is weak. The
-antenna cables have slack coiled under the SIM module, so one can be moved to
-the RTL8188FU's u.FL. That should improve reception noticeably (the wideband
-LTE antennas cover 2.4 GHz as well), but it has not been measured on this board
-yet — check `iwconfig wlan0` and `wpa_cli signal_poll` before and after, and
-move the cable back if it does not help. `wlandev` is set to
-`rtl8188fu-generic` on first boot; change the network with
+The Wi-Fi module has its own **u.FL connector and nothing is plugged into it**
+from the factory: both case antennas go to the 4G module. There is enough slack
+in the antenna cables under the SIM module to move one of them to the
+RTL8188FU's u.FL, and that was verified on this board: one antenna now feeds
+Wi-Fi, the other stays on 4G. Measured after the swap: `iwconfig` quality
+85-100/100, 65 Mbit/s PHY, ~25 Mbit/s real TCP from a laptop, 4-6 ms to the
+router without loss. The driver does not expose dBm — `wpa_cli signal_poll`,
+`iwconfig` and `/proc/net/wireless` all report a 0-100 scale. `wlandev` is set
+to `rtl8188fu-generic` on first boot; change the network with
 `fw_setenv wlanssid` / `fw_setenv wlanpass` and reboot.
+
+Two pitfalls on this SoC:
+
+- **Unaligned access.** Binaries built by GCC 13 for armv6 occasionally lose
+  the last byte of an unaligned word/halfword store (reproduced on a GK7102C:
+  one byte of a 6-byte MAC copy came back wrong once in 2000 iterations). In
+  `wpa_supplicant` that corrupts the PTK and WPA2 never passes the 4-way
+  handshake — association succeeds, then `4-Way Handshake failed` /
+  `reason=15` with a correct password; the same defect also breaks `dropbear`
+  (no common cipher). The profile sets `BR2_TARGET_OPTIMIZATION=
+  "-mno-unaligned-access"` for that reason.
+- **wext does not work.** `rtw_wx_set_wap` returns EPERM on this driver, so
+  `wpa_supplicant` must use `-D nl80211`; the stock `-D nl80211,wext` is fine.
 
 ## 4G
 
