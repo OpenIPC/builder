@@ -34,23 +34,26 @@ What this profile adds to the AK3918AV100 family image:
 - **The camera answers to `openipc`.** The overlay pins `/etc/hostname` to
   `openipc` and freezes it with an empty `/etc/hostname.auto`, so
   `S31hostname` never renames it to `<soc>-<sensor>` — which for this camera
-  would actually never fire (the sensor is not detected, so `sensor` never
-  reaches the U-Boot env), but pinning it keeps the name independent of that
-  accident. `mdnsd` (upstream) advertises the A record, so the camera is
-  found as `openipc.local`.
+  would actually never fire (`sensor` stays out of the U-Boot env anyway),
+  but pinning it keeps the name independent of that accident. `mdnsd`
+  (upstream) advertises the A record, so the camera is found as
+  `openipc.local`.
 - **Updates stay on this profile** (`fw_setenv upgrade` in `customizer.sh`):
   the family image has the EVB devicetree and would undo both of the above.
 
-What the family image also cannot do for this camera yet: the sensor and its
-tuning are not in the tree. The part is an ImageDesign MIS5001 (it reports
-MIS4001's chip id, hence the names in the port — OpenIPC/firmware#3147), and
-the verified boots ran `sensor_mis4001.ko` (the public GPL MIS4001 driver,
-`mode=1 lane_mbps=675 reset_gpio=23`) with the factory ISP conf
-(`isp_mis4001_mipi_2lane_av100.conf`) installed by hand. Until a driver and a
-conf land — the opensdk package's `open_sensor_*` route is the natural home
-for the driver, `/etc/sensor/` for the conf — a clean image of this profile
-boots, mounts, and has Wi-Fi, but no video. The excludes list prunes every
-sensor driver and ISP conf the family image does carry: none of them can bind
+The part is an ImageDesign MIS5001 (it reports MIS4001's chip id, hence the
+names in the port — OpenIPC/firmware#3147). Video is covered now:
+`open_sensor_mis4001.ko`, an open MIS4001 driver in the
+anyka-opensdk-ak3918av100 package, ships with the family image, and this
+profile adds the two pieces that stay board-specific — the factory ISP
+tuning (`/etc/sensor/isp_mis4001_mipi_2lane_av100.conf`) with one manual
+white-balance record on top (`wb_type=0`, `r/g/b=2048/256/128` at
+`0x1405C`; the factory WB leaves the picture visibly blue under OpenIPC,
+the rest of the blob is untouched, md5 `6722247a…` → `17bf9b3d…`), and the
+verified module options (`/etc/modprobe.d/mis4001.conf`, `mode=1 lane_mbps=675`;
+`load_anyka` passes `check_id=1` itself, and the reset GPIO comes from the
+device tree). The excludes list still prunes every sensor driver and ISP
+conf the family image carries for the other sensors: none of them can bind
 this chip.
 
 The row-flat picture this sensor produces under OpenIPC is tracked in

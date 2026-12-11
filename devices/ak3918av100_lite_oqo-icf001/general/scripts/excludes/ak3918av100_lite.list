@@ -1,9 +1,10 @@
 # The oQo ICF001's sensor is an ImageDesign MIS5001 (reports MIS4001's chip
-# id, OpenIPC/firmware#3147); its driver and ISP tuning are not part of the
-# family image. Every sensor driver and every ISP tuning the family ships
-# belongs to another sensor: load_anyka modprobes each with check_id=1 when it
-# cannot name the driver, and none of these can bind this chip, so they are
-# only rootfs size.
+# id, OpenIPC/firmware#3147). Its driver (anyka-opensdk-ak3918av100's
+# open_sensor_mis4001) and its ISP tuning (this profile's overlay) are part
+# of the image; what is not are the sensor drivers and ISP tunings the
+# family image ships for other cameras: load_anyka modprobes each with
+# check_id=1 when it cannot name the driver, and none of these can bind
+# this chip, so they are only rootfs size.
 #
 # Kernel module paths carry the kernel version the anyka-ak3918av100 branch
 # builds (4.4.282), the way the goke lists do. A kernel bump stales these
