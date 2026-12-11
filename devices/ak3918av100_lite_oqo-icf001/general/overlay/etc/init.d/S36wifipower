@@ -1,0 +1,26 @@
+#!/bin/sh
+# Wi-Fi module power rail: GPIO 98.
+#
+# The EVB drives this line as the SDIO card power (mmc2's power-pins); this
+# board has no SDIO device and its RTL8733BU sits on USB, so the rail has to
+# be raised before ak_hcd enumerates. The stock firmware does it from
+# userspace as well.
+#
+# It cannot be a devicetree gpio-hog: ak_3918av100_pinctrl calls
+# gpiochip_add() before pinctrl_register(), and the chip's .request is
+# gpiochip_generic_request(), so any request made at chip registration time
+# fails ("requesting hog GPIO ... failed").
+#
+# Guarded by the board model so the same rootfs stays safe on other Anyka
+# boards, where GPIO 98 may mean something else.
+[ -r /proc/device-tree/model ] || exit 0
+grep -q "oQo ICF001" /proc/device-tree/model 2>/dev/null || exit 0
+
+case "$1" in
+start)
+	echo 98 > /sys/class/gpio/export 2>/dev/null
+	echo out > /sys/class/gpio/gpio98/direction
+	echo 1 > /sys/class/gpio/gpio98/value
+	;;
+esac
+exit 0

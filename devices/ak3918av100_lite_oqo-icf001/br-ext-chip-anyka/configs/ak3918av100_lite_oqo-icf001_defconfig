@@ -1,0 +1,87 @@
+# Architecture
+BR2_arm=y
+
+# Toolchain
+BR2_TOOLCHAIN_EXTERNAL=y
+BR2_TOOLCHAIN_EXTERNAL_CUSTOM=y
+BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
+# The ak3918ev300 family's toolchain: the same ARM926, musl and 4.4 headers
+BR2_TOOLCHAIN_EXTERNAL_URL="https://github.com/openipc/firmware/releases/download/toolchain/toolchain.anyka-ak3918ev300$(OPENIPC_TOOLCHAIN_SUFFIX).tgz"
+BR2_TOOLCHAIN_EXTERNAL_CUSTOM_PREFIX="arm-openipc-linux-musleabi"
+BR2_TOOLCHAIN_EXTERNAL_HEADERS_4_4=y
+BR2_TOOLCHAIN_EXTERNAL_CUSTOM_MUSL=y
+BR2_TOOLCHAIN_EXTERNAL_CXX=y
+
+# Kernel
+BR2_LINUX_KERNEL=y
+BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
+BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="https://github.com/openipc/linux/archive/$(OPENIPC_KERNEL).tar.gz"
+BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
+BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="$(EXTERNAL_VENDOR)/board/$(OPENIPC_SOC_FAMILY)/ak3918av100-oqo-icf001.config"
+# The uImage is the zImage with the board's DTB appended
+# (CONFIG_ARM_APPENDED_DTB), built by the kernel itself as on hisilicon.
+BR2_LINUX_KERNEL_UIMAGE=y
+BR2_LINUX_KERNEL_UIMAGE_LOADADDR="0x80008000"
+BR2_LINUX_KERNEL_XZ=y
+
+# Filesystem
+BR2_PACKAGE_BUSYBOX_CONFIG="$(BR2_EXTERNAL)/package/busybox/busybox.config"
+BR2_PACKAGE_UBOOT_TOOLS=y
+BR2_PACKAGE_ZLIB=y
+# BR2_PACKAGE_IFUPDOWN_SCRIPTS is not set
+BR2_PACKAGE_WIRELESS_TOOLS=y
+BR2_PACKAGE_WPA_SUPPLICANT=y
+BR2_PACKAGE_WPA_SUPPLICANT_CLI=y
+BR2_PACKAGE_WPA_SUPPLICANT_PASSPHRASE=y
+BR2_TARGET_ROOTFS_CPIO=y
+BR2_TARGET_ROOTFS_SQUASHFS=y
+BR2_TARGET_ROOTFS_SQUASHFS4_XZ=y
+
+# OpenIPC
+BR2_OPENIPC_SOC_VENDOR="anyka"
+# The board's kernel config (named in the Kernel block above) lives in
+# OpenIPC/firmware, at br-ext-chip-anyka/board/ak3918av100/
+# ak3918av100-oqo-icf001.config: the board kernel config is firmware's file to
+# carry, and this profile only references it. It differs from the family's by
+# CONFIG_AK_OPENIPC_DTB, which selects the devicetree the kernel appends to
+# the uImage.  SOC_MODEL stays the family so the artifact keeps the standard
+# name; the builder publishes it under the device name and the camera updates
+# from that release (fw_setenv upgrade, set by customizer.sh).
+BR2_OPENIPC_SOC_MODEL="ak3918av100"
+BR2_OPENIPC_SOC_FAMILY="ak3918av100"
+BR2_OPENIPC_VARIANT="lite"
+BR2_OPENIPC_FLASH_SIZE="8"
+
+# Packages
+# Video, audio, SD, USB host and Ethernet: the vendor's prebuilt modules
+# (see the package's .mk).
+BR2_PACKAGE_ANYKA_OSDRV_AK3918AV100=y
+BR2_PACKAGE_ANYKA_OPENSDK_AK3918AV100=y
+BR2_PACKAGE_DROPBEAR_OPENIPC=y
+BR2_PACKAGE_IPCTOOL=y
+BR2_PACKAGE_LIBCURL_OPENIPC=y
+BR2_PACKAGE_LIBCURL_OPENIPC_CURL=y
+# BR2_PACKAGE_LIBCURL_OPENIPC_PROXY_SUPPORT is not set
+# BR2_PACKAGE_LIBCURL_OPENIPC_COOKIES_SUPPORT is not set
+# BR2_PACKAGE_LIBCURL_OPENIPC_EXTRA_PROTOCOLS_FEATURES is not set
+BR2_PACKAGE_LIBEVENT_OPENIPC=y
+BR2_PACKAGE_LIBOGG_OPENIPC=y
+BR2_PACKAGE_MAJESTIC=y
+BR2_PACKAGE_MAJESTIC_WEBUI=y
+BR2_PACKAGE_MBEDTLS_OPENIPC=y
+# The camera is found by name on the LAN (openipc.local): mdnsd advertises the
+# host's A record (the upstream package; our own static binary stays out).
+BR2_PACKAGE_MDNSD_OPENIPC=y
+BR2_PACKAGE_MOTORS=y
+# First boot has no way in: the board has no Ethernet port and the user has no
+# UART. The upstream setup AP (OpenIPC_<last4mac>, 192.168.42.1) runs for 15
+# minutes on unclaimed cameras (empty root password, no wlanssid) and returns
+# after a power cycle until the STA has connected once.
+BR2_PACKAGE_OPENIPC_WIFI_AP=y
+BR2_PACKAGE_OPUS_OPENIPC=y
+# The camera's radio is a USB RTL8733BU; S36wifipower (this profile's overlay)
+# raises its 3.3 V rail before the USB host probes, the driver comes from here.
+BR2_PACKAGE_RTL8733BU_OPENIPC=y
+BR2_PACKAGE_VTUND_OPENIPC=y
+BR2_PACKAGE_YAML_CLI=y
+BR2_ROOTFS_POST_IMAGE_SCRIPT="$(BR2_EXTERNAL_GENERAL_PATH)/scripts/post-image-split.sh"
