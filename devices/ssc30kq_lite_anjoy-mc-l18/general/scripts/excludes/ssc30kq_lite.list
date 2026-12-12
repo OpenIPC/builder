@@ -1,0 +1,4 @@
+#
+# BR2_OPENIPC_SNS_MODEL="gc5603" already leaves out every other sensor's
+# module and tuning file, and the image fits 16M with room to spare.
+#
