@@ -10,9 +10,7 @@ fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/s
 #
 # Set custom majestic settings
 #
-# The day file is /etc/sensors/gc5603.bin, which majestic picks by sensor
-# name; the night one is the vendor's own night tuning (OpenIPC/firmware#3210).
-cli -s .isp.sensorConfigNight /etc/sensors/gc5603_night.bin
+# The night tuning file is set by muxes.sh, on every boot.
 #
 # IR-cut and IR lamp pins are not known yet: the vendor app holds them, not
 # its config. Find them with ipctool's gpio scan and set nightMode here.
