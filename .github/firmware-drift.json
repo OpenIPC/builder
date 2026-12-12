@@ -456,6 +456,13 @@
       "note": "shared wireless adapter table"
     },
     {
+      "builder": "devices/ssc325_lite_mercury-ms200c/general/overlay/etc/wireless/usb",
+      "firmware": "general/overlay/etc/wireless/usb",
+      "blob": "731d2361d1fa68181a16f97f1dd685f4df6b526f",
+      "reconciled": "2026-12-09",
+      "note": "only the rtl8188fu-ssc325-mercury-ms200c arm (powers GPIO 16 before modprobe 8188fu and waits for wlan0)"
+    },
+    {
       "builder": "devices/ssc325_lite_tp-link-tapo-c310-v1/general/overlay/etc/wireless/usb",
       "firmware": "general/overlay/etc/wireless/usb",
       "blob": "f9df96bc190e8f8a11794f9410568eac10f50320",
@@ -729,13 +736,6 @@
       "note": "shared wireless adapter table"
     },
     {
-      "builder": "devices/t40_lite_movols-mo-805p/br-ext-chip-ingenic/board/t40/t40.generic.config",
-      "firmware": "br-ext-chip-ingenic/board/t40/t40.generic.config",
-      "blob": "d027af78c683d0cb625e94fb8b525d4d1d39466a",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
       "builder": "devices/hi3518ev300_lite_generic-rtl8188eu/br-ext-chip-hisilicon/board/hi3516ev200/hi3518ev300.generic-rtl8188eu.config",
       "firmware": "br-ext-chip-hisilicon/board/hi3516ev200/hi3518ev300.generic.config",
       "blob": "8534433dca5ef19f2132ad2d1f73f6f3e83ae1f5",
@@ -748,6 +748,20 @@
       "blob": "4841de402a40bbabbe0924b7403409f42a350504",
       "reconciled": "2026-12-01",
       "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x2-wq-bl/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-12",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x2-wq-bl/general/overlay/etc/wireless/usb",
+      "firmware": "general/overlay/etc/wireless/usb",
+      "blob": "731d2361d1fa68181a16f97f1dd685f4df6b526f",
+      "reconciled": "2026-12-12",
+      "note": "only the ssv6x5x-xm530v200-x2-wq-bl arm: firmware's xm_v200_wifi with power pad 163, inlined"
     }
   ],
   "builder_only_symbols": {
@@ -777,6 +791,13 @@
     "BR2_PACKAGE_MINI": "the mini variant is builder-only",
     "BR2_PACKAGE_MSPOSD": "FPV OSD; selected by wifibroadcast-ng, also set directly",
     "BR2_PACKAGE_ONVIF_SIMPLE_SERVER": "ONVIF for retail models that advertise it",
+    "BR2_PACKAGE_OPENIPC_WIFI_AP": {
+      "reason": "OpenIPC/firmware#3192: generic firmware defconfigs serve mostly wired boards, so Wi-Fi SoftAP onboarding/fallback is enabled per Wi-Fi camera profile here",
+      "devices": [
+        "ak3918ev200_lite_lookcam-v3089-v2/*/configs/*_defconfig",
+        "ak3918ev200_ultimate_lookcam-v3089-v2/*/configs/*_defconfig"
+      ]
+    },
     "BR2_PACKAGE_PHP": "upstream Buildroot; the PHP webui profiles",
     "BR2_PACKAGE_PHP_EXT_ZIP": "sub-option of PHP",
     "BR2_PACKAGE_RCJOYSTICK": "FPV RC input",

@@ -1,0 +1,22 @@
+#!/bin/sh
+
+set_gpio() {
+	[ "$2" -eq 1 ] && gpio set "$1" || gpio clear "$1"
+	sleep 1
+}
+
+# SigmaStar SSC325 Mercury MS200C v1.0
+# RTL8188FTV USB (0bda:f179) powered via GPIO 16 active-high
+if [ "$1" = "rtl8188fu-ssc325-mercury-ms200c" ]; then
+	set_gpio 16 1
+	modprobe 8188fu || exit 1
+	i=0
+	while [ ! -e /sys/class/net/wlan0 ] && [ "$i" -lt 15 ]; do
+		sleep 1
+		i=$((i + 1))
+	done
+	[ -e /sys/class/net/wlan0 ]
+	exit $?
+fi
+
+exit 1
