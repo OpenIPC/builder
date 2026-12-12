@@ -38,3 +38,16 @@
 # Built only so its Kconfig selects WIRELESS_EXT for atbm606x-openipc's
 # cfg80211 (see the kernel config fragment); nothing loads it.
 /lib/modules/4.19.91/kernel/drivers/staging/rtl8712/r8712u.ko
+#
+# nvtnpu-models also installs majestic's licence-plate models (Russian plates,
+# about 3.9 MB compressed), and with them the 16 MB NOR image does not fit
+# (16576K of 15808K). An indoor pan/tilt dome with a wide fixed lens cannot
+# read plates usefully anyway. The YOLOv8n person/vehicle/animal detector
+# (yolov8n.nvtm, yolov8n.json) stays.
+/usr/share/majestic/npu/lpr_spotter.nvtm
+/usr/share/majestic/npu/lpr_spotter.json
+/usr/share/majestic/npu/lpr_stn.nvtm
+/usr/share/majestic/npu/lpr_stn_head.bin
+/usr/share/majestic/npu/lpr_rec.nvtm
+/usr/share/majestic/npu/lpr_recognizer.json
+/usr/share/majestic/npu/lpr_dec.bin
