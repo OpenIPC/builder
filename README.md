@@ -142,6 +142,7 @@ ZTE K545                 T31X         SC4336    ATBM6012B_USB    NOR_16M   done
 XM IPG-G3-WR             GK7202V300   JXH63     ATBM60321S_USB   NOR_8M    done
 XM G2-WR-V (TFT robot)   GK7201V300   JXH63P    SSV6020_SDIO     NOR_8M    in progress, untested on hardware: LCD via openipc-spilcd, pan/tilt and IR-cut via mx2208a (motors)
 XM IPC-RM1-BLK7202V3     GK7202V300   SC223A    SV6115C/8188EUS  NOR_8M    video-yes, wifi-yes (ssv6x5x#1), pan/tilt-yes, ir+audio untested
+XM X2-WQ-BL              XM530V200    ?         SSV6355_USB      NOR_8M    new
 ```
 
 
