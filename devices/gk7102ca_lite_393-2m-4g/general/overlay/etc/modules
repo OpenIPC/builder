@@ -1,0 +1,5 @@
+vfat
+# The 74HC595's Q0-Q3 drive the tilt coils and Q4-Q7 the pan coils on this
+# head, the opposite of the module's default split, so the bit windows are
+# named explicitly. sr_gpios is sck,si,rck (CLK, DATA, LATCH).
+gpiostep sr_gpios=5,28,27 pan_bits=4,5,6,7 tilt_bits=0,1,2,3
