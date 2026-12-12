@@ -777,7 +777,13 @@
     "BR2_PACKAGE_MINI": "the mini variant is builder-only",
     "BR2_PACKAGE_MSPOSD": "FPV OSD; selected by wifibroadcast-ng, also set directly",
     "BR2_PACKAGE_ONVIF_SIMPLE_SERVER": "ONVIF for retail models that advertise it",
-    "BR2_PACKAGE_OPENIPC_WIFI_AP": "OpenIPC/firmware#3192: generic firmware defconfigs serve mostly wired boards, so Wi-Fi SoftAP onboarding/fallback is enabled per Wi-Fi camera profile here",
+    "BR2_PACKAGE_OPENIPC_WIFI_AP": {
+      "reason": "OpenIPC/firmware#3192: generic firmware defconfigs serve mostly wired boards, so Wi-Fi SoftAP onboarding/fallback is enabled per Wi-Fi camera profile here",
+      "devices": [
+        "ak3918ev200_lite_lookcam-v3089-v2/*/configs/*_defconfig",
+        "ak3918ev200_ultimate_lookcam-v3089-v2/*/configs/*_defconfig"
+      ]
+    },
     "BR2_PACKAGE_PHP": "upstream Buildroot; the PHP webui profiles",
     "BR2_PACKAGE_PHP_EXT_ZIP": "sub-option of PHP",
     "BR2_PACKAGE_RCJOYSTICK": "FPV RC input",
