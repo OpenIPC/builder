@@ -1,0 +1,11 @@
+# Sensors this board never has. The 393-2M-4G carries a JXF37 only; the other
+# two ISP tuning blobs are ~170 KiB each and push the squashfs past the
+# 4672 KiB rootfs partition of the 8 MiB NOR layout. sensor_detect identifies
+# the real sensor at boot, so a missing blob for an absent sensor is not used.
+/etc/sensors/sc1135.bin
+/etc/sensors/gc1034.bin
+
+# The board has no USB gadget (device) port and nothing in /etc/modules loads
+# these two; they are dead weight in the 4672 KiB rootfs partition.
+/lib/modules/3.4.43-Goke/kernel/drivers/usb/gadget/g_ether.ko
+/lib/modules/3.4.43-Goke/kernel/drivers/usb/gadget/fusb300_udc.ko

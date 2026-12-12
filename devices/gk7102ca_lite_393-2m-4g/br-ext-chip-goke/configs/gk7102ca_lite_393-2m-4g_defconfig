@@ -25,6 +25,12 @@ BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
 BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="https://github.com/openipc/linux/archive/$(OPENIPC_KERNEL).tar.gz"
 BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="$(EXTERNAL_VENDOR)/board/$(OPENIPC_SOC_FAMILY)/gk710xs.generic.config"
+# The stock U-Boot of this camera has no mmc/fatload and stock Linux has no
+# fw_setenv, so an SD-card install cannot set bootargs before the first boot.
+# The fragment bakes the cmdline (root=/dev/mtdblock3 + mtdparts) into the
+# kernel; after the first boot the env is normalised with fw_setenv and later
+# images may drop it. See the fragment file for the flash layout.
+BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(EXTERNAL_VENDOR)/board/$(OPENIPC_SOC_FAMILY)/gk7102ca_393_2m_4g_cmdline.config"
 BR2_LINUX_KERNEL_UIMAGE=y
 BR2_LINUX_KERNEL_XZ=y
 

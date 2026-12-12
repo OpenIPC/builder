@@ -78,3 +78,37 @@ Verified on hardware: 1080p15 video, sensor binding, Wi-Fi and Ethernet,
 PTZ through both the WebUI pad and `/ptz`, IR-cut/LEDs, `sysupgrade`.
 Not verified: the 4G link and audio (the SoC's majestic build has no audio
 backend yet).
+
+## First install from the stock firmware (no UART)
+
+The stock firmware of this board runs `/mnt/debug_cmd.sh` from an SD card as root
+(`/bak/start.sh`), so kernel + rootfs can be written from a FAT32 card with two
+`flashcp` calls and no UART. The stock system cannot set `bootargs` (no
+`fw_setenv`), so the image carries the command line in the kernel instead:
+
+* `br-ext-chip-goke/board/gk710x/gk7102ca_393_2m_4g_cmdline.config` — kernel
+  config fragment with `CONFIG_CMDLINE` + `CONFIG_CMDLINE_FORCE`:
+
+  ```
+  console=ttySGK0,115200 mem=35M rootfstype=squashfs root=/dev/mtdblock3
+  mtdparts=gk_flash:320K(uboot),1664K(kernel),1472K(rootfs_data),4672K(rootfs),64K(misc)
+  init=/init
+  ```
+
+* `general/overlay/etc/fw_env.config` — `mtd0 0x40000 0x10000 0x10000`, so the
+  bootargs can be normalised with `fw_setenv` from OpenIPC after the first boot;
+  later images may drop the fragment.
+
+The flash layout keeps the vendor U-Boot (320K) untouched and puts the rootfs
+into the stock `mtd`/`bak` area at `0x360000`. Sizes on 2026-12-12: kernel
+1 406 024 B (slot 1664K), rootfs 4 780 032 B (partition 4672K).
+
+`general/scripts/excludes/gk7102ca_lite.list` trims what this board never uses:
+the sc1135/gc1034 ISP blobs (the camera has a JXF37 only) and the USB-gadget
+modules (no gadget port). Without them the squashfs does not fit the 4672K
+rootfs partition.
+
+The card also needs `uImage.gk7102ca`, `rootfs.gk7102ca` and the flashing
+`debug_cmd.sh`; the full procedure and the SD-hook details are in
+`docs/flash-openipc-without-uart.md` §6 and
+`docs/stock-access-uart-wifi-2026-12-12.md`.
