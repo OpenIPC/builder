@@ -1,0 +1,66 @@
+#!/bin/sh
+#
+# Starts the TH14 voice processor. The microphones are wired to it and it
+# sends their sound to the SoC over I2S, 16 kHz, as the clock master. After
+# power-up it sends nothing until it has been reset and has answered a sync
+# frame on UART 3, which the device tree routes to DSI_GPIO 0 and 1. The
+# frames are the ones the stock firmware's thtool sends.
+#
+
+TTY=/dev/ttyS2
+RESET=132
+RX=/tmp/th14.rx
+
+# frame <command> <length, two bytes> [payload]
+# A request with sequence number 0. The checksum is left at 0, which the TH14 accepts.
+frame() {
+	printf "\x49\x4d\x49\x5a$1\x01\x00\x00$2\x00\x00\x00\x00$3" > $TTY
+}
+
+start() {
+	echo -n "Starting TH14: "
+	[ -d /sys/class/gpio/gpio$RESET ] || echo $RESET > /sys/class/gpio/export
+	echo low > /sys/class/gpio/gpio$RESET/direction
+	sleep 3
+
+	stty -F $TTY 115200 raw -echo -crtscts clocal
+	echo 1 > /sys/class/gpio/gpio$RESET/value
+
+	: > $RX
+	cat $TTY > $RX &
+	reader=$!
+	# The TH14 boot loader waits about 2 s for an upload before it starts the firmware.
+	usleep 2500000
+	i=0
+	while [ $i -lt 30 ] && [ "$(wc -c < $RX)" -lt 14 ]; do
+		frame '\x90' '\x00\x00'
+		usleep 250000
+		i=$((i + 1))
+	done
+	# Work mode 0 is the one the stock firmware selects for a call. Mode 1, its
+	# idle mode, measured 6 to 13 dB quieter.
+	frame '\xff' '\x01\x00' '\x00'
+	usleep 300000
+	kill $reader 2>/dev/null
+	answer=$(wc -c < $RX)
+	rm -f $RX
+	if [ "$answer" -ge 14 ]; then
+		echo "OK"
+	else
+		echo "FAIL"
+		logger -t th14 "no answer to sync, the microphone will be silent"
+		return 1
+	fi
+}
+
+case "$1" in
+	start | restart)
+		start
+		;;
+	stop)
+		;;
+	*)
+		echo "Usage: $0 {start|stop|restart}"
+		exit 1
+		;;
+esac
