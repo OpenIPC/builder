@@ -13,14 +13,28 @@
 #
 # Guarded by the board model so the same rootfs stays safe on other Anyka
 # boards, where GPIO 98 may mean something else.
+say() {
+	echo "S36wifipower: $*" >&2
+	logger -t wifipower "$*" 2>/dev/null
+}
+
+fail() {
+	say "$*"
+	exit 1
+}
+
 [ -r /proc/device-tree/model ] || exit 0
 grep -q "oQo ICF001" /proc/device-tree/model 2>/dev/null || exit 0
 
 case "$1" in
 start)
-	echo 98 > /sys/class/gpio/export 2>/dev/null
-	echo out > /sys/class/gpio/gpio98/direction
-	echo 1 > /sys/class/gpio/gpio98/value
+	# Exporting an already-exported GPIO fails with EBUSY, so only export
+	# when the sysfs node is absent.
+	if [ ! -d /sys/class/gpio/gpio98 ]; then
+		echo 98 > /sys/class/gpio/export || fail "cannot export GPIO 98"
+	fi
+	echo out > /sys/class/gpio/gpio98/direction || fail "cannot set GPIO 98 direction"
+	echo 1 > /sys/class/gpio/gpio98/value || fail "cannot raise GPIO 98"
 	;;
 esac
 exit 0
