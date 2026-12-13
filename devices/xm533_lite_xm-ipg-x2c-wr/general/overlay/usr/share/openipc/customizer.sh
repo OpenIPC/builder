@@ -14,7 +14,7 @@ fw_setenv wlandev ssv6155-xm533-ipg-x2c-wr
 #fw_setenv wlanpass 12345678
 #
 fw_setenv sdio_slot 1
-fw_setenv sdio_pdn 130
+fw_setenv sdio_pdn 0
 #
 # Set custom majestic settings
 #

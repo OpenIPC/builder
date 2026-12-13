@@ -13,9 +13,6 @@ BR2_TOOLCHAIN_EXTERNAL_CUSTOM_MUSL=y
 BR2_TOOLCHAIN_EXTERNAL_CXX=y
 
 # Kernel
-# The XM533 ("qiandaohu", xm530v300 in its modules) runs the XM530's kernel,
-# built uniprocessor as its vendor kernel and modules are, under its own
-# machine name.
 BR2_LINUX_KERNEL=y
 BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
 BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="https://github.com/openipc/linux/archive/$(OPENIPC_KERNEL).tar.gz"
