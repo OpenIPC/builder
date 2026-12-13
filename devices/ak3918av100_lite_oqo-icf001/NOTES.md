@@ -38,7 +38,19 @@ What this profile adds to the AK3918AV100 family image:
   would actually never fire (`sensor` stays out of the U-Boot env anyway),
   but pinning it keeps the name independent of that accident. `mdnsd`
   (upstream) advertises the A record, so the camera is found as
-  `openipc.local`.
+  `openipc.local`. The shared name is by design, not an oversight: the
+  naming mechanism (`S31hostname`, OpenIPC/firmware,
+  `general/overlay/etc/init.d/S31hostname`) has no per-unit source — it
+  derives the name from the U-Boot env (`soc`, `sensor`) or keeps the build
+  default, and `/etc/hostname.auto` is only a freeze marker whose content
+  is never read (`[ -f "$MARK" ]`). The MAC for an `openipc-<last4mac>`
+  suffix sits on wlan0, which on this board exists only after the S36
+  Wi-Fi rail and the USB driver bind; a profile-local script racing mdnsd
+  (S50) for it would be a second naming authority on a boot-time race, so
+  the supported route is an upstream hook in `S31hostname`. Until then two
+  cameras on one LAN share the name (as every OpenIPC camera without a
+  `sensor` in the env does) and differ by address and by the onboarding
+  SSID (`OpenIPC_<last4mac>`).
 - **Updates stay on this profile** (`fw_setenv upgrade` in `customizer.sh`):
   the family image has the EVB devicetree and would undo both of the above.
 
