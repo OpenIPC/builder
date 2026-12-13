@@ -83,7 +83,7 @@ NO_BUILD_SCRIPTS = {"enrich_manifest.py", "lint-workflow-shell.py",
                     "check-firmware-drift.py", "push_build.py", "soc_aliases.py",
                     "test_push_build.py"}
 NO_BUILD_FILES = {
-    ".github/CODEOWNERS", ".gitignore", "LICENSE", "package.sh", "repack.sh",
+    ".gitignore", "LICENSE", "package.sh", "repack.sh",
     # The drift checker's config. It records what has been reconciled against
     # OpenIPC/firmware; nothing reads it during a build, so re-pinning a blob
     # must not cost 107 device builds.
@@ -444,7 +444,6 @@ def self_test():
         (["NOTES.md"], 0, "notes"),
         (["CLAUDE.md"], 0, "agent instructions are markdown"),
         (["LICENSE"], 0, "licence"),
-        ([".github/CODEOWNERS"], 0, "codeowners"),
         ([".github/workflows/manifest.yml"], 0, "manifest never builds"),
         ([".github/scripts/enrich_manifest.py"], 0, "manifest script"),
         ([".github/workflows/lint.yml"], 0, "the workflow linter never builds"),
