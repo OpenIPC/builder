@@ -26,9 +26,10 @@ What this profile adds to the AK3918AV100 family image:
   Anyka boards.
 - **Wi-Fi onboarding.** The camera has no Ethernet port and the user has no
   UART, so a brand-new camera would be unreachable. `openipc-wifi-ap`
-  (upstream) serves a setup AP (`OpenIPC_<last4mac>`, 192.168.42.1) for 15
-  minutes on unclaimed cameras — empty root password, no `wlanssid` — and
-  returns after a power cycle until the STA has connected once. It rides on
+  (upstream) serves a setup AP (`OpenIPC_<last4mac>`, 192.168.42.1) for
+  900 s per power-up while the camera is unclaimed — root password still
+  empty; once the camera is claimed the AP stays for a short grace period and
+  goes away, whether or not it has joined a network. It rides on
   wpa_supplicant's built-in AP mode (`select WPA_SUPPLICANT_AP_SUPPORT`) and
   BusyBox udhcpd, both already in the family image's toolchain reach.
 - **The camera answers to `openipc`.** The overlay pins `/etc/hostname` to
