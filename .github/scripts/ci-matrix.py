@@ -99,8 +99,9 @@ SMOKE_WORKFLOWS = {"master.yml"}
 # proves nothing about which devices a later PR selects. The smoke set still
 # proves the matrix it emits drives a real build. Dropping CODEOWNERS (#313)
 # paid a full matrix for removing one line of classification; that is the cost
-# this stops. Alongside anything that reaches a build it still widens, as
-# master.yml does.
+# this stops. Only alone, though: with anything that reaches a build in the
+# same PR, the edited rules would be classifying that path for themselves, so
+# it widens to every device as it always did.
 SMOKE_SCRIPTS = {"ci-matrix.py"}
 
 # One target per way a build can differ: every SoC vendor, every architecture,
@@ -218,7 +219,7 @@ def classify(tree, changed, labels=(), event="pull_request", draft=False):
     if not changed:
         return _decision(full, True, reason="no file list available")
 
-    targets, smoked = set(), False
+    targets, smoked, selector = set(), False, False
     for path in changed:
         if (DOCS.match(path) or MARKDOWN.match(path) or GITHUB_META.match(path)
                 or path in NO_BUILD_FILES):
@@ -238,7 +239,7 @@ def classify(tree, changed, labels=(), event="pull_request", draft=False):
                 continue
             if script.group(1) in SMOKE_SCRIPTS:
                 targets.update(tree.smoke)
-                smoked = True
+                smoked = selector = True
                 continue
             return _decision(full, True, reason=f"{path} affects every device")
 
@@ -279,6 +280,9 @@ def classify(tree, changed, labels=(), event="pull_request", draft=False):
 
     if not targets:
         return _decision([], False, reason="nothing that reaches a build")
+    if selector and targets != set(tree.smoke):
+        return _decision(full, True,
+                         reason="the selector cannot narrow a change it ships with")
     if not smoked:
         return _decision(sorted(targets), True, reason="narrowed to the affected devices")
     if targets == set(tree.smoke):
@@ -460,9 +464,8 @@ def self_test():
         ([".github/scripts/ci-matrix.py"], smoke, "this file smoke-tests"),
         ([".github/scripts/ci-matrix.py", "README.md"],
          smoke, "this file plus something that never builds"),
-        ([".github/scripts/ci-matrix.py", "devices/t31_lite_wyze-v3b/x"],
-         smoke + (0 if "t31_lite_wyze-v3b" in tree.smoke else 1),
-         "this file plus a device is smoke plus that device"),
+        ([".github/scripts/ci-matrix.py", "devices/ssc337_lite_h3c-tc2101/x"],
+         full, "this file plus a device widens: it would classify that device"),
         ([".github/scripts/ci-matrix.py", "builder.sh"],
          full, "this file loses to anything that changes every build"),
         # Nothing that reaches a build.
