@@ -147,6 +147,22 @@ XM IPG-G3-WR             GK7202V300   JXH63     ATBM60321S_USB   NOR_8M    done
 XM G2-WR-V (TFT robot)   GK7201V300   JXH63P    SSV6020_SDIO     NOR_8M    in progress, untested on hardware: LCD via openipc-spilcd, pan/tilt and IR-cut via mx2208a (motors)
 XM IPC-RM1-BLK7202V3     GK7202V300   SC223A    SV6115C/8188EUS  NOR_8M    video-yes, wifi-yes (ssv6x5x#1), pan/tilt-yes, ir+audio untested
 XM X2-WQ-BL              XM530V200    ?         SSV6355_USB      NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
+XM X2-WQ2                XM530V200    ?         XM713G_USB       NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
+XM X4-WEQ                XM530V200    ?         SSV6158M_SDIO    NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
+XM X2S-WR-BL             XM530V200    ?         SSV6158M_SDIO    NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware; 64 MB RAM: no video expected until OpenIPC/firmware#3226 (unmerged) lands
+XM X6C-WEQ               XM530V200    2xSC2336P ATBM6012B_USB    NOR_8M    new, untested on hardware
+XM X6-WEQ                XM530V200    ?         SSV6020_SDIO     NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
+XM IPG-X6-WEQ2           XM530V200    ?         SSV6020_SDIO     NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
+XM X3-WQ-B               XM533        ?         SSV6020_SDIO     NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware, pan/tilt via open_motor
+XM X6E-WEQ               XM535D1      ?         ATBM6012B_USB    NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
+XM 85X40                 XM530V200    ?         -                NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware; 64 MB RAM: no video expected until OpenIPC/firmware#3226 (unmerged) lands
+XM X4-WQ2                XM530V200    ?         XM713G_USB       NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
+XM X2-WQ                 XM530V200    ?         XM713G_USB       NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware; 64 MB RAM: no video expected until OpenIPC/firmware#3226 (unmerged) lands
+XM X2-WQ-M               XM530V200    ?         XM713G_USB       NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware; 64 MB RAM: no video expected until OpenIPC/firmware#3226 (unmerged) lands
+XM X2-WR                 XM530V200    ?         XM713G_USB       NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware; 64 MB RAM: no video expected until OpenIPC/firmware#3226 (unmerged) lands
+XM X3-WR-BL              XM530V200    ?         SSV6158M_SDIO    NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware; 64 MB RAM: no video expected until OpenIPC/firmware#3226 (unmerged) lands
+XM K80XV40               XM530V200    ?         ATBM6012B_USB    NOR_16M   new, sensor not named by the stock firmware (autodetected), untested on hardware
+XM IPG-X2C-WR            XM533        ?         SSV6256P_SDIO    NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware; ssv615x-openipc untested on SDIO; 64 MB RAM: no video expected until OpenIPC/firmware#3226 (unmerged) lands
 ```
 
 

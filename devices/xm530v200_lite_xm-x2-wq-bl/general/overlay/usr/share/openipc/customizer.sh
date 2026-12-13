@@ -13,9 +13,8 @@ fw_setenv wlandev ssv6x5x-xm530v200-x2-wq-bl
 #fw_setenv wlanssid Router
 #fw_setenv wlanpass 12345678
 #
-# Set the SD card power pad
-#
-fw_setenv sdio_pdn 0
+fw_setenv sdio_slot 1
+fw_setenv sdio_pdn 160
 #
 # Set custom majestic settings
 #

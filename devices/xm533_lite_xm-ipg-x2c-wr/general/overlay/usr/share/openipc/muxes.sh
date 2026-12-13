@@ -1,0 +1,4 @@
+#!/bin/sh
+devmem 0x1002008c 32 0x400
+usleep 10000
+devmem 0x1002008c 32 0xc00
