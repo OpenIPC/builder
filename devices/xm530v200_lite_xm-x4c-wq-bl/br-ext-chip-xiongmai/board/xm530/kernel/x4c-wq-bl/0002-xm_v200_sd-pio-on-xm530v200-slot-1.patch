@@ -1,0 +1,45 @@
+From: lexleite <lexleite@users.noreply.github.com>
+Subject: [PATCH] xm_v200_sd: PIO on the XM530V200's slot 1
+
+On this slot arasan's ADMA2 reads of more than one segment never
+complete: no transfer-complete interrupt, arasan's 5 s timer fires
+("timed out sending r/w cmd command, card status 0xb00") and the card
+is left in its data state. A single 4 KB read (the partition table)
+works, so the card is detected and then every mount fails.
+
+With use_pio the same card reads, mounts and lists its files (X4C-WQ-BL,
+SanDisk 2 GB, ~5 MB/s, no errors). Add a per-slot pio flag and set it
+for this slot only; the other chips keep DMA.
+
+--- a/drivers/mmc/host/xm_v200_sd.c
++++ b/drivers/mmc/host/xm_v200_sd.c
+@@ -67,6 +67,7 @@
+ 	unsigned int rst_reg;		/* SYS register, 0x5d10xxxx then 1 */
+ 	u32 rst_val;
+ 	bool rst_unlock;		/* REG_SYS_SOFT_RSTEN around it */
++	bool pio;			/* ADMA stalls on this slot: use PIO */
+ };
+ 
+ /*
+@@ -98,6 +99,13 @@
+ 		.clk_phase_reg = 0xc34, .clk_phase_default = 0x1a0,
+ 		.data_phase_reg = 0xcb0, .data_phase_default = 0x10,
+ 		.rst_reg = 0x110, .rst_val = 0x5d103000, .rst_unlock = true,
++		/*
++		 * ADMA2 reads of more than one segment never complete here (no
++		 * transfer-complete interrupt: arasan's 5 s timer fires and the
++		 * card is left in its data state, status 0xb00). PIO reads and
++		 * mounts the card (X4C-WQ-BL, SanDisk 2 GB, ~5 MB/s).
++		 */
++		.pio = true,
+ 	},
+ 	{	/* sdio1_sd.ko of an X3-WQ-B, V5.04.R02.20250828 */
+ 		.name = "xm533", .slot = 1,
+@@ -332,6 +340,7 @@
+ 	}
+ 
+ 	xm_sd_pdata.need_detect = detect && xm_sd->cd_pad;
++	xm_sd_pdata.use_pio = xm_sd->pio;
+ 	xm_sd_pdata.sdio_4bit_data = bit == 4;
+ 
+ 	res[0].name = "sd_addr";

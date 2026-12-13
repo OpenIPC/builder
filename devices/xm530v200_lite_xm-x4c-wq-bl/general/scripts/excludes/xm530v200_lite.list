@@ -1,0 +1,11 @@
+# open_dwc2 reports a false overcurrent on this board and never powers the
+# USB port; load_xiongmai and /etc/wireless/usb fall back to the vendor
+# dwc2.ko + xm_usb0.ko, which work.
+/lib/modules/3.10.103+/extra/open_dwc2.ko
+/lib/modules/3.10.103+/extra/open_xm_usb0.ko
+# ssv6x5x is a full-MAC driver: it needs cfg80211 alone.
+/lib/modules/3.10.103+/kernel/net/mac80211/mac80211.ko
+# USB Wi-Fi from the generic kernel config; this board has an SV6115C.
+/lib/modules/3.10.103+/kernel/drivers/net/wireless/zd1201.ko
+# SDIO Wi-Fi host; this board's Wi-Fi is on USB.
+/lib/modules/3.10.103+/kernel/drivers/mmc/host/xm_v200_sdio_wifi.ko

@@ -1,0 +1,14 @@
+#!/bin/sh
+#
+# Pads the board needs set before modules and majestic start.
+#
+# Pan pad 89 comes up muxed to an alternate function (pad register 0x28),
+# and gpio-xm530 refuses a muxed pad (-EBUSY), so gpiostep, loaded from
+# /etc/modules by S35modules, fails. The stock kmotor.ko writes the whole
+# pad register; do the same: plain GPIO, output low (coil off).
+
+case "$1" in
+	start)
+		devmem 0x10020164 32 0x400
+		;;
+esac
