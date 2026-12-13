@@ -55,8 +55,8 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fi
 # derived rather than listed because adding a camera IS the work here -- 8 of
 # the 10 PRs open when this landed add a device, and 14% of recent commits do.
 # A written-down list would mean every one of them also edits this file, and a
-# change to this file cannot narrow (it is what does the narrowing), so
-# registering a camera would cost a full 107-device build to prove one.
+# change to this file never narrows below the smoke set (see SMOKE_SCRIPTS), so
+# registering a camera would cost a smoke build to prove one.
 #
 # This is the opposite call to OpenIPC/firmware's ci-matrix.py, deliberately.
 # There the matrix is curated -- 29 defconfigs are intentionally never built and
@@ -91,11 +91,17 @@ NO_BUILD_FILES = {
 }
 
 # CI plumbing: decides how the build runs, cannot change a byte of what it
-# produces. Gets SMOKE_TARGETS. ci-matrix.py is deliberately absent: it is what
-# decides the matrix, so it cannot be trusted to decide a smaller one for
-# itself. Adding a device does not touch it -- that is the point of deriving
-# the list -- so this costs a full matrix only when the rules themselves move.
+# produces. Gets SMOKE_TARGETS.
 SMOKE_WORKFLOWS = {"master.yml"}
+# This file is plumbing too. It used to widen to every device, on the theory
+# that it cannot be trusted to narrow for itself -- but no image depends on it,
+# --self-test is what proves its classification, and building 175 devices
+# proves nothing about which devices a later PR selects. The smoke set still
+# proves the matrix it emits drives a real build. Dropping CODEOWNERS (#313)
+# paid a full matrix for removing one line of classification; that is the cost
+# this stops. Alongside anything that reaches a build it still widens, as
+# master.yml does.
+SMOKE_SCRIPTS = {"ci-matrix.py"}
 
 # One target per way a build can differ: every SoC vendor, every architecture,
 # every toolchain tuple, every variant, and both of the shared device
@@ -129,6 +135,10 @@ SMOKE_TARGETS = [
 # swallow LICENSES/vendor.txt and READMEgenerator.c and skip CI for real files.
 DOCS = re.compile(r"^(?:docs/|archive/|(?:LICENSE|README)(?:\.[^/]*)?$)")
 MARKDOWN = re.compile(r"^(?!devices/|package/).*\.md$")
+# Repository metadata GitHub reads and no build does. A pattern, not a
+# NO_BUILD_FILES entry: that list must name files that exist, so deleting one
+# of these would mean editing this file (#313).
+GITHUB_META = re.compile(r"^\.github/(?:CODEOWNERS$|PULL_REQUEST_TEMPLATE\.md$|ISSUE_TEMPLATE/)")
 WORKFLOW = re.compile(r"^\.github/workflows/([^/]+)$")
 GITHUB_SCRIPT = re.compile(r"^\.github/scripts/([^/]+)$")
 DEVICE_PATH = re.compile(r"^devices/([^/]+)/(.*)$")
@@ -210,7 +220,8 @@ def classify(tree, changed, labels=(), event="pull_request", draft=False):
 
     targets, smoked = set(), False
     for path in changed:
-        if DOCS.match(path) or MARKDOWN.match(path) or path in NO_BUILD_FILES:
+        if (DOCS.match(path) or MARKDOWN.match(path) or GITHUB_META.match(path)
+                or path in NO_BUILD_FILES):
             continue
         workflow = WORKFLOW.match(path)
         if workflow:
@@ -224,6 +235,10 @@ def classify(tree, changed, labels=(), event="pull_request", draft=False):
         script = GITHUB_SCRIPT.match(path)
         if script:
             if script.group(1) in NO_BUILD_SCRIPTS:
+                continue
+            if script.group(1) in SMOKE_SCRIPTS:
+                targets.update(tree.smoke)
+                smoked = True
                 continue
             return _decision(full, True, reason=f"{path} affects every device")
 
@@ -378,8 +393,12 @@ def self_test():
         problems.append(
             f"{name} is both a no-build and a smoke workflow; the no-build list "
             f"wins and the smoke entry never fires")
+    for name in sorted(NO_BUILD_SCRIPTS & SMOKE_SCRIPTS):
+        problems.append(
+            f"{name} is both a no-build and a smoke script; the no-build list "
+            f"wins and the smoke entry never fires")
     for names, directory in [(NO_BUILD_WORKFLOWS | SMOKE_WORKFLOWS, "workflows"),
-                             (NO_BUILD_SCRIPTS, "scripts")]:
+                             (NO_BUILD_SCRIPTS | SMOKE_SCRIPTS, "scripts")]:
         for name in sorted(names):
             if not os.path.exists(os.path.join(REPO_ROOT, ".github", directory, name)):
                 problems.append(
@@ -427,7 +446,6 @@ def self_test():
         (["package/kc110-board-support/Config.in"],
          full, "package/ is copied into every build"),
         (["package/demo-openipc/src/demo-openipc.c"], full, "same for its sources"),
-        ([".github/scripts/ci-matrix.py"], full, "this file"),
         ([".github/workflows/some-new-thing.yml"], full, "an unknown workflow widens"),
         ([".github/scripts/some-new-thing.sh"], full, "an unknown script widens"),
         (["some-new-top-level-file"], full, "an unknown path widens"),
@@ -439,11 +457,23 @@ def self_test():
          smoke, "smoke plus something that never builds"),
         ([".github/workflows/master.yml", "builder.sh"],
          full, "smoke loses to anything that changes a build"),
+        ([".github/scripts/ci-matrix.py"], smoke, "this file smoke-tests"),
+        ([".github/scripts/ci-matrix.py", "README.md"],
+         smoke, "this file plus something that never builds"),
+        ([".github/scripts/ci-matrix.py", "devices/t31_lite_wyze-v3b/x"],
+         smoke + (0 if "t31_lite_wyze-v3b" in tree.smoke else 1),
+         "this file plus a device is smoke plus that device"),
+        ([".github/scripts/ci-matrix.py", "builder.sh"],
+         full, "this file loses to anything that changes every build"),
         # Nothing that reaches a build.
         (["README.md"], 0, "readme"),
         (["NOTES.md"], 0, "notes"),
         (["CLAUDE.md"], 0, "agent instructions are markdown"),
         (["LICENSE"], 0, "licence"),
+        ([".github/CODEOWNERS"], 0, "codeowners, present or not"),
+        ([".github/PULL_REQUEST_TEMPLATE.md"], 0, "the PR template"),
+        ([".github/ISSUE_TEMPLATE/bug.yml"], 0, "issue templates"),
+        ([".github/CODEOWNERS.bak"], full, "metadata names are anchored"),
         ([".github/workflows/manifest.yml"], 0, "manifest never builds"),
         ([".github/scripts/enrich_manifest.py"], 0, "manifest script"),
         ([".github/workflows/lint.yml"], 0, "the workflow linter never builds"),
