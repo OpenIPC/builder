@@ -34,15 +34,16 @@ fw_setenv ptz_caps 'pan tilt'
 #
 # Night mode, confirmed on this board with the Day / Night pin map: the IR-cut
 # filter is a single pad (DSI 1, LOW at night), the IR lamp DSI 8 and the white
-# lamp DSI 9 (both lit HIGH), the photocell DSI 7 (HIGH when dark). The XM
-# IVG-N8S table in the wiki has the photocell and white lamp the other way
-# round.
+# lamp DSI 9 (both lit HIGH). The photocell is not a GPIO: DSI 7 (231), which
+# read HIGH "in the dark", is the Wi-Fi module's power switch (stock
+# LIBXMDVR.json WlanParams PowerGpio [7, 7], on when low), and majestic holding
+# it as an input left the ATBM6062 unpowered. Stock reads the light level as
+# IRStatusGpio [6, 0] = A_GPIO0, the ADC's first input; not configured here
+# until that reading is verified.
 #
 cli -s .nightMode.irCutPin1 225
 cli -s .nightMode.irCutSingleInvert true
 cli -s .nightMode.backlightPin 232
 cli -s .nightMode.whiteLightPin 233
-cli -s .nightMode.lightMonitor true
-cli -s .nightMode.lightSensorPin 231
 
 exit 0

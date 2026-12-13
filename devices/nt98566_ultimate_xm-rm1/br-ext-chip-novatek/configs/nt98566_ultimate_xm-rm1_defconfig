@@ -54,6 +54,12 @@ BR2_OPENIPC_MAJESTIC="ultimate"
 # Wi-Fi: the on-board AltoBeam ATBM6062 on USB, which the stock firmware drives
 # with atbm6062u.ko (insmod atbm6062u.ko wifi_bt_comb=1 in its loadpublic).
 BR2_PACKAGE_ATBM606X_OPENIPC=y
+# wpa_supplicant joins the network S40network is given (wlanssid/wlanpass);
+# without it ifup wlan0 stops at "wpa_passphrase: not found".
+BR2_PACKAGE_WIRELESS_TOOLS=y
+BR2_PACKAGE_WPA_SUPPLICANT=y
+BR2_PACKAGE_WPA_SUPPLICANT_CLI=y
+BR2_PACKAGE_WPA_SUPPLICANT_PASSPHRASE=y
 BR2_PACKAGE_DROPBEAR_OPENIPC=y
 BR2_PACKAGE_EXFAT_OPENIPC=y
 BR2_PACKAGE_IPCTOOL=y
