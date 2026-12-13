@@ -43,12 +43,13 @@ What this profile adds to the AK3918AV100 family image:
   the family image has the EVB devicetree and would undo both of the above.
 
 The part is an ImageDesign MIS5001 (it reports MIS4001's chip id, hence the
-names in the port — OpenIPC/firmware#3147). Video is covered now:
-`open_sensor_mis4001.ko`, an open MIS4001 driver in the
-anyka-opensdk-ak3918av100 package, ships with the family image, and this
-profile adds the two pieces that stay board-specific — the factory ISP
-tuning (`/etc/sensor/isp_mis4001_mipi_2lane_av100.conf`) with one manual
-white-balance record on top (`wb_type=0`, `r/g/b=2048/256/128` at
+names in the port — OpenIPC/firmware#3147). The driver and the tuning are in
+the image now, but the video is not done: the 2-D picture still comes out
+row-flat (OpenIPC/firmware#3185). `open_sensor_mis4001.ko`, an open MIS4001
+driver in the anyka-opensdk-ak3918av100 package, ships with the family
+image, and this profile adds the two pieces that stay board-specific — the
+factory ISP tuning (`/etc/sensor/isp_mis4001_mipi_2lane_av100.conf`) with
+one manual white-balance record on top (`wb_type=0`, `r/g/b=2048/256/128` at
 `0x1405C`; the factory WB leaves the picture visibly blue under OpenIPC,
 the rest of the blob is untouched, md5 `6722247a…` → `17bf9b3d…`), and the
 verified module options (`/etc/modprobe.d/mis4001.conf`, `mode=1 lane_mbps=675`;
@@ -56,8 +57,5 @@ verified module options (`/etc/modprobe.d/mis4001.conf`, `mode=1 lane_mbps=675`;
 device tree). The excludes list still prunes every sensor driver and ISP
 conf the family image carries for the other sensors: none of them can bind
 this chip.
-
-The row-flat picture this sensor produces under OpenIPC is tracked in
-OpenIPC/firmware#3185 and is not addressed here.
 
 [logo]: https://openipc.org/assets/openipc-logo-black.svg
