@@ -69,8 +69,9 @@ BR2_PACKAGE_LIBOGG_OPENIPC=y
 BR2_PACKAGE_MAJESTIC=y
 BR2_PACKAGE_MAJESTIC_WEBUI=y
 BR2_PACKAGE_MBEDTLS_OPENIPC=y
-# The camera is found by name on the LAN (openipc.local): mdnsd advertises the
-# host's A record (the upstream package; our own static binary stays out).
+# The camera is found by name on the LAN: mdnsd advertises the host's A record
+# (the upstream package; our own static binary stays out), the name is the
+# standard one — <soc>-<sensor> or the build default (see S31hostname).
 BR2_PACKAGE_MDNSD_OPENIPC=y
 BR2_PACKAGE_MOTORS=y
 # First boot has no way in: the board has no Ethernet port and the user has no

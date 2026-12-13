@@ -32,25 +32,16 @@ What this profile adds to the AK3918AV100 family image:
   goes away, whether or not it has joined a network. It rides on
   wpa_supplicant's built-in AP mode (`select WPA_SUPPLICANT_AP_SUPPORT`) and
   BusyBox udhcpd, both already in the family image's toolchain reach.
-- **The camera answers to `openipc`.** The overlay pins `/etc/hostname` to
-  `openipc` and freezes it with an empty `/etc/hostname.auto`, so
-  `S31hostname` never renames it to `<soc>-<sensor>` — which for this camera
-  would actually never fire (`sensor` stays out of the U-Boot env anyway),
-  but pinning it keeps the name independent of that accident. `mdnsd`
-  (upstream) advertises the A record, so the camera is found as
-  `openipc.local`. The shared name is by design, not an oversight: the
-  naming mechanism (`S31hostname`, OpenIPC/firmware,
-  `general/overlay/etc/init.d/S31hostname`) has no per-unit source — it
-  derives the name from the U-Boot env (`soc`, `sensor`) or keeps the build
-  default, and `/etc/hostname.auto` is only a freeze marker whose content
-  is never read (`[ -f "$MARK" ]`). The MAC for an `openipc-<last4mac>`
-  suffix sits on wlan0, which on this board exists only after the S36
-  Wi-Fi rail and the USB driver bind; a profile-local script racing mdnsd
-  (S50) for it would be a second naming authority on a boot-time race, so
-  the supported route is an upstream hook in `S31hostname`. Until then two
-  cameras on one LAN share the name (as every OpenIPC camera without a
-  `sensor` in the env does) and differ by address and by the onboarding
-  SSID (`OpenIPC_<last4mac>`).
+- **The hostname follows the OpenIPC naming.** The profile does not pin it:
+  the standard `S31hostname` (OpenIPC/firmware) sets the name —
+  `<soc>-<sensor>` once the U-Boot env carries both `soc` and `sensor`, the
+  build default `openipc-ak3918av100` (`BR2_TARGET_GENERIC_HOSTNAME` in
+  `general/openipc.fragment`) before that — and keeps `/etc/hosts` in sync
+  without overwriting a name the user has set. `mdnsd` (upstream) advertises
+  the A record, so the camera is found as `<name>.local`: on this camera
+  `ak3918av100-mis4001.local` once `sensor` is in the env, and the build
+  default `openipc-ak3918av100.local` until then. The current name is always
+  in `/etc/hostname`.
 - **Updates stay on this profile** (`fw_setenv upgrade` in `customizer.sh`):
   the family image has the EVB devicetree and would undo both of the above.
 
