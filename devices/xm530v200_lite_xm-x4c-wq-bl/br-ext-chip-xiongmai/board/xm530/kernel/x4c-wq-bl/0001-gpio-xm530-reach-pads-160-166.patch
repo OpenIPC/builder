@@ -1,6 +1,3 @@
-From: lexleite <lexleite@users.noreply.github.com>
-Subject: [PATCH] gpio-xm530: reach the XM530V200's pads 160..166
-
 The XM530V200 has a second pad bank at 160..166, which boards wire to
 Wi-Fi power, SD power, the reset key, the speaker amplifier and the IR-cut
 (X4C-WQ-BL: 163, 160, 161, 162, 165/166). With 100 pads majestic cannot
