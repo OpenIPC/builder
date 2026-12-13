@@ -1,0 +1,15 @@
+#!/bin/sh
+
+if [ "$1" = "ssv6155-xm533-ipg-x2c-wr" ]; then
+	modprobe xm_v200_sdio_wifi slot=0 value=130 phase=0x170 || exit 1
+	modprobe ssv6155 || exit 1
+	i=0
+	while [ ! -e /sys/class/net/wlan0 ] && [ $i -lt 10 ]; do
+		sleep 1
+		i=$((i + 1))
+	done
+	[ -e /sys/class/net/wlan0 ]
+	exit $?
+fi
+
+exit 1
