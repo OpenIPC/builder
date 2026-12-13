@@ -759,9 +759,142 @@
     {
       "builder": "devices/xm530v200_lite_xm-x2-wq-bl/general/overlay/etc/wireless/usb",
       "firmware": "general/overlay/etc/wireless/usb",
-      "blob": "731d2361d1fa68181a16f97f1dd685f4df6b526f",
-      "reconciled": "2026-12-12",
+      "blob": "cf1e27b4a0b7568ef4b077cd89cc9ff8e53fce1c",
+      "reconciled": "2026-12-13",
       "note": "only the ssv6x5x-xm530v200-x2-wq-bl arm: firmware's xm_v200_wifi with power pad 163, inlined"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x2-wq2/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x4-weq/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x4-weq/general/overlay/etc/wireless/sdio",
+      "firmware": "general/overlay/etc/wireless/sdio",
+      "blob": "6c25844fea78fe95abbf8115bcc480e8eb557bae",
+      "reconciled": "2026-12-13",
+      "note": "only the ssv6020-xm530v200-x4-weq arm: xm_v200_sdio_wifi on slot 1 with power pad 87, as firmware's ssv6020-xm533-x3-wq-b arm"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x2s-wr-bl/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x2s-wr-bl/general/overlay/etc/wireless/sdio",
+      "firmware": "general/overlay/etc/wireless/sdio",
+      "blob": "6c25844fea78fe95abbf8115bcc480e8eb557bae",
+      "reconciled": "2026-12-13",
+      "note": "only the ssv6020-xm530v200-x2s-wr-bl arm: xm_v200_sdio_wifi on slot 0 with power pad 130, as firmware's ssv6020-xm533-x3-wq-b arm"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x6c-weq/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x6-weq/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x6-weq/general/overlay/etc/wireless/sdio",
+      "firmware": "general/overlay/etc/wireless/sdio",
+      "blob": "6c25844fea78fe95abbf8115bcc480e8eb557bae",
+      "reconciled": "2026-12-13",
+      "note": "only the ssv6020-xm530v200-x6-weq arm: xm_v200_sdio_wifi on slot 1 with power pad 87, as firmware's ssv6020-xm533-x3-wq-b arm"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-ipg-x6-weq2/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-ipg-x6-weq2/general/overlay/etc/wireless/sdio",
+      "firmware": "general/overlay/etc/wireless/sdio",
+      "blob": "6c25844fea78fe95abbf8115bcc480e8eb557bae",
+      "reconciled": "2026-12-13",
+      "note": "only the ssv6020-xm530v200-ipg-x6-weq2 arm: xm_v200_sdio_wifi on slot 1 with power pad 87, as firmware's ssv6020-xm533-x3-wq-b arm"
+    },
+    {
+      "builder": "devices/xm535d1_lite_xm-x6e-weq/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x4-wq2/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x2-wq/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x2-wq-m/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x2-wr/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x3-wr-bl/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x3-wr-bl/general/overlay/etc/wireless/sdio",
+      "firmware": "general/overlay/etc/wireless/sdio",
+      "blob": "6c25844fea78fe95abbf8115bcc480e8eb557bae",
+      "reconciled": "2026-12-13",
+      "note": "only the ssv6020-xm530v200-x3-wr-bl arm: xm_v200_sdio_wifi on slot 0 with power pad 130, as firmware's ssv6020-xm533-x3-wq-b arm"
+    },
+    {
+      "builder": "devices/xm533_lite_xm-ipg-x2c-wr/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm533_lite_xm-ipg-x2c-wr/general/overlay/etc/wireless/sdio",
+      "firmware": "general/overlay/etc/wireless/sdio",
+      "blob": "6c25844fea78fe95abbf8115bcc480e8eb557bae",
+      "reconciled": "2026-12-13",
+      "note": "only the ssv6155-xm533-ipg-x2c-wr arm: xm_v200_sdio_wifi on slot 0 with power pad 130, then ssv6155 (SSV6256P) in place of ssv6x5x"
     }
   ],
   "builder_only_symbols": {
@@ -815,7 +948,13 @@
     "BR2_PACKAGE_W1_DS18B20": "1-wire temperature sensor on specific models",
     "BR2_PACKAGE_WEBUI": "the PHP webui, builder-only",
     "BR2_PACKAGE_WIFIBROADCAST": "FPV, builder-only",
-    "BR2_PACKAGE_WIFIBROADCAST_NG": "FPV, builder-only"
+    "BR2_PACKAGE_WIFIBROADCAST_NG": "FPV, builder-only",
+    "BR2_PACKAGE_SSV615X_OPENIPC": {
+      "reason": "SSV6006-family SDIO Wi-Fi (ssv6155): no firmware defconfig carries the SSV6256P",
+      "devices": [
+        "xm533_lite_xm-ipg-x2c-wr/*/configs/*_defconfig"
+      ]
+    }
   },
   "known_dead_symbols": {
     "BR2_PACKAGE_APFPV_GREG": "no Kconfig in buildroot, firmware or here, so kconfig ignores the line. Set by the four *_apfpv_greg-generic-* devices, which suggests a package that was never landed. Left in place deliberately: removing it is a maintainer's call about those devices, not a side effect of adding this check.",
