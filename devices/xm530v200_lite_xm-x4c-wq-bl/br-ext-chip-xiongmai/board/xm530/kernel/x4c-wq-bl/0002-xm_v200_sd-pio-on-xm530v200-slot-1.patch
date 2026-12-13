@@ -1,6 +1,3 @@
-From: lexleite <lexleite@users.noreply.github.com>
-Subject: [PATCH] xm_v200_sd: PIO on the XM530V200's slot 1
-
 On this slot arasan's ADMA2 reads of more than one segment never
 complete: no transfer-complete interrupt, arasan's 5 s timer fires
 ("timed out sending r/w cmd command, card status 0xb00") and the card
