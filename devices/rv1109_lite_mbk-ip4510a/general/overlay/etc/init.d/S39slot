@@ -1,0 +1,23 @@
+#!/bin/sh
+# Mark the current OpenIPC slot successful with the stock updateEngine,
+# run in place from the read-only stock slot. No vendor file is copied
+# into the OpenIPC rootfs.
+case "$1" in
+start)
+	case "$(cat /proc/cmdline 2>/dev/null)" in
+		*slot_suffix=_a*) OTHER=p7 ;;  # OpenIPC on A, stock on B
+		*slot_suffix=_b*) OTHER=p6 ;;  # OpenIPC on B, stock on A
+		*) exit 0 ;;
+	esac
+	[ -b "/dev/mmcblk0${OTHER}" ] || exit 0
+	mkdir -p /mnt/vendor /dev/block/by-name
+	mount -t squashfs -o ro "/dev/mmcblk0${OTHER}" /mnt/vendor 2>/dev/null || exit 0
+	if [ -x /mnt/vendor/usr/bin/updateEngine ]; then
+		# p3 is misc in this board's GPT (p4/p5 boot_a/b, p6/p7 system_a/b).
+		ln -sf /dev/mmcblk0p3 /dev/block/by-name/misc
+		LD_LIBRARY_PATH=/mnt/vendor/usr/lib \
+			/mnt/vendor/usr/bin/updateEngine --misc=now >/dev/null 2>&1 || true
+	fi
+	umount /mnt/vendor 2>/dev/null || true
+	;;
+esac
