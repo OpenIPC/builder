@@ -21,13 +21,16 @@ fw_setenv wlandev atbm606x-generic-usb
 #fw_setenv wlanssid Router
 #fw_setenv wlanpass 12345678
 #
-# Pan/tilt: two unipolar steppers straight from GPIO, pan coils first, then
-# tilt. Stock loadpublic: XmMotor gpio_pin=0x76,0x75,0x74,0x73,0x22,0x23,0x7A,0x70
-# x_stepmax=8388 y_stepmax=1438, packed as XM's group << 4 | pin with group 7
-# the DSI pads and group 2 the S pads.
+# Pan/tilt: two unipolar steppers straight from GPIO. Stock loadpublic:
+# XmMotor gpio_pin=0x76,0x75,0x74,0x73,0x22,0x23,0x7A,0x70 x_stepmax=8388
+# y_stepmax=1438, packed as XM's group << 4 | pin with group 7 the DSI pads and
+# group 2 the S pads. Tested on the board with gpio-motors' half-step sequence:
+# 230 229 228 227 is the tilt motor (that order steps down) and 66 67 234 224
+# the pan motor (that order steps left). gpio-motors takes pan first and the
+# web pad sends right and up as positive, so each four is listed reversed.
 #
 fw_setenv ptz_control gpio
-fw_setenv ptz_gpio '230 229 228 227 66 67 234 224'
+fw_setenv ptz_gpio '224 234 67 66 227 228 229 230'
 fw_setenv ptz_caps 'pan tilt'
 #
 # Set majestic settings
