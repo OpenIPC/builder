@@ -1,5 +1,5 @@
 # OpenIPC builder build index
-# generated_at=2026-12-13T13:12:25Z
+# generated_at=2026-12-14T07:03:47Z
 # columns: build_id platform flash size url
 nightly-20261213-011eb75 ak3918av130_lite_yoton-ws03 nor 5837955 https://github.com/OpenIPC/builder/releases/download/nightly-20261213-011eb75/ak3918av130_lite_yoton-ws03-nor.tgz
 nightly-20261213-011eb75 ak3918ev200_lite_lookcam-v3089-v2 nor 5859527 https://github.com/OpenIPC/builder/releases/download/nightly-20261213-011eb75/ak3918ev200_lite_lookcam-v3089-v2-nor.tgz
