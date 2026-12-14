@@ -76,6 +76,10 @@ BR2_PACKAGE_MAJESTIC_WEBUI=y
 BR2_PACKAGE_MAJESTIC=y
 BR2_PACKAGE_MBEDTLS_OPENIPC=y
 BR2_PACKAGE_MOTORS=y
+# gpio-motors drives the two unipolar steppers straight from GPIO
+# (ptz_control=gpio, ptz_gpio in customizer.sh); the web interface's PTZ pad
+# calls it, and without it the pad has nothing to move the head with.
+BR2_PACKAGE_GPIO_MOTORS=y
 BR2_PACKAGE_NOVATEK_OSDRV_NT9856X=y
 BR2_PACKAGE_NOVATEK_OPENSDK=y
 BR2_PACKAGE_NVTNPU_MODELS=y
