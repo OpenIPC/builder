@@ -23,8 +23,11 @@ set_env() {
 rc=0
 set_env upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/ak3918av100_lite_oqo-icf001-nor.tgz' || rc=1
 
-# The radio is a USB RTL8733BU; S36wifipower raises its rail before the USB
-# host probes, this loads the driver (the generic arm of /etc/wireless/usb).
-set_env wlandev 'rtl8733bu-generic' || rc=1
+# The radio is a USB RTL8733BU whose 3.3 V rail is GPIO 98 (the line the EVB
+# drives as mmc2's SDIO card power; this board has no SDIO device). The
+# board's rtl8733bu-oqo-icf001 arm of /etc/wireless/usb (OpenIPC/firmware)
+# raises the rail, loads the driver and waits for wlan0; the generic
+# rtl8733bu-generic arm would load the driver and leave the rail down.
+set_env wlandev 'rtl8733bu-oqo-icf001' || rc=1
 
 exit $rc

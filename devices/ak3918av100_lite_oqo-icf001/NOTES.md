@@ -20,10 +20,18 @@ What this profile adds to the AK3918AV100 family image:
   file this profile references but does not copy — names it in
   `CONFIG_AK_OPENIPC_DTB`.
 - **The Wi-Fi power rail.** The RTL8733BU's 3.3 V switch is GPIO 98, which the
-  EVB drives as mmc2's SDIO card power. With mmc2 off nothing raises it, so
-  `S36wifipower` in the overlay does it before the USB host probes. It is
-  guarded by `/proc/device-tree/model`, so the same rootfs stays safe on other
-  Anyka boards.
+  EVB drives as mmc2's SDIO card power; with mmc2 disabled nothing raises it,
+  and it cannot be a gpio-hog (the pinctrl registers its gpiochip before its
+  pinctrl device, so a request made at chip registration fails). The board's
+  `rtl8733bu-oqo-icf001` arm of `/etc/wireless/usb` (OpenIPC/firmware) raises
+  the rail from userspace and loads the driver, as the stock firmware does;
+  `customizer.sh` points `wlandev` at it, so S40network runs it. The rail
+  does not have to be up before the `ak_hcd` USB host probes: that host is
+  in `/etc/modules`, so S35modules brings it up first, and the camera raises
+  the rail one script later today (its S36wifipower) with Wi-Fi coming up --
+  the host picks the dongle up as a hot-plug, its connect event seen seconds
+  after the hub is registered, and the arm waits for wlan0 before
+  S40network's MAC and ifup.
 - **Wi-Fi onboarding.** The camera has no Ethernet port and the user has no
   UART, so a brand-new camera would be unreachable. `openipc-wifi-ap`
   (upstream) serves a setup AP (`OpenIPC_<last4mac>`, 192.168.42.1) for

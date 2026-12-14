@@ -87,8 +87,9 @@ BR2_PACKAGE_OPENIPC_FAILSAFE=y
 # brings the AP back.
 BR2_PACKAGE_OPENIPC_WIFI_AP=y
 BR2_PACKAGE_OPUS_OPENIPC=y
-# The camera's radio is a USB RTL8733BU; S36wifipower (this profile's overlay)
-# raises its 3.3 V rail before the USB host probes, the driver comes from here.
+# The camera's radio is a USB RTL8733BU; the rtl8733bu-oqo-icf001 arm of
+# /etc/wireless/usb (OpenIPC/firmware) raises its 3.3 V rail and loads the
+# driver, on wlandev set by customizer.sh.
 BR2_PACKAGE_RTL8733BU_OPENIPC=y
 BR2_PACKAGE_VTUND_OPENIPC=y
 BR2_PACKAGE_YAML_CLI=y
