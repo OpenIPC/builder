@@ -30,3 +30,7 @@ cli -s .audio.volume 100
 cli -s .audio.outputEnabled true
 cli -s .audio.outputVolume 90
 cli -s .audio.speakerPin 134
+
+# The doorbell button is on C_GPIO 9 and pulls it low while pressed.
+cli -s .doorbell.buttonPin 9
+cli -s .doorbell.buttonActiveLow true
