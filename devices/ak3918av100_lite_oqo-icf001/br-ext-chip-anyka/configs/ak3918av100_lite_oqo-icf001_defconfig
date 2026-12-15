@@ -70,10 +70,6 @@ BR2_PACKAGE_LIBOGG_OPENIPC=y
 BR2_PACKAGE_MAJESTIC=y
 BR2_PACKAGE_MAJESTIC_WEBUI=y
 BR2_PACKAGE_MBEDTLS_OPENIPC=y
-# The camera is found by name on the LAN: mdnsd advertises the host's A record
-# (the upstream package; our own static binary stays out), the name is the
-# standard one — <soc>-<sensor> or the build default (see S31hostname).
-BR2_PACKAGE_MDNSD_OPENIPC=y
 BR2_PACKAGE_MOTORS=y
 # No UART on the board: failsafe-rescue is the way back in when the image
 # cannot boot (the family defconfig carries it, #3216).

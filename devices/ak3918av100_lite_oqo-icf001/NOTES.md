@@ -44,11 +44,12 @@ What this profile adds to the AK3918AV100 family image:
   `<soc>-<sensor>` once the U-Boot env carries both `soc` and `sensor`, the
   build default `openipc-ak3918av100` (`BR2_TARGET_GENERIC_HOSTNAME` in
   `general/openipc.fragment`) before that — and keeps `/etc/hosts` in sync
-  without overwriting a name the user has set. `mdnsd` (upstream) advertises
-  the A record, so the camera is found as `<name>.local`: on this camera
-  `ak3918av100-mis4001.local` once `sensor` is in the env, and the build
-  default `openipc-ak3918av100.local` until then. The current name is always
-  in `/etc/hostname`.
+  without overwriting a name the user has set. `majestic` ships mDNS and has
+  it enabled by default (`mdns:` in `/etc/majestic.yaml`), so the camera is
+  found as `<name>.local` — `ak3918av100-mis4001.local` once `sensor` is in
+  the env, the build default `openipc-ak3918av100.local` until then — and it
+  also answers to `openipc.local`. No second responder is installed; the
+  current name is always in `/etc/hostname`.
 - **Updates stay on this profile** (`fw_setenv upgrade` in `customizer.sh`):
   the family image has the EVB devicetree and would undo both of the above.
 
