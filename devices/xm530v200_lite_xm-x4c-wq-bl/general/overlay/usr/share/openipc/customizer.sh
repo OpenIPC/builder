@@ -22,6 +22,7 @@ fw_setenv sdio_pdn 160
 # 1920x1080 (mem=30M); the stock split, mem=34M, leaves 30 MB and only
 # 1280x720 gets an encoder ("no encoder for 1920x1080").
 total=$(fw_printenv -n totalmem 2>/dev/null | tr -dc 0-9)
+total=${total:-64}	# not every bootloader env has totalmem; the board has 64 MB
 os=$(tr ' ' '\n' < /proc/cmdline | sed -n 's/^mem=\([0-9]*\)M$/\1/p')
 if [ -n "$total" ] && [ -n "$os" ] && [ $((total - os)) -ge 34 ]; then
 	cli -s .video0.size 1920x1080
