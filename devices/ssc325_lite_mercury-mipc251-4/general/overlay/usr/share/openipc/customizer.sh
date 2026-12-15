@@ -1,0 +1,50 @@
+#!/bin/sh
+#
+# Mercury MIPC251-4 V2.0: SSC325 (infinity6, ssc009a), SC2231 MIPI -- ipctool
+# reads the die as SC2235E -- 8 MiB SPI NOR, 5-wire shared-coil pan/tilt
+# steppers (phases 53/52/47/46, axis select GPIO 80, inverted: 1=pan, 0=tilt).
+# Fill lamp on GPIO 15 (high lights it, low turns it off), IR-cut on GPIO 78
+# (set = night, clear = day; the relay is audible). GPIO 14 is the vendor's
+# ir_led pin: toggling it does not light the lamp.
+#
+# Known and tested: video (sensor_sc2231_mipi.ko + /etc/sensors/sc2235e.bin),
+# pan/tilt, night mode. Not mapped on this board yet: Wi-Fi, speaker, reset
+# button, status LEDs -- see NOTES.md before adding any of them.
+#
+#
+# Set custom upgrade url
+#
+fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/ssc325_lite_mercury-mipc251-4-nor.tgz'
+#
+#
+# Set sensor
+#
+fw_setenv sensor sc2235e
+#
+#
+# Set night mode pins and let the picture drive day/night
+#
+cli -s .nightMode.irCut auto
+cli -s .nightMode.irCutPin1 78
+cli -s .nightMode.backlightPin 15
+cli -s .nightMode.colorToGray true
+cli -s .nightMode.lightMonitor true
+# The exposure-exhaustion trigger never fires here (the driver reports a
+# loose exposure ceiling), so day/night is decided on the sensor gain:
+# daylight sits at about 2x (night_auto_gain_milli 2049), the dark far
+# above it. Values in 1x multiples; autoNightGain must be 2 or more.
+cli -s .nightMode.autoNightGain 8
+cli -s .nightMode.autoDayGain 4
+# Hold time before a day/night decision is taken, in seconds (default 15).
+cli -s .nightMode.autoNightDelay 8
+cli -s .nightMode.autoDayDelay 8
+#
+#
+# Set 5-wire shared-coil PTZ motor pins (phases A/B/C/D + select pin)
+#
+fw_setenv ptz_control gpio
+fw_setenv ptz_gpio '53 52 47 46 80'
+fw_setenv ptz_select_invert 1
+fw_setenv ptz_caps 'pan tilt'
+
+exit 0
