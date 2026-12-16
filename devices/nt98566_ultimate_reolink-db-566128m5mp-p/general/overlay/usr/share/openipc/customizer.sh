@@ -12,7 +12,6 @@ fw_setenv lens fixed
 cli -s .video0.size 2560x1920
 cli -s .video0.crop 16x12x2560x1920
 cli -s .video1.enabled true
-cli -s .video1.codec h264
 cli -s .video1.size 640x480
 
 # The IR-cut filter is a latching coil on S_GPIO 2 and 3. A pulse on S_GPIO 3
