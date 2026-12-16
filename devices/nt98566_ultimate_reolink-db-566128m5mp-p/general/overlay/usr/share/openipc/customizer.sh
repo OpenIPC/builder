@@ -36,3 +36,6 @@ cli -s .audio.speakerPin 134
 # The doorbell button is on C_GPIO 9 and pulls it low while pressed.
 cli -s .doorbell.buttonPin 9
 cli -s .doorbell.buttonActiveLow true
+
+# majestic leaves motion detection off by default.
+cli -s .motionDetect.enabled true
