@@ -29,6 +29,9 @@ cli -s .rtsp.backchannel true
 
 cli -s .nightMode.lightMonitor true
 cli -s .nightMode.backlightPin 134
+# The exposure-based trigger does not fire on this board. A dim room stayed in
+# colour at 250x gain and more, so night is taken from the gain.
+cli -s .nightMode.autoNightGain 32
 
 # majestic leaves motion detection off by default.
 cli -s .motionDetect.enabled true
