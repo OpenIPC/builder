@@ -39,7 +39,7 @@ BR2_PACKAGE_ZLIB=y
 BR2_PACKAGE_WIREGUARD_LINUX_COMPAT=y
 BR2_PACKAGE_WIREGUARD_TOOLS=y
 BR2_TARGET_ROOTFS_CPIO=y
-# 128 MiB SPI NAND, OpenIPC's NAND layout: one UBI partition, volumes rootfs
+# 64 MiB SPI NAND, OpenIPC's NAND layout: one UBI partition, volumes rootfs
 # (UBIFS, /boot/uImage inside) and rootfs_data (overlay). 128 KiB PEB, 2 KiB page.
 BR2_TARGET_ROOTFS_UBI=y
 BR2_TARGET_ROOTFS_UBI_SUBSIZE=2048
