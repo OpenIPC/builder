@@ -5,6 +5,9 @@
 fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/nt98566_ultimate_reolink-db-566128m5mp-p-nand.tgz'
 fw_setenv sensor os05a10
 
+# The lens is sealed. The WebUI leaves its manual focus aid off the Live page.
+fw_setenv lens fixed
+
 # The sensor's 2592x1944 frame, cropped to 4:3 at 2560x1920
 cli -s .video0.size 2560x1920
 cli -s .video0.crop 16x12x2560x1920
