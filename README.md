@@ -163,6 +163,7 @@ XM X2-WR                 XM530V200    ?         XM713G_USB       NOR_8M    new, 
 XM X3-WR-BL              XM530V200    ?         SSV6158M_SDIO    NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware; 64 MB RAM: no video expected until OpenIPC/firmware#3226 (unmerged) lands
 XM K80XV40               XM530V200    ?         ATBM6012B_USB    NOR_16M   new, sensor not named by the stock firmware (autodetected), untested on hardware
 XM IPG-X2C-WR            XM533        ?         SSV6256P_SDIO    NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware; ssv615x-openipc untested on SDIO; 64 MB RAM: no video expected until OpenIPC/firmware#3226 (unmerged) lands
+oQo ICF001 Tivi          AK3918AV100N MIS5001   RTL8733BU_USB    NOR_8M    video-partial (row-flat, #3185), wifi-yes, sd-yes
 ```
 
 

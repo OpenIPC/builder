@@ -928,7 +928,8 @@
       "reason": "OpenIPC/firmware#3192: generic firmware defconfigs serve mostly wired boards, so Wi-Fi SoftAP onboarding/fallback is enabled per Wi-Fi camera profile here",
       "devices": [
         "ak3918ev200_lite_lookcam-v3089-v2/*/configs/*_defconfig",
-        "ak3918ev200_ultimate_lookcam-v3089-v2/*/configs/*_defconfig"
+        "ak3918ev200_ultimate_lookcam-v3089-v2/*/configs/*_defconfig",
+        "ak3918av100_lite_oqo-icf001/*/configs/*_defconfig"
       ]
     },
     "BR2_PACKAGE_PHP": "upstream Buildroot; the PHP webui profiles",
@@ -936,6 +937,7 @@
     "BR2_PACKAGE_RCJOYSTICK": "FPV RC input",
     "BR2_PACKAGE_RESET_BUTTON": "OpenIPC/firmware#2754: no firmware board names a button in a gpio.conf (the package is in its NOT_BUILT), so only builder profiles that do enable it",
     "BR2_PACKAGE_RTL8192EU_OPENIPC": "wifi driver for specific retail models",
+    "BR2_PACKAGE_RTL8733BU_OPENIPC": "wifi driver for FPV adapters and specific retail models",
     "BR2_PACKAGE_RTL8811CU_OPENIPC": "wifi driver for specific retail models",
     "BR2_PACKAGE_RTL8812AU": "wifi driver for FPV adapters",
     "BR2_PACKAGE_RTL8812AU_OPENIPC": "wifi driver for FPV adapters",
