@@ -18,6 +18,7 @@ cli -s .ptz.head ms32006
 # The sensor's 2592x1944 frame, cropped to 4:3 at 2560x1920
 cli -s .video0.size 2560x1920
 cli -s .video0.crop 16x12x2560x1920
+cli -s .video1.enabled true
 cli -s .video1.size 640x480
 
 cli -s .audio.enabled true
