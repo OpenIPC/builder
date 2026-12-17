@@ -18,6 +18,8 @@ down here; everything else is listed as unknown so it is not invented later.
 | IR LED | GPIO 14 | vendor dn_switch log `ir_led_gpio_port 14`; toggling it does not light the fill lamp |
 | IR-cut | GPIO 78, `set` = night, `clear` = day (relay audible) | vendor dn_switch log `ir_cut_gpio_port 78`; `gpio set/clear 78` on the board |
 | Lamps off at boot | `muxes.sh` drives GPIO 15 and 14 low | script placed in `/usr/share/openipc/muxes.sh` on the board, rebooted; lamp stays dark until majestic takes over |
+| Web UI PTZ | Live page pan/tilt pad moves the head; Motor controls shows Service Available / Backend gpio / Axes pan tilt | PTZ files and `gpio-motors` copied onto the board from the webui dist, then rebooted |
+| Tilt direction | inverted, `ptz_invert tilt` | the webui's up button moved the head down; a 5-pin head shares its four phases between the axes, so the pin order cannot fix it |
 
 ## Night mode
 
@@ -27,6 +29,15 @@ down here; everything else is listed as unknown so it is not invented later.
 exhaustion: the driver reports a loose exposure ceiling (333 s), so
 `nightMode.autoNightGain` is what makes the switch happen -- daylight sits at
 about 2x (`night_auto_gain_milli 2049`), the dark well above it.
+
+## Web UI PTZ
+
+The PTZ controls in the webui are not a setting: `cgi-bin/p/common.cgi` derives
+them from the environment (`ptz_control`, `ptz_gpio`, `ptz_caps`) and from
+`gpio-motors` being on the image. What puts them in an image is
+`BR2_PACKAGE_GPIO_MOTORS=y` in the defconfig -- `BR2_PACKAGE_MAJESTIC_WEBUI_PTZ`
+defaults to it, and without it `a/preview-ptz.js`, `cgi-bin/p/motor.cgi` and the
+rest are stripped at build time (`motor.cgi` is emptied, never removed).
 
 ## Not mapped yet
 

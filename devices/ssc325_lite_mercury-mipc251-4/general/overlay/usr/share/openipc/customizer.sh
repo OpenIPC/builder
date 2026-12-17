@@ -45,6 +45,9 @@ cli -s .nightMode.autoDayDelay 8
 fw_setenv ptz_control gpio
 fw_setenv ptz_gpio '53 52 47 46 80'
 fw_setenv ptz_select_invert 1
+# On a 5-pin head both axes share the four phases, so a head whose tilt runs
+# the other way gets it flipped by name rather than by pin order.
+fw_setenv ptz_invert tilt
 fw_setenv ptz_caps 'pan tilt'
 
 exit 0
