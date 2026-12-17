@@ -1,0 +1,49 @@
+#!/bin/sh
+#
+# Tuya F1602-D2 pan/tilt head, for majestic-af's gpiostep actuator: the ptz.head*
+# keys of majestic.yaml. Every boot, before majestic starts, a key the file
+# does not hold yet is set to this board's value -- on a new camera, and on
+# one upgraded from an image that described the head in /etc/gpiostep.conf.
+# A key already set, by this script or by the camera's owner, is left alone.
+
+fill() {
+	[ -n "$(cli -g .ptz.$1 2>/dev/null)" ] || cli -s .ptz.$1 "$2"
+}
+
+case "$1" in
+	start)
+		# The coils are on GPIO (gpiostep pan_gpios=41,42,37,38 tilt_gpios=3,2,1,0,
+		# see /etc/modules), in the stock motor_gpio.ko's order. The pads boot in
+		# other functions; gpiostep switches them to GPIO itself
+		# (OpenIPC/firmware#3040). Travel from one gearbox stop to the other, in
+		# gpiostep steps (8 half-steps), measured by driving the head from stop to
+		# stop until the picture stopped moving: pan ~292 (both ways; the stock lr_len
+		# is 290), tilt ~146. A few steps short of that, so a move to the far end
+		# stops before the gearbox does.
+		fill headPanTravel 288
+		fill headTiltTravel 142
+		# The camera stands upright and the picture is neither flipped nor mirrored:
+		# raw +pan turns the view left, +tilt turns it down (from the picture shift on
+		# the camera). Hung upside down, with image.flip and image.mirror on, it needs
+		# both the other way round: headPanLeft false and headTiltUp true.
+		fill headPanLeft true
+		fill headTiltUp false
+		# 125 steps/s (1 ms a micro-step) on both axes loses no steps in repeated
+		# round trips.
+		fill headPanSpeed 125
+		fill headTiltSpeed 125
+		# Find both stops once per boot, then centre the head.
+		fill headCalibrate true
+		# Homing seek at 62 steps/s (2 ms a micro-step) on both axes. This kernel has
+		# HZ=100 and no high-res timers, so any delay of 2.5 ms or more sleeps a whole
+		# 10 ms tick: tilt's default 3000 homed at 10 ms per micro-step (42 s in all;
+		# 19 s with these).
+		fill headPanCalibrateSpeed 62
+		fill headTiltCalibrateSpeed 62
+		# Steps that turn the head by one whole frame of the picture, across and down,
+		# measured on the board by image shift at 2560x1440 (about 20 px a pan step
+		# and 24 px a tilt step): what centres a point double-tapped on the picture.
+		fill headPanFrame 128
+		fill headTiltFrame 60
+		;;
+esac

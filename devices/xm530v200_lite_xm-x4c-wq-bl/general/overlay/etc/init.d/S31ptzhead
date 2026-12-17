@@ -1,0 +1,49 @@
+#!/bin/sh
+#
+# XM X4C-WQ-BL pan/tilt head, for majestic-af's gpiostep actuator: the ptz.head*
+# keys of majestic.yaml. Every boot, before majestic starts, a key the file
+# does not hold yet is set to this board's value -- on a new camera, and on
+# one upgraded from an image that described the head in /etc/gpiostep.conf.
+# A key already set, by this script or by the camera's owner, is left alone.
+
+fill() {
+	[ -n "$(cli -g .ptz.$1 2>/dev/null)" ] || cli -s .ptz.$1 "$2"
+}
+
+case "$1" in
+	start)
+		# The coils are on GPIO through a ULN2803 (gpiostep pan_gpios=13,11,89,35
+		# tilt_gpios=8,9,36,33, see /etc/modules); pad 89 is unmuxed by S34boardpads.
+		# Travel from one gearbox stop to the other, in gpiostep steps, measured on
+		# the camera by driving the head from stop to stop until the picture stopped
+		# moving: pan 405-410 both ways, tilt ~80 (plus ~5 steps of gear backlash on a
+		# reversal). A few steps short, so a move to the far end stops before the
+		# gearbox does.
+		fill headPanTravel 400
+		fill headTiltTravel 76
+		# In the sensor's own orientation (the core maps the arrows through
+		# image.mirror/flip; this profile ships both on, which sets the picture
+		# upright on a desk-standing camera): raw +pan turns the view right, +tilt
+		# turns it down.
+		fill headPanLeft false
+		fill headTiltUp false
+		# 125 steps/s, 1 ms a micro-step. The kernel has HZ=100 and no high-resolution
+		# timers, so this busy-waits; 1 ms lost no steps on either axis in repeated
+		# round trips (picture identical after 120-step pan and 25-step tilt out and
+		# back).
+		fill headPanSpeed 125
+		fill headTiltSpeed 125
+		# Find both stops once per boot, then centre the head.
+		fill headCalibrate true
+		# Homing seek at 62 steps/s (2 ms a micro-step) on both axes: tilt's 3000 us
+		# default would sleep a whole 10 ms tick per micro-step on this kernel. 2 ms
+		# seeks were clean on the camera.
+		fill headPanCalibrateSpeed 62
+		fill headTiltCalibrateSpeed 62
+		# Steps that turn the head by one whole frame of the picture, across and down,
+		# measured by image shift at 1920x1080 near the centre of the travel (about
+		# 17.5 px a pan step and 33 px a tilt step; wide-angle lens).
+		fill headPanFrame 110
+		fill headTiltFrame 32
+		;;
+esac

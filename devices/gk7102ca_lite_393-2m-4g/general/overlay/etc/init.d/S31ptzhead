@@ -1,0 +1,42 @@
+#!/bin/sh
+#
+# 393-2M-4G pan/tilt head, for majestic-af's gpiostep actuator: the ptz.head*
+# keys of majestic.yaml. Every boot, before majestic starts, a key the file
+# does not hold yet is set to this board's value -- on a new camera, and on
+# one upgraded from an image that described the head in /etc/gpiostep.conf.
+# A key already set, by this script or by the camera's owner, is left alone.
+
+fill() {
+	[ -n "$(cli -g .ptz.$1 2>/dev/null)" ] || cli -s .ptz.$1 "$2"
+}
+
+case "$1" in
+	start)
+		# The coils sit on a 74HC595 (gpiostep sr_gpios=5,28,27, see /etc/modules);
+		# Q0-Q3 are the tilt coils, Q4-Q7 the pan coils (hence the swapped
+		# pan_bits/tilt_bits there). Calibrated on hardware: both stops were driven
+		# to with small steps and measured from frame shift, so these are end-to-end
+		# travels in gpiostep steps, minus a 5% margin so homing never stalls against
+		# a gearbox stop.
+		fill headPanTravel 978
+		fill headTiltTravel 149
+		# Raw +steps turn the head left and down, in the sensor's own orientation (the
+		# WebUI maps its arrows through image.mirror/flip).
+		fill headPanLeft true
+		fill headTiltUp false
+		# Top rates, 125 and 83 steps/s: 1000 and 1500 us a micro-step, 8 to a step.
+		# 3.4.43 has no high-resolution timers and a 10 ms tick, so anything from
+		# ~2500 us a micro-step up rounds to the same speed; below that the module
+		# busy-waits. 1000/1500 us was the fastest clean pair measured on this head
+		# (the picture moved at 36 and 26 steps/s); faster values drop steps.
+		fill headPanSpeed 125
+		fill headTiltSpeed 83
+		# Homing is off: it only runs once per boot, and after a long session the head
+		# can lose steps to supply sag, which would shift the origin. Drive it back
+		# with the WebUI pad instead.
+		fill headCalibrate false
+		# Steps per frame width/height at 1920x1080, measured from frame shift.
+		fill headPanFrame 370
+		fill headTiltFrame 56
+		;;
+esac

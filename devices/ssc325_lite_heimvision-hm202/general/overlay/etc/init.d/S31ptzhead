@@ -1,0 +1,34 @@
+#!/bin/sh
+#
+# Heimvision HM202 pan/tilt head, for majestic-af's gpiostep actuator: the ptz.head*
+# keys of majestic.yaml. Every boot, before majestic starts, a key the file
+# does not hold yet is set to this board's value -- on a new camera, and on
+# one upgraded from an image that described the head in /etc/gpiostep.conf.
+# A key already set, by this script or by the camera's owner, is left alone.
+
+fill() {
+	[ -n "$(cli -g .ptz.$1 2>/dev/null)" ] || cli -s .ptz.$1 "$2"
+}
+
+case "$1" in
+	start)
+		# The coils sit on a 74HC595 (gpiostep sr_gpios=53,47,52, see /etc/modules).
+		# Travel from one gearbox stop to the other, in gpiostep steps: the vendor
+		# driver's hmotor_upbound / vmotor_upbound.
+		fill headPanTravel 520
+		fill headTiltTravel 180
+		# Raw +steps turn the head left and down, in the sensor's own orientation (the
+		# WebUI maps its arrows through image.mirror/flip).
+		fill headPanLeft true
+		fill headTiltUp false
+		# Top rate, 150 steps/s: 833 us a micro-step, 8 to a step.
+		fill headPanSpeed 150
+		fill headTiltSpeed 150
+		# Find both stops once per boot, then centre the head.
+		fill headCalibrate true
+		# Steps per frame width/height at 1920x1080, measured by image shift (about 13
+		# px a pan step, 15 px a tilt step).
+		fill headPanFrame 148
+		fill headTiltFrame 72
+		;;
+esac
