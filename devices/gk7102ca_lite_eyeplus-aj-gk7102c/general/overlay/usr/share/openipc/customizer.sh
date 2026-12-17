@@ -4,3 +4,6 @@ fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/g
 fw_setenv sensor ov9732
 fw_setenv wlandev rda5995-generic
 fw_setenv netmode wifi
+
+# The shipped Majestic configuration disables automatic day/night switching.
+cli -s .nightMode.lightMonitor true

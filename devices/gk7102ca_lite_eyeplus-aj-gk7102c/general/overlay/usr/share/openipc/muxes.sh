@@ -17,7 +17,6 @@ set_majestic_default() {
 set_majestic_default .nightMode.backlightPin 17
 set_majestic_default .nightMode.irCutPin1 13
 set_majestic_default .nightMode.irCutPin2 15
-set_majestic_default .nightMode.lightMonitor true
 set_majestic_default .nightMode.adcReadout true
 set_majestic_default .nightMode.adcChannel 0
 set_majestic_default .nightMode.adcInvert false

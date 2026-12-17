@@ -29,6 +29,10 @@ The profile includes `gpiostep.ko` and `majestic-af.so`. The driver uses GPIOs
 this board. Startup enables Majestic pan and tilt the first time the profile
 boots with no PTZ controller configured.
 
+The head has no position feedback. Pan and tilt work with relative moves.
+Homing and travel limits are left unset until the travel is measured in
+`gpiostep` steps.
+
 ## Ambient light sensor
 
 Majestic reads the photocell on `/dev/adc` channel 0. Higher readings mean
