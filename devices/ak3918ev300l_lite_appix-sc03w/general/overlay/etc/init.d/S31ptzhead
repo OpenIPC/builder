@@ -1,0 +1,34 @@
+#!/bin/sh
+#
+# APPIX SC03-W pan/tilt head, for majestic-af's gpiostep actuator: the ptz.head*
+# keys of majestic.yaml. Every boot, before majestic starts, a key the file
+# does not hold yet is set to this board's value -- on a new camera, and on
+# one upgraded from an image that described the head in /etc/gpiostep.conf.
+# A key already set, by this script or by the camera's owner, is left alone.
+
+fill() {
+	[ -n "$(cli -g .ptz.$1 2>/dev/null)" ] || cli -s .ptz.$1 "$2"
+}
+
+case "$1" in
+	start)
+		# The coils are on GPIO (gpiostep pan_gpios=25,24,56,55
+		# tilt_gpios=68,58,26,27, see /etc/modules), the stock device tree's motor0
+		# and motor1 pins. That two-parameter line loads since OpenIPC/firmware#2937.
+		# Travel from one gearbox stop to the other, in gpiostep steps, counted on the
+		# camera (OpenIPC/majestic#380).
+		fill headPanTravel 1030
+		fill headTiltTravel 130
+		# Raw +steps turn the head left and up, with the picture upright: +pan slides
+		# the view from left to right (gpiostep-ctl 50 0 3), and the WebUI's arrows
+		# went the wrong way with headPanLeft false (OpenIPC/majestic#380).
+		fill headPanLeft true
+		fill headTiltUp true
+		# Pan at 125 steps/s (1 ms a micro-step) runs smoothly on the camera once the
+		# kernel schedules sub-tick timers (OpenIPC/linux#317); tilt keeps the head's
+		# own rate (3 ms a micro-step), which it was checked at.
+		fill headPanSpeed 125
+		# Find both stops once per boot, then centre the head.
+		fill headCalibrate true
+		;;
+esac
