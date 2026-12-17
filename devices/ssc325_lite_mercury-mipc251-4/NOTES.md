@@ -19,6 +19,8 @@ down here; everything else is listed as unknown so it is not invented later.
 | IR-cut | GPIO 78, `set` = night, `clear` = day (relay audible) | vendor dn_switch log `ir_cut_gpio_port 78`; `gpio set/clear 78` on the board |
 | Lamps off at boot | `muxes.sh` drives GPIO 15 and 14 low | script placed in `/usr/share/openipc/muxes.sh` on the board, rebooted; lamp stays dark until majestic takes over |
 | Web UI PTZ | Live page pan/tilt pad moves the head; Motor controls shows Service Available / Backend gpio / Axes pan tilt | PTZ files and `gpio-motors` copied onto the board from the webui dist, then rebooted |
+| Microphone | works: `/audio.pcm` returns samples | `curl http://127.0.0.1/audio.pcm` with `audio.enabled true` |
+| Speaker | GPIO 61, the amplifier enable | GPIO sweep while playing a tone; `audio.speakerPin 61` makes it audible |
 | Tilt direction | inverted, `ptz_invert tilt` | the webui's up button moved the head down; a 5-pin head shares its four phases between the axes, so the pin order cannot fix it |
 
 ## Night mode
@@ -41,8 +43,8 @@ rest are stripped at build time (`motor.cgi` is emptied, never removed).
 
 ## Not mapped yet
 
-Wi-Fi chip and its power GPIO, speaker, reset button, status LEDs, light
-sensor. Do not add `general/overlay/etc/wireless/usb` or `gpio.conf` entries
+Wi-Fi chip and its power GPIO, reset button, status LEDs, light sensor. Do
+not add `general/overlay/etc/wireless/usb` or `gpio.conf` entries
 for them until they are measured -- the sibling `ssc325_lite_mercury-ms200c`
 has guesses for some of these and they do not carry over.
 

@@ -5,11 +5,12 @@
 # steppers (phases 53/52/47/46, axis select GPIO 80, inverted: 1=pan, 0=tilt).
 # Fill lamp on GPIO 15 (high lights it, low turns it off), IR-cut on GPIO 78
 # (set = night, clear = day; the relay is audible). GPIO 14 is the vendor's
-# ir_led pin: toggling it does not light the lamp.
+# ir_led pin: toggling it does not light the lamp. Speaker amplifier on
+# GPIO 61.
 #
 # Known and tested: video (sensor_sc2231_mipi.ko + /etc/sensors/sc2235e.bin),
-# pan/tilt, night mode. Not mapped on this board yet: Wi-Fi, speaker, reset
-# button, status LEDs -- see NOTES.md before adding any of them.
+# pan/tilt, night mode, audio in and out. Not mapped on this board yet:
+# Wi-Fi, reset button, status LEDs -- see NOTES.md before adding any of them.
 #
 #
 # Set custom upgrade url
@@ -20,6 +21,18 @@ fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/s
 # Set sensor
 #
 fw_setenv sensor sc2235e
+#
+#
+# Audio: the microphone is the SoC's own ADC, the speaker amplifier hangs on
+# GPIO 61 (a GPIO sweep found it; the mic needs no pin)
+#
+cli -s .audio.enabled true
+cli -s .audio.codec opus
+cli -s .audio.srate 48000
+cli -s .audio.volume 50
+cli -s .audio.outputEnabled true
+cli -s .audio.outputVolume 80
+cli -s .audio.speakerPin 61
 #
 #
 # Set night mode pins and let the picture drive day/night
