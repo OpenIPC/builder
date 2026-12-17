@@ -1,0 +1,9 @@
+# Vstarcam C8665-Q (T41LQ): PTZ, two unipolar steppers on ULN2803.
+# Pan  (H): PC2..PC5   = GPIO 66..69, 6000 steps
+# Tilt (V): PC13..PC16 = GPIO 77..80, 1100 steps
+#
+# The head is driven by gpio-motors (env ptz_gpio, set by customizer.sh), which
+# the WebUI's PTZ pad calls. motor.ko would hold the same eight pins, so it is
+# not loaded. To use ingenic-motor instead, load it by hand (gpio-motors then
+# cannot get the pins):
+# modprobe motor hmaxstep=6000 vmaxstep=1100 hst1=66 hst2=67 hst3=68 hst4=69 vst1=77 vst2=78 vst3=79 vst4=80
