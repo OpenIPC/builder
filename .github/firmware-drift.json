@@ -764,6 +764,20 @@
       "note": "only the ssv6x5x-xm530v200-x2-wq-bl arm: firmware's xm_v200_wifi with power pad 163, inlined"
     },
     {
+      "builder": "devices/xm530v200_lite_xm-x4c-wq-bl/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-14",
+      "note": "firmware's vfat without exfat, which this profile does not build, plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x4c-wq-bl/general/overlay/etc/wireless/usb",
+      "firmware": "general/overlay/etc/wireless/usb",
+      "blob": "cf1e27b4a0b7568ef4b077cd89cc9ff8e53fce1c",
+      "reconciled": "2026-12-14",
+      "note": "only the ssv6x5x-xm530v200-x4c-wq-bl arm: the vendor dwc2 + xm_usb0 (open_dwc2 sees a false overcurrent here), then power pad 163 cycled as firmware's xm_v200_wifi does"
+    },
+    {
       "builder": "devices/xm530v200_lite_xm-x2-wq2/general/overlay/etc/modules",
       "firmware": "general/overlay/etc/modules",
       "blob": "4841de402a40bbabbe0924b7403409f42a350504",
