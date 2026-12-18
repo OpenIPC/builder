@@ -36,6 +36,7 @@ CMCC HDC-51 A6-V10       T31L         JXF37     RTL8188FU_USB    NOR_16M   done
 CMCC HDC-51 A6-V11       T31L         SC2332    RTL8188FU_USB    NOR_16M   done
 Cootli CAMV0103          GK7202V300   SC223A    SSV6355_USB      NOR_8M    in progress
 CP Plus CP-UNC-TA21L2C   GK7205V200   SC223A    -                NOR_16M   video-ok, ir-cut-no, audio-no
+Eltex SV-CA213-WE RTK    T31X         MIS4001   RTL8188FU_USB    NOR_32M   bring-up (community-tested hardware, current profile pending device test)
 Emax Wyvern Link         SSC338Q      IMX415/335                 NOR_16M   done
 Escam QF002              HI3518EV100  JXH22     RTL8188EU_USB    NOR_8M    testing, video-ok, wifi-ok, ethernet-ok, pan/tilt-ok
 Foscam X5                SSC337DE     GC4653    RTL8188FU_USB    NOR_16M   done

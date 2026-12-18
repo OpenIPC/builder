@@ -1,0 +1,4 @@
+# The profile uses gpio-motors for PTZ and does not use the SDK PWM samples.
+/lib/modules/3.10.14__isvp_swan_1.0__/ingenic/motor.ko
+/lib/modules/3.10.14__isvp_swan_1.0__/ingenic/sample_pwm_core.ko
+/lib/modules/3.10.14__isvp_swan_1.0__/ingenic/sample_pwm_hal.ko
