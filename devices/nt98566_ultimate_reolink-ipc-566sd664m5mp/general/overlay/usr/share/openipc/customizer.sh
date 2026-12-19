@@ -75,8 +75,9 @@ cli -s .rtsp.backchannel true
 cli -s .nightMode.lightMonitor true
 cli -s .nightMode.backlightPin 134
 # The exposure-based trigger does not fire on this board. A dim room stayed in
-# colour at 250x gain and more, so night is taken from the gain.
-cli -s .nightMode.autoNightGain 32
+# colour at 250x gain and more, so night is taken from the gain. A lamp-lit
+# room still looks right in colour at 39x.
+cli -s .nightMode.autoNightGain 64
 # In night mode the gain is 2x in full daylight and 35x in a dark room under
 # the IR lamp. The default day threshold of 2x kept the camera in night mode
 # on a bright morning.
