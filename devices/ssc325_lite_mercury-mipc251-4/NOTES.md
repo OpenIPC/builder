@@ -23,6 +23,7 @@ down here; everything else is listed as unknown so it is not invented later.
 | Speaker | GPIO 61, the amplifier enable | GPIO sweep while playing a tone; `audio.speakerPin 61` makes it audible |
 | Tilt direction | inverted, `ptz_invert tilt` | the webui's up button moved the head down; a 5-pin head shares its four phases between the axes, so the pin order cannot fix it |
 | SD card | works: 64 GB card formats to exFAT and takes recordings | webui: format the card, record, then download the clip to a PC |
+| Wi-Fi | none — the board has an Ethernet port only | no Wi-Fi module on the board |
 
 ## Night mode
 
@@ -49,8 +50,7 @@ rest are stripped at build time (`motor.cgi` is emptied, never removed).
 
 ## Not mapped yet
 
-Wi-Fi chip and its power GPIO, reset button, status LEDs, light sensor. Do
-not add `general/overlay/etc/wireless/usb` or `gpio.conf` entries
+Reset button, status LEDs, light sensor. Do not add `gpio.conf` entries
 for them until they are measured -- the sibling `ssc325_lite_mercury-ms200c`
 has guesses for some of these and they do not carry over.
 
