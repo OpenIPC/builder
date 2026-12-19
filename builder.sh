@@ -28,8 +28,10 @@ autoup_rootfs() {
     SOC=$(echo ${DEVICE} | cut -d_ -f1)
 
     echo_c 34 "\nDownloading u-boot created by OpenIPC"
-    curl --location --output ./output/images/u-boot-${SOC}-nor.bin \
-        https://github.com/OpenIPC/firmware/releases/download/latest/u-boot-${SOC}-nor.bin
+    rm -f ./output/images/u-boot-${SOC}-nor.bin
+    curl --fail --show-error --location --output ./output/images/u-boot-${SOC}-nor.bin \
+        https://github.com/OpenIPC/firmware/releases/download/latest/u-boot-${SOC}-nor.bin ||
+        { echo_c 31 "\nCannot download u-boot-${SOC}-nor.bin"; return 1; }
 
     echo_c 34 "\nMaking autoupdate u-boot image"
     ./output/host/bin/mkimage -A arm -O linux -T firmware -n "$OPENIPC_VER" \
@@ -68,7 +70,7 @@ copy_to_archive() {
     tree -C "${BUILDER_DIR}/archive/${DEVICE}/${TIMESTAMP}"
 
     if $(echo ${DEVICE} | grep -q hi3518ev200_lite); then
-        autoup_rootfs
+        autoup_rootfs || exit 1
     fi
 }
 
