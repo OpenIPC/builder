@@ -11,6 +11,7 @@ fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/t
 # Set custom majestic settings
 #
 cli -s .nightMode.lightSensorPin 7
+cli -s .nightMode.lightSensorInvert true
 cli -s .nightMode.irCutPin1 58
 cli -s .nightMode.irCutPin2 57
 cli -s .video0.codec h264
