@@ -22,15 +22,21 @@ down here; everything else is listed as unknown so it is not invented later.
 | Microphone | works: `/audio.pcm` returns samples | `curl http://127.0.0.1/audio.pcm` with `audio.enabled true` |
 | Speaker | GPIO 61, the amplifier enable | GPIO sweep while playing a tone; `audio.speakerPin 61` makes it audible |
 | Tilt direction | inverted, `ptz_invert tilt` | the webui's up button moved the head down; a 5-pin head shares its four phases between the axes, so the pin order cannot fix it |
+| SD card | works: 64 GB card formats to exFAT and takes recordings | webui: format the card, record, then download the clip to a PC |
 
 ## Night mode
 
 `customizer.sh` sets `nightMode.irCut auto`, `irCutPin1 78`, `backlightPin 15`,
 `lightMonitor true`, `autoNightGain 8` / `autoDayGain 4`, and
-`autoNightDelay` / `autoDayDelay` 8 s. Day/night cannot be decided on exposure
-exhaustion: the driver reports a loose exposure ceiling (333 s), so
-`nightMode.autoNightGain` is what makes the switch happen -- daylight sits at
-about 2x (`night_auto_gain_milli 2049`), the dark well above it.
+`autoNightDelay` / `autoDayDelay` 8 s. The switch is driven by the gain
+threshold: daylight sits at about 2x (`night_auto_gain_milli 2049`), the dark
+well above it.
+
+The driver used to report an exposure ceiling of 333 s -- a units bug, the
+value is microseconds -- so exposure exhaustion could never fire; the review
+fixed it to 0.333 s. Re-checked after that fix: covering the lens brings the
+lamp on and the picture to black and white in about 8 s, and uncovering it
+returns to day in the same time.
 
 ## Web UI PTZ
 
