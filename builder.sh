@@ -70,7 +70,7 @@ copy_to_archive() {
     tree -C "${BUILDER_DIR}/archive/${DEVICE}/${TIMESTAMP}"
 
     if $(echo ${DEVICE} | grep -q hi3518ev200_lite); then
-        autoup_rootfs || exit 1
+        autoup_rootfs
     fi
 }
 
