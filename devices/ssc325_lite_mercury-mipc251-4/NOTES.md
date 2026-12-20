@@ -24,6 +24,7 @@ down here; everything else is listed as unknown so it is not invented later.
 | Tilt direction | inverted, `ptz_invert tilt` | the webui's up button moved the head down; a 5-pin head shares its four phases between the axes, so the pin order cannot fix it |
 | SD card | works: 64 GB card formats to exFAT and takes recordings | webui: format the card, record, then download the clip to a PC |
 | Wi-Fi | none — the board has an Ethernet port only | no Wi-Fi module on the board |
+| Reset button | GPIO 66, pressed reads 0 | exported as an input, `cat /sys/class/gpio/gpio66/value`: 1 at rest, 0 while the button is held; with `gpio.conf` (`button=66`) and `reset-button` on the image, holding it 5 s beeps and reboots |
 
 ## Night mode
 
@@ -50,9 +51,29 @@ rest are stripped at build time (`motor.cgi` is emptied, never removed).
 
 ## Not mapped yet
 
-Reset button, status LEDs, light sensor. Do not add `gpio.conf` entries
-for them until they are measured -- the sibling `ssc325_lite_mercury-ms200c`
-has guesses for some of these and they do not carry over.
+Status LEDs. Do not add `gpio.conf` entries for them until they are measured --
+the sibling `ssc325_lite_mercury-ms200c` has guesses for some of these and
+they do not carry over.
+
+An output sweep (driving every unassigned GPIO high and low) rebooted the
+board partway through: one of them is wired to something a camera must not
+drive. Do not run that sweep again as a whole; if it has to be finished, do it
+a pin at a time and remember the pin that brought the board down.
+
+The red and green LEDs blink alternately while the camera works, and both go
+dark once every GPIO has been set to input -- so they are SoC pins that U-Boot
+left driven as outputs, not the PHY's link/activity pair. Which two pins was
+not pinned down: a per-pin output sweep over 0..60 did not light either of
+them before the session ended. Nothing in this image drives a status LED, so
+mapping them is cosmetic.
+
+Light sensor: none found. A 5 s input sweep that happened to cover a light
+change first showed GPIO 82 and 85 moving, but polling 82, 83 and 85 once a
+second for 20 s has all three flipping 0 and 1 at random while the room light
+was toggled on a known rhythm -- they are floating pins, not a sensor. The
+kernel has CONFIG_IIO off and no SSC325 ADC driver, so an analogue sensor
+could not be read on this image either. Day/night stays on the gain thresholds
+(see Night mode).
 
 ## What this device needs outside this directory
 
