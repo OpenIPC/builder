@@ -1,6 +1,8 @@
 ![OpenIPC logo][logo]
 
 ## OpenIPC Builder
+_Experimental system for building OpenIPC firmware for known devices_
+
 
 ### Release notes for the device
 
@@ -26,11 +28,12 @@ What this profile adds to the AK3918AV100 family image:
   the rail from userspace and loads the driver, as the stock firmware does;
   `customizer.sh` points `wlandev` at it, so S40network runs it. The rail
   does not have to be up before the `ak_hcd` USB host probes: that host is
-  in `/etc/modules`, so S35modules brings it up first, and the camera raises
-  the rail one script later today (its S36wifipower) with Wi-Fi coming up --
-  the host picks the dongle up as a hot-plug, its connect event seen seconds
-  after the hub is registered, and the arm waits for wlan0 before
-  S40network's MAC and ifup.
+  in `/etc/modules`, so S35modules brings it up first. This was verified
+  with an earlier setup where the rail was raised from an S36wifipower
+  init script, one script after S35: the host still picked the dongle up as
+  a hot-plug, its connect event seen seconds after the hub is registered.
+  The `rtl8733bu-oqo-icf001` arm waits for wlan0 before S40network sets the
+  MAC and brings the interface up.
 - **Wi-Fi onboarding.** The camera has no Ethernet port and the user has no
   UART, so a brand-new camera would be unreachable. `openipc-wifi-ap`
   (upstream) serves a setup AP (`OpenIPC_<last4mac>`, 192.168.42.1) for
@@ -41,17 +44,24 @@ What this profile adds to the AK3918AV100 family image:
   BusyBox udhcpd, both already in the family image's toolchain reach.
 - **The hostname follows the OpenIPC naming.** The profile does not pin it:
   the standard `S31hostname` (OpenIPC/firmware) sets the name —
-  `<soc>-<sensor>` once the U-Boot env carries both `soc` and `sensor`, the
-  build default `openipc-ak3918av100` (`BR2_TARGET_GENERIC_HOSTNAME` in
-  `general/openipc.fragment`) before that — and keeps `/etc/hosts` in sync
-  without overwriting a name the user has set. `majestic` ships mDNS and has
-  it enabled by default (`mdns:` in `/etc/majestic.yaml`), so the camera is
-  found as `<name>.local` — `ak3918av100-mis4001.local` once `sensor` is in
-  the env, the build default `openipc-ak3918av100.local` until then — and it
-  also answers to `openipc.local`. No second responder is installed; the
-  current name is always in `/etc/hostname`.
-- **Updates stay on this profile** (`fw_setenv upgrade` in `customizer.sh`):
-  the family image has the EVB devicetree and would undo both of the above.
+  `<soc>-<sensor>`, the build default `openipc-ak3918av100`
+  (`BR2_TARGET_GENERIC_HOSTNAME` in `general/openipc.fragment`) until both
+  are in the U-Boot env — and keeps `/etc/hosts` in sync without
+  overwriting a name the user has set. The bootloader's default env carries
+  `soc=ak3918av100`, and `customizer.sh` sets `sensor=mis4001`, so the
+  camera becomes `ak3918av100-mis4001` (and `load_anyka` loads
+  `open_sensor_mis4001` by name). `majestic` ships mDNS and has it enabled
+  by default (`mdns:` in `/etc/majestic.yaml`), so the camera is found as
+  `<name>.local` — `ak3918av100-mis4001.local` — and it also answers to
+  `openipc.local`. No second responder is installed; the current name is
+  always in `/etc/hostname`.
+- **Night mode pins.** The image ships no `/etc/majestic.yaml`, so
+  `customizer.sh` names the board's IR-cut motor (GPIO 58/66) and IR LED
+  (GPIO 10) with `cli -s .nightMode.irCutPin1 58`, `irCutPin2 66`,
+  `backlightPin 10`, the way the other Anyka profiles do.
+- **Updates stay on this profile** (`fw_setenv upgrade` in `customizer.sh`
+  points at this device's `ak3918av100_lite_oqo-icf001-nor-split.tgz`): the
+  family image has the EVB devicetree and would undo the above.
 
 The part is an ImageDesign MIS5001 (it reports MIS4001's chip id, hence the
 names in the port — OpenIPC/firmware#3147). The driver and the tuning are in
@@ -84,4 +94,4 @@ is a later change on top.
 The excludes list still prunes every sensor driver and ISP conf the family
 image carries for the other sensors: none of them can bind this chip.
 
-[logo]: https://openipc.org/assets/openipc-logo-black.svg
+[logo]: https://raw.githubusercontent.com/OpenIPC/.github/refs/heads/main/assets/openipc-logo-black.svg
