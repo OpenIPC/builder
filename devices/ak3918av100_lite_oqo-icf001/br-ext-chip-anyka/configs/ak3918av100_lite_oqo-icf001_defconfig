@@ -83,6 +83,11 @@ BR2_PACKAGE_OPENIPC_FAILSAFE=y
 # until the STA has connected once, so while it is pending a power cycle
 # brings the AP back.
 BR2_PACKAGE_OPENIPC_WIFI_AP=y
+# The reset button on GPIO 5, pressed low: the vendor U-Boot debounces the
+# same pin, and 2 s of holding it prints "reset key pressed!" and boots its
+# SD recovery. gpio.conf sets button=5; held 5 s reboots, 15 s
+# factory-resets (firstboot wipes the overlay, the U-Boot env is kept).
+BR2_PACKAGE_RESET_BUTTON=y
 BR2_PACKAGE_OPUS_OPENIPC=y
 # The camera's radio is a USB RTL8733BU; the rtl8733bu-oqo-icf001 arm of
 # /etc/wireless/usb (OpenIPC/firmware) raises its 3.3 V rail and loads the
