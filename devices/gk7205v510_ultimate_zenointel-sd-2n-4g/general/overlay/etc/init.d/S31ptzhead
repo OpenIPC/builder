@@ -1,0 +1,37 @@
+#!/bin/sh
+#
+# Zenointel SD-2N-4G pan/tilt head, for majestic-af's gpiostep actuator: the ptz.head*
+# keys of majestic.yaml. Every boot, before majestic starts, a key the file
+# does not hold yet is set to this board's value -- on a new camera, and on
+# one upgraded from an image that described the head in /etc/gpiostep.conf.
+# A key already set, by this script or by the camera's owner, is left alone.
+
+fill() {
+	[ -n "$(cli -g .ptz.$1 2>/dev/null)" ] || cli -s .ptz.$1 "$2"
+}
+
+case "$1" in
+	start)
+		# Travel is gpiostep steps from one gearbox stop to the other, measured on the
+		# board.
+		fill headPanTravel 580
+		fill headTiltTravel 170
+		# Raw +steps turn the head right and up.
+		fill headPanLeft false
+		fill headTiltUp true
+		# Top rate, 150 steps/s: 833 us a micro-step, 8 to a step. gpiostep.ko ramps
+		# every move up from 2000 us, so this is the cruising rate: the stock
+		# firmware's top speed, ~25% short of where these motors start losing steps
+		# (~650 us). Homing runs at majestic-af's slower calibration rate whatever
+		# this says.
+		fill headPanSpeed 150
+		fill headTiltSpeed 150
+		# Find both stops once per boot, then centre the head.
+		fill headCalibrate true
+		# Steps that turn the head by one whole frame of the picture, across and down,
+		# measured on the board by image shift at 1920x1080 (about 14.3 px a pan step
+		# and 17.5 px a tilt step): what centres a point double-tapped on the picture.
+		fill headPanFrame 134
+		fill headTiltFrame 62
+		;;
+esac

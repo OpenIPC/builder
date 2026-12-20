@@ -28,12 +28,14 @@ autoup_rootfs() {
     SOC=$(echo ${DEVICE} | cut -d_ -f1)
 
     echo_c 34 "\nDownloading u-boot created by OpenIPC"
-    curl --location --output ./output/images/u-boot-${SOC}-universal.bin \
-        https://github.com/OpenIPC/firmware/releases/download/latest/u-boot-${SOC}-universal.bin
+    rm -f ./output/images/u-boot-${SOC}-nor.bin
+    curl --fail --show-error --location --output ./output/images/u-boot-${SOC}-nor.bin \
+        https://github.com/OpenIPC/firmware/releases/download/latest/u-boot-${SOC}-nor.bin ||
+        { echo_c 31 "\nCannot download u-boot-${SOC}-nor.bin"; return 1; }
 
     echo_c 34 "\nMaking autoupdate u-boot image"
     ./output/host/bin/mkimage -A arm -O linux -T firmware -n "$OPENIPC_VER" \
-        -a 0x0 -e 0x50000 -d ./output/images/u-boot-${SOC}-universal.bin \
+        -a 0x0 -e 0x50000 -d ./output/images/u-boot-${SOC}-nor.bin \
         ./output/images/autoupdate-uboot.img
 
     echo_c 34 "\nMaking autoupdate kernel image"

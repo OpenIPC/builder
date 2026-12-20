@@ -57,6 +57,19 @@ fw_setenv totalmem 128M
 fw_setenv osmem 64M
 set_allocator cma
 #
+#
+# The lens MCU owns the console UART (/dev/ttyAMA0), so getty must not sit on
+# it: it reads the MCU's replies, and each time init respawns it the tty is
+# hung up under majestic-af and no zoom or focus command reaches the lens until
+# majestic restarts (OpenIPC/majestic-webui#783). The edit lands in the
+# overlay; an upgrade that wipes the overlay also wipes /etc/custom.ok, so this
+# script runs again and the camera heals itself.
+#
+sed -i '/getty/d' /etc/inittab
+#
+#
+# Reboot so the environment and the inittab edit take effect.
+#
 (sleep 3 ; reboot -f) &
 #
 

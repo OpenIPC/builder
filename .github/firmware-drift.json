@@ -50,202 +50,6 @@
       "note": "wfbng/lte variant"
     },
     {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/br-ext-chip-goke/board/gk710x/gk7102c.generic.config",
-      "firmware": "br-ext-chip-goke/board/gk710x/gk710x.generic.config",
-      "blob": "ad93ad88301ebadeb5f9e3ea96a9d6439610272b",
-      "reconciled": "2026-08-25",
-      "note": "gk7102c variant of gk710x; keeps CONFIG_INPUT for its evdev consumer"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/kmod/audio.ko",
-      "firmware": "general/package/goke-osdrv-gk710x/files/kmod/audio.ko",
-      "blob": "d7fd53da67d5bc3bcb12dd331a3b06b803bb94bc",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/kmod/hal.ko",
-      "firmware": "general/package/goke-osdrv-gk710x/files/kmod/hal.ko",
-      "blob": "d8233486df56140502d018abc0fc233685a4edb1",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/kmod/hw_crypto.ko",
-      "firmware": "general/package/goke-osdrv-gk710x/files/kmod/hw_crypto.ko",
-      "blob": "eb4c04f4ba4e503e4f5ab8ba4b7f08949f54cd31",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/kmod/i2s.ko",
-      "firmware": "general/package/goke-osdrv-gk710x/files/kmod/i2s.ko",
-      "blob": "c2f1f8b313a4e93a26b9e1c235e60d082456d8d3",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/kmod/media.ko",
-      "firmware": "general/package/goke-osdrv-gk710x/files/kmod/media.ko",
-      "blob": "3cec20d363cf0dde9761466c33b2ca1b6832b494",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/kmod/sensor.ko",
-      "firmware": "general/package/goke-osdrv-gk710x/files/kmod/sensor.ko",
-      "blob": "77076209e044c7f08d569fae4d5a9cda026319bf",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/lib/libadi.so",
-      "firmware": "general/package/goke-osdrv-gk710x/files/lib/libadi.so",
-      "blob": "1455b648bd6b517b8615274eacdf0a2401d014b8",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/lib/libimage.so",
-      "firmware": "general/package/goke-osdrv-gk710x/files/lib/libimage.so",
-      "blob": "2d35911581d0bf18910e4117b9d468cc88b9b7ec",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/script/load_goke",
-      "firmware": "general/package/goke-osdrv-gk710x/files/script/load_goke",
-      "blob": "b4ae2a74154a7df0a224b4886b6fd2852e87dac9",
-      "reconciled": "2026-08-25",
-      "note": "vendor driver loader; fleet-wide fixes here land in firmware"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/sensor/config/mis2003.bin",
-      "firmware": "general/package/goke-osdrv-gk710x/files/sensor/config/mis2003.bin",
-      "blob": "1c8449d8b1fc2d961ce3b8aab17143375db53df6",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/sensor/config/mis2003_hw.bin",
-      "firmware": "general/package/goke-osdrv-gk710x/files/sensor/config/mis2003_hw.bin",
-      "blob": "ebcad21990816d4574b01dcd16eea5df5cfa8237",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/sensor/fw/gk_fw_710x.bin",
-      "firmware": "general/package/goke-osdrv-gk710x/files/sensor/fw/gk_fw_710x.bin",
-      "blob": "1f3d647655e1147d1d1a314d8160233bb2f31f39",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/files/sensor/fw/gk_fw_710xs.bin",
-      "firmware": "general/package/goke-osdrv-gk710x/files/sensor/fw/gk_fw_710xs.bin",
-      "blob": "002e71c69b9e562af3c0e98a1e8fec3ee373d91d",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_umea-qc01x/general/package/goke-osdrv-gk710x/goke-osdrv-gk710x.mk",
-      "firmware": "general/package/goke-osdrv-gk710x/goke-osdrv-gk710x.mk",
-      "blob": "d2d056f649b2fc9005d645a56691783375585729",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_vstarcam-g8896wip/br-ext-chip-goke/board/gk710x/gk7102c.generic.config",
-      "firmware": "br-ext-chip-goke/board/gk710x/gk710x.generic.config",
-      "blob": "ad93ad88301ebadeb5f9e3ea96a9d6439610272b",
-      "reconciled": "2026-08-25",
-      "note": "gk7102c variant of gk710x"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_vstarcam-g8896wip/general/package/goke-osdrv-gk710x/files/kmod/audio.ko",
-      "firmware": "general/package/goke-osdrv-gk710x/files/kmod/audio.ko",
-      "blob": "d7fd53da67d5bc3bcb12dd331a3b06b803bb94bc",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_vstarcam-g8896wip/general/package/goke-osdrv-gk710x/files/kmod/hal.ko",
-      "firmware": "general/package/goke-osdrv-gk710x/files/kmod/hal.ko",
-      "blob": "d8233486df56140502d018abc0fc233685a4edb1",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_vstarcam-g8896wip/general/package/goke-osdrv-gk710x/files/kmod/hw_crypto.ko",
-      "firmware": "general/package/goke-osdrv-gk710x/files/kmod/hw_crypto.ko",
-      "blob": "eb4c04f4ba4e503e4f5ab8ba4b7f08949f54cd31",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_vstarcam-g8896wip/general/package/goke-osdrv-gk710x/files/kmod/i2s.ko",
-      "firmware": "general/package/goke-osdrv-gk710x/files/kmod/i2s.ko",
-      "blob": "c2f1f8b313a4e93a26b9e1c235e60d082456d8d3",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_vstarcam-g8896wip/general/package/goke-osdrv-gk710x/files/kmod/media.ko",
-      "firmware": "general/package/goke-osdrv-gk710x/files/kmod/media.ko",
-      "blob": "3cec20d363cf0dde9761466c33b2ca1b6832b494",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_vstarcam-g8896wip/general/package/goke-osdrv-gk710x/files/kmod/sensor.ko",
-      "firmware": "general/package/goke-osdrv-gk710x/files/kmod/sensor.ko",
-      "blob": "77076209e044c7f08d569fae4d5a9cda026319bf",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_vstarcam-g8896wip/general/package/goke-osdrv-gk710x/files/lib/libadi.so",
-      "firmware": "general/package/goke-osdrv-gk710x/files/lib/libadi.so",
-      "blob": "1455b648bd6b517b8615274eacdf0a2401d014b8",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_vstarcam-g8896wip/general/package/goke-osdrv-gk710x/files/lib/libimage.so",
-      "firmware": "general/package/goke-osdrv-gk710x/files/lib/libimage.so",
-      "blob": "2d35911581d0bf18910e4117b9d468cc88b9b7ec",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_vstarcam-g8896wip/general/package/goke-osdrv-gk710x/files/script/load_goke",
-      "firmware": "general/package/goke-osdrv-gk710x/files/script/load_goke",
-      "blob": "b4ae2a74154a7df0a224b4886b6fd2852e87dac9",
-      "reconciled": "2026-08-25",
-      "note": "vendor driver loader; fleet-wide fixes here land in firmware"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_vstarcam-g8896wip/general/package/goke-osdrv-gk710x/files/sensor/fw/gk_fw_710x.bin",
-      "firmware": "general/package/goke-osdrv-gk710x/files/sensor/fw/gk_fw_710x.bin",
-      "blob": "1f3d647655e1147d1d1a314d8160233bb2f31f39",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_vstarcam-g8896wip/general/package/goke-osdrv-gk710x/files/sensor/fw/gk_fw_710xs.bin",
-      "firmware": "general/package/goke-osdrv-gk710x/files/sensor/fw/gk_fw_710xs.bin",
-      "blob": "002e71c69b9e562af3c0e98a1e8fec3ee373d91d",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
-      "builder": "devices/gk7102ca_lite_vstarcam-g8896wip/general/package/goke-osdrv-gk710x/goke-osdrv-gk710x.mk",
-      "firmware": "general/package/goke-osdrv-gk710x/goke-osdrv-gk710x.mk",
-      "blob": "d2d056f649b2fc9005d645a56691783375585729",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
       "builder": "devices/gk7202v300_lite_cootli_camv0103/general/overlay/etc/wireless/usb",
       "firmware": "general/overlay/etc/wireless/usb",
       "blob": "f9df96bc190e8f8a11794f9410568eac10f50320",
@@ -454,6 +258,13 @@
       "blob": "f9df96bc190e8f8a11794f9410568eac10f50320",
       "reconciled": "2026-08-25",
       "note": "shared wireless adapter table"
+    },
+    {
+      "builder": "devices/ssc325_lite_mercury-ms200c/general/overlay/etc/wireless/usb",
+      "firmware": "general/overlay/etc/wireless/usb",
+      "blob": "731d2361d1fa68181a16f97f1dd685f4df6b526f",
+      "reconciled": "2026-12-09",
+      "note": "only the rtl8188fu-ssc325-mercury-ms200c arm (powers GPIO 16 before modprobe 8188fu and waits for wlan0)"
     },
     {
       "builder": "devices/ssc325_lite_tp-link-tapo-c310-v1/general/overlay/etc/wireless/usb",
@@ -729,13 +540,6 @@
       "note": "shared wireless adapter table"
     },
     {
-      "builder": "devices/t40_lite_movols-mo-805p/br-ext-chip-ingenic/board/t40/t40.generic.config",
-      "firmware": "br-ext-chip-ingenic/board/t40/t40.generic.config",
-      "blob": "d027af78c683d0cb625e94fb8b525d4d1d39466a",
-      "reconciled": "2026-08-25",
-      "note": "device-local copy of a firmware file"
-    },
-    {
       "builder": "devices/hi3518ev300_lite_generic-rtl8188eu/br-ext-chip-hisilicon/board/hi3516ev200/hi3518ev300.generic-rtl8188eu.config",
       "firmware": "br-ext-chip-hisilicon/board/hi3516ev200/hi3518ev300.generic.config",
       "blob": "8534433dca5ef19f2132ad2d1f73f6f3e83ae1f5",
@@ -748,6 +552,167 @@
       "blob": "4841de402a40bbabbe0924b7403409f42a350504",
       "reconciled": "2026-12-01",
       "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x2-wq-bl/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-12",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x2-wq-bl/general/overlay/etc/wireless/usb",
+      "firmware": "general/overlay/etc/wireless/usb",
+      "blob": "cf1e27b4a0b7568ef4b077cd89cc9ff8e53fce1c",
+      "reconciled": "2026-12-13",
+      "note": "only the ssv6x5x-xm530v200-x2-wq-bl arm: firmware's xm_v200_wifi with power pad 163, inlined"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x4c-wq-bl/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-14",
+      "note": "firmware's vfat without exfat, which this profile does not build, plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x4c-wq-bl/general/overlay/etc/wireless/usb",
+      "firmware": "general/overlay/etc/wireless/usb",
+      "blob": "cf1e27b4a0b7568ef4b077cd89cc9ff8e53fce1c",
+      "reconciled": "2026-12-14",
+      "note": "only the ssv6x5x-xm530v200-x4c-wq-bl arm: the vendor dwc2 + xm_usb0 (open_dwc2 sees a false overcurrent here), then power pad 163 cycled as firmware's xm_v200_wifi does"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x2-wq2/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x4-weq/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x4-weq/general/overlay/etc/wireless/sdio",
+      "firmware": "general/overlay/etc/wireless/sdio",
+      "blob": "6c25844fea78fe95abbf8115bcc480e8eb557bae",
+      "reconciled": "2026-12-13",
+      "note": "only the ssv6020-xm530v200-x4-weq arm: xm_v200_sdio_wifi on slot 1 with power pad 87, as firmware's ssv6020-xm533-x3-wq-b arm"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x2s-wr-bl/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x2s-wr-bl/general/overlay/etc/wireless/sdio",
+      "firmware": "general/overlay/etc/wireless/sdio",
+      "blob": "6c25844fea78fe95abbf8115bcc480e8eb557bae",
+      "reconciled": "2026-12-13",
+      "note": "only the ssv6020-xm530v200-x2s-wr-bl arm: xm_v200_sdio_wifi on slot 0 with power pad 130, as firmware's ssv6020-xm533-x3-wq-b arm"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x6c-weq/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x6-weq/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x6-weq/general/overlay/etc/wireless/sdio",
+      "firmware": "general/overlay/etc/wireless/sdio",
+      "blob": "6c25844fea78fe95abbf8115bcc480e8eb557bae",
+      "reconciled": "2026-12-13",
+      "note": "only the ssv6020-xm530v200-x6-weq arm: xm_v200_sdio_wifi on slot 1 with power pad 87, as firmware's ssv6020-xm533-x3-wq-b arm"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-ipg-x6-weq2/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-ipg-x6-weq2/general/overlay/etc/wireless/sdio",
+      "firmware": "general/overlay/etc/wireless/sdio",
+      "blob": "6c25844fea78fe95abbf8115bcc480e8eb557bae",
+      "reconciled": "2026-12-13",
+      "note": "only the ssv6020-xm530v200-ipg-x6-weq2 arm: xm_v200_sdio_wifi on slot 1 with power pad 87, as firmware's ssv6020-xm533-x3-wq-b arm"
+    },
+    {
+      "builder": "devices/xm535d1_lite_xm-x6e-weq/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x4-wq2/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x2-wq/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x2-wq-m/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x2-wr/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x3-wr-bl/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x3-wr-bl/general/overlay/etc/wireless/sdio",
+      "firmware": "general/overlay/etc/wireless/sdio",
+      "blob": "6c25844fea78fe95abbf8115bcc480e8eb557bae",
+      "reconciled": "2026-12-13",
+      "note": "only the ssv6020-xm530v200-x3-wr-bl arm: xm_v200_sdio_wifi on slot 0 with power pad 130, as firmware's ssv6020-xm533-x3-wq-b arm"
+    },
+    {
+      "builder": "devices/xm533_lite_xm-ipg-x2c-wr/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-13",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm533_lite_xm-ipg-x2c-wr/general/overlay/etc/wireless/sdio",
+      "firmware": "general/overlay/etc/wireless/sdio",
+      "blob": "6c25844fea78fe95abbf8115bcc480e8eb557bae",
+      "reconciled": "2026-12-13",
+      "note": "only the ssv6155-xm533-ipg-x2c-wr arm: xm_v200_sdio_wifi on slot 0 with power pad 130, then ssv6155 (SSV6256P) in place of ssv6x5x"
     }
   ],
   "builder_only_symbols": {
@@ -777,11 +742,20 @@
     "BR2_PACKAGE_MINI": "the mini variant is builder-only",
     "BR2_PACKAGE_MSPOSD": "FPV OSD; selected by wifibroadcast-ng, also set directly",
     "BR2_PACKAGE_ONVIF_SIMPLE_SERVER": "ONVIF for retail models that advertise it",
+    "BR2_PACKAGE_OPENIPC_WIFI_AP": {
+      "reason": "OpenIPC/firmware#3192: generic firmware defconfigs serve mostly wired boards, so Wi-Fi SoftAP onboarding/fallback is enabled per Wi-Fi camera profile here",
+      "devices": [
+        "ak3918ev200_lite_lookcam-v3089-v2/*/configs/*_defconfig",
+        "ak3918ev200_ultimate_lookcam-v3089-v2/*/configs/*_defconfig",
+        "ak3918av100_lite_oqo-icf001/*/configs/*_defconfig"
+      ]
+    },
     "BR2_PACKAGE_PHP": "upstream Buildroot; the PHP webui profiles",
     "BR2_PACKAGE_PHP_EXT_ZIP": "sub-option of PHP",
     "BR2_PACKAGE_RCJOYSTICK": "FPV RC input",
     "BR2_PACKAGE_RESET_BUTTON": "OpenIPC/firmware#2754: no firmware board names a button in a gpio.conf (the package is in its NOT_BUILT), so only builder profiles that do enable it",
     "BR2_PACKAGE_RTL8192EU_OPENIPC": "wifi driver for specific retail models",
+    "BR2_PACKAGE_RTL8733BU_OPENIPC": "wifi driver for FPV adapters and specific retail models",
     "BR2_PACKAGE_RTL8811CU_OPENIPC": "wifi driver for specific retail models",
     "BR2_PACKAGE_RTL8812AU": "wifi driver for FPV adapters",
     "BR2_PACKAGE_RTL8812AU_OPENIPC": "wifi driver for FPV adapters",
@@ -794,7 +768,13 @@
     "BR2_PACKAGE_W1_DS18B20": "1-wire temperature sensor on specific models",
     "BR2_PACKAGE_WEBUI": "the PHP webui, builder-only",
     "BR2_PACKAGE_WIFIBROADCAST": "FPV, builder-only",
-    "BR2_PACKAGE_WIFIBROADCAST_NG": "FPV, builder-only"
+    "BR2_PACKAGE_WIFIBROADCAST_NG": "FPV, builder-only",
+    "BR2_PACKAGE_SSV615X_OPENIPC": {
+      "reason": "SSV6006-family SDIO Wi-Fi (ssv6155): no firmware defconfig carries the SSV6256P",
+      "devices": [
+        "xm533_lite_xm-ipg-x2c-wr/*/configs/*_defconfig"
+      ]
+    }
   },
   "known_dead_symbols": {
     "BR2_PACKAGE_APFPV_GREG": "no Kconfig in buildroot, firmware or here, so kconfig ignores the line. Set by the four *_apfpv_greg-generic-* devices, which suggests a package that was never landed. Left in place deliberately: removing it is a maintainer's call about those devices, not a side effect of adding this check.",
