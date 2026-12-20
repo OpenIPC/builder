@@ -8,6 +8,11 @@
 fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/gk7102ca_lite_vstarcam-g8896wip-nor.tgz'
 #
 #
+# Bind the sensor by name
+#
+fw_setenv sensor gc2033
+#
+#
 # Set custom majestic settings
 #
 #cli -s .nightMode.lightMonitor true
