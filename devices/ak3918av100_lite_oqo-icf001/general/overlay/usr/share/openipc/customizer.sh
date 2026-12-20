@@ -41,3 +41,5 @@ fw_setenv wlandev rtl8733bu-oqo-icf001
 cli -s .nightMode.irCutPin1 58
 cli -s .nightMode.irCutPin2 66
 cli -s .nightMode.backlightPin 10
+# OSD text uses the font shipped by the majestic-fonts package.
+cli -s .osd.enabled true
