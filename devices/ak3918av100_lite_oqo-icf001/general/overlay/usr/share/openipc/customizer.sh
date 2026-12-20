@@ -21,7 +21,7 @@ set_env() {
 }
 
 rc=0
-set_env upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/ak3918av100_lite_oqo-icf001-nor.tgz' || rc=1
+set_env upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/ak3918av100_lite_oqo-icf001-nor-split.tgz' || rc=1
 
 # The radio is a USB RTL8733BU whose 3.3 V rail is GPIO 98 (the line the EVB
 # drives as mmc2's SDIO card power; this board has no SDIO device). The
