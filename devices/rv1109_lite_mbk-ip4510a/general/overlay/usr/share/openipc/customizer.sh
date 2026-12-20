@@ -25,18 +25,15 @@ cli -s .nightMode.irCut auto
 # the rows come out even.
 cli -s .nightMode.irLightPwmChannel pwm3
 cli -s .nightMode.backlightPwmFreq 5000
-# Caveat (2026-12-07): the rv1126 majestic test build
-# (OpenIPC/majestic#427) cannot drive a PWM lamp on rockchip yet -- it
-# logs "PWM backlight init failed; falling back to the backlight pin"
-# whatever pwmN is set, and this lamp has no GPIO pad to fall back to,
-# so until majestic grows the backend the lamp stays dark in night mode.
-# The same build also reports "the ISP reports no exposure state;
-# automatic day/night disabled": with no light sensor on the board
-# (vendor software has none either; saradc channels 1..5 are unused),
-# day/night is manual (/night/on|off) or scheduled until a build that
-# can read the ISP exposure arrives. The keys are kept: they name the
-# right pins and channel and start working as soon as the build can
-# drive them.
+# The IR lamp on PWM3 and the IR-cut are driven by majestic (OpenIPC/majestic#427).
+# Needs a build from the 2026-12-10 nightly or later: older rv1126 test
+# builds had no PWM backend, and builds before 2026-12-10 crashed at night
+# with the lamp lit (encoder output buffer smaller than a night keyframe, #427).
+# There is no light sensor on the board (vendor software has none either;
+# saradc channels 1..5 are unused), and the ISP reports no exposure state
+# (checked on test 3, HEAD+411038f1: "automatic day/night disabled -- wire a
+# light sensor pin instead"), so day/night is manual (/night/on|off) or
+# scheduled until a build can read the ISP exposure.
 # The white fill-light is not covered: the vendor fill-light API on this
 # board reports ledModeList = [1] (IR only), so there is no supported white
 # channel to drive.
