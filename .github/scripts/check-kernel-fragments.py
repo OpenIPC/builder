@@ -19,9 +19,17 @@ WHAT THIS CHECKS, per device of the build matrix, against the firmware clone
 the build just produced (--tree openipc):
 
   1. the device defconfig still lists every fragment firmware's platform
-     defconfig (the first two '_' fields of the device name) lists. Tokens
-     compare on the path after `board/`, so $(EXTERNAL_VENDOR) versus any
-     other external spelling compares equal;
+     defconfig (the first two '_' fields of the device name) lists. The
+     platform defconfig is read from the clone's HEAD, not from the working
+     tree: builder.sh has already copied device files over the clone, and
+     devices/common ships platform defconfigs of its own, so the tree's copy
+     could otherwise stand in for firmware's -- and mask, or become, the
+     baseline. Tokens resolve the way the build resolves them:
+     $(EXTERNAL_VENDOR) is br-ext-chip-$(BR2_OPENIPC_SOC_VENDOR) (firmware's
+     general/external.mk), $(OPENIPC_SOC_FAMILY) is the defconfig's
+     BR2_OPENIPC_SOC_FAMILY -- so a variable spelling and its literal
+     expansion compare equal, and what compares is the full path inside the
+     chip's tree, never a basename;
   2. every CONFIG_X=y those fragment files set is CONFIG_X=y in the kernel
      .config the build actually produced. A fragment can be listed and still
      not land: olddefconfig drops symbols the kernel source lacks without a
@@ -31,11 +39,14 @@ Both halves are needed: the first catches the defconfig clobber, the second
 catches a fragment that is listed but ineffective.
 
 DELIBERATE SKIPS -- a note and exit 0, never a failure: no device defconfig
-under any br-ext-chip-*/configs; the platform defconfig missing, or *being*
-the device defconfig (a "common" device whose name is its platform's); a
-platform defconfig that sets no fragments; no built kernel .config to check
-symbols against. A skip means this check has nothing to say about that device
--- the note says which, so a silent skip cannot be mistaken for a pass.
+under any br-ext-chip-*/configs; the tree is not a readable firmware clone
+(no .git, no git), so firmware's own copies cannot be told from device
+copies; the platform defconfig missing from firmware, or *being* the device
+defconfig and unchanged from firmware's copy (a "common" device whose name
+is its platform's); a platform defconfig that sets no fragments; no built
+kernel .config to check symbols against. A skip means this check has nothing
+to say about that device -- the note says which, so a silent skip cannot be
+mistaken for a pass.
 
 WHAT IT CANNOT SEE is firmware itself dropping a fragment from a platform
 defconfig, or a board config drifting in firmware's tree: that is the
@@ -47,8 +58,10 @@ Usage:
 """
 
 import argparse
+import glob
 import io
 import re
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -64,6 +77,20 @@ FRAGMENT_LINE = re.compile(r"^\s*" + FRAGMENT_VAR + r"\s*=\s*(.+?)\s*$")
 CONFIG_SET_Y = re.compile(r"^\s*(CONFIG_[A-Za-z0-9_]+)=y\s*$")
 CONFIG_ANY = re.compile(r"^\s*(CONFIG_[A-Za-z0-9_]+)=(\S+)\s*$")
 
+# The vendor and family a defconfig builds for: the build expands
+# $(EXTERNAL_VENDOR) and $(OPENIPC_SOC_FAMILY) with them, so they decide
+# which br-ext-chip-*/board/ directory a fragment token points at.
+SOC_VENDOR_LINE = re.compile(r'^\s*BR2_OPENIPC_SOC_VENDOR\s*=\s*"?([^"\n]*)"?\s*$')
+SOC_FAMILY_LINE = re.compile(r'^\s*BR2_OPENIPC_SOC_FAMILY\s*=\s*"?([^"\n]*)"?\s*$')
+
+# A fragment token starts at a chip external's directory, whether spelled as
+# the variable firmware defines, the name buildroot gives that external, or
+# the literal directory: $(EXTERNAL_VENDOR), $(BR2_EXTERNAL_GOKE_PATH),
+# br-ext-chip-goke. What follows is the same chip-relative path either way.
+EXTERNAL_PREFIX = re.compile(
+    r"^(?:\$\((?:EXTERNAL_VENDOR|BR2_EXTERNAL_[A-Za-z0-9_]+_PATH)\)"
+    r"|br-ext-chip-[^/]+)/")
+
 
 def find_defconfig(tree, name):
     """First br-ext-chip-*/configs/<name>_defconfig in the clone, if any."""
@@ -74,9 +101,9 @@ def find_defconfig(tree, name):
     return None
 
 
-def fragment_value(defconfig):
+def fragment_value(defconfig_text):
     """The assigned value of FRAGMENT_VAR, or None when the line is absent."""
-    for line in defconfig.read_text(errors="replace").splitlines():
+    for line in defconfig_text.splitlines():
         match = FRAGMENT_LINE.match(line)
         if match:
             value = match.group(1).strip()
@@ -86,25 +113,95 @@ def fragment_value(defconfig):
     return None
 
 
-def normalize_fragment(token):
-    """Reduce a fragment token to the part that identifies the file.
+def soc_context(defconfig_text):
+    """The (vendor, family) a defconfig builds for, either possibly None.
 
-    $(EXTERNAL_VENDOR)/board/$(OPENIPC_SOC_FAMILY)/foo.config and
-    $(BR2_EXTERNAL_FOO_PATH)/board/gk710x/foo.config are the same file with
-    different variable spellings; what may not differ is the path after
-    board/. A token without board/ is compared by its basename.
+    They are what the build expands $(EXTERNAL_VENDOR) and
+    $(OPENIPC_SOC_FAMILY) with, so a fragment token is only as resolvable as
+    the defconfig's own SOC lines make it.
     """
-    marker = token.find("board/")
-    if marker >= 0:
-        return token[marker + len("board/"):]
-    return token.rsplit("/", 1)[-1]
+    vendor = family = None
+    for line in defconfig_text.splitlines():
+        match = SOC_VENDOR_LINE.match(line)
+        if match and match.group(1):
+            vendor = match.group(1)
+        match = SOC_FAMILY_LINE.match(line)
+        if match and match.group(1):
+            family = match.group(1)
+    return vendor, family
 
 
-def find_fragment_file(tree, token):
-    """The fragment file a token points at, wherever its family dir sits."""
-    name = normalize_fragment(token).rsplit("/", 1)[-1]
-    matches = sorted(tree.glob(f"br-ext-chip-*/board/**/{name}"))
-    return matches[0] if matches else None
+def resolve_fragment(token, vendor, family):
+    """A fragment token as a path inside its chip external's directory.
+
+    $(EXTERNAL_VENDOR)/board/$(OPENIPC_SOC_FAMILY)/foo.config,
+    $(BR2_EXTERNAL_GOKE_PATH)/board/gk7205v200/foo.config and
+    br-ext-chip-goke/board/gk7205v200/foo.config all resolve to
+    board/gk7205v200/foo.config. A variable this build gives no value stays
+    spelled out: an unresolvable token is compared and reported as such,
+    never matched on a basename.
+    """
+    resolved = token
+    if family:
+        resolved = resolved.replace("$(OPENIPC_SOC_FAMILY)", family)
+    if vendor:
+        resolved = resolved.replace("$(EXTERNAL_VENDOR)",
+                                    f"br-ext-chip-{vendor}")
+    return EXTERNAL_PREFIX.sub("", resolved, count=1)
+
+
+def find_fragment_file(tree, token, vendor, family):
+    """The fragment file a token points at in the clone, or (None, note).
+
+    The build reads $(EXTERNAL_VENDOR) as br-ext-chip-<vendor>, so that chip
+    tree is asked first; a token naming any other external resolves through a
+    search that must stay unambiguous. Whatever the token cannot pin down is
+    a note, never the first file with a matching basename.
+    """
+    relative = resolve_fragment(token, vendor, family)
+    if not relative or "$(" in relative:
+        return None, (f"fragment {token} keeps an unresolvable variable "
+                      f"({relative}); its symbols are not checked")
+    if vendor:
+        in_vendors_tree = tree / f"br-ext-chip-{vendor}" / relative
+        if in_vendors_tree.is_file():
+            return in_vendors_tree, None
+    matches = sorted(path for path in
+                     tree.glob(f"br-ext-chip-*/{glob.escape(relative)}")
+                     if path.is_file())
+    if len(matches) == 1:
+        return matches[0], None
+    if matches:
+        found = ", ".join(str(m.relative_to(tree)) for m in matches)
+        return None, (f"fragment {token} matches several chip trees "
+                      f"({found}); its symbols are not checked")
+    return None, (f"fragment {token} not found under {tree}/br-ext-chip-*/; "
+                  f"its symbols are not checked")
+
+
+def upstream_file(tree, relpath):
+    """A file's content as the firmware clone committed it, or (None, why).
+
+    builder.sh clones firmware and then copies device files over the clone,
+    so the working tree can no longer say what firmware shipped at a path;
+    HEAD can, and a shallow clone keeps HEAD. (None, "absent") says firmware
+    never had the file; any other reason is not a clone, or no git.
+    """
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(tree), "show", f"HEAD:{relpath}"],
+            capture_output=True, text=True, errors="replace", check=False)
+    except FileNotFoundError:
+        return None, "git is not installed"
+    if proc.returncode == 0:
+        return proc.stdout, None
+    err = proc.stderr or ""
+    if "not a git repository" in err or "ambiguous argument" in err:
+        return None, "no .git"
+    if "does not exist" in err or "exists on disk, but not in" in err:
+        return None, "absent"
+    lines = err.strip().splitlines()
+    return None, (lines[-1] if lines else "git show failed")
 
 
 def built_kernel_configs(tree):
@@ -139,22 +236,54 @@ def check(tree, device, out):
         print(f"note: no {platform}_defconfig in firmware; cannot tell which "
               f"kernel fragments firmware asks for", file=out)
         return 0
-    if platform_defconfig.resolve() == device_defconfig.resolve():
+
+    # firmware's own baseline comes from HEAD: the working tree has had
+    # device files copied over it, and devices/common ships platform
+    # defconfigs of its own, so the tree's copy may not be firmware's at all.
+    upstream, why = upstream_file(
+        tree, platform_defconfig.relative_to(tree).as_posix())
+    if upstream is None:
+        if why == "absent":
+            print(f"note: no {platform}_defconfig in firmware; cannot tell "
+                  f"which kernel fragments firmware asks for", file=out)
+        else:
+            print(f"note: {tree} is not a readable firmware clone ({why}); "
+                  f"firmware's own {platform}_defconfig cannot be told from "
+                  f"a device copy; nothing to check", file=out)
+        return 0
+
+    working = platform_defconfig.read_text(errors="replace")
+    if working != upstream:
+        print(f"note: {platform}_defconfig in the tree is a device copy; "
+              f"comparing against firmware's own from the clone's HEAD",
+              file=out)
+    if platform_defconfig.resolve() == device_defconfig.resolve() \
+            and working == upstream:
         print(f"note: {device}_defconfig is firmware's own {platform}_defconfig; "
               f"nothing device-specific to check", file=out)
         return 0
 
-    firmware_value = fragment_value(platform_defconfig)
+    firmware_value = fragment_value(upstream)
     if not firmware_value:  # absent, or set empty
         print(f"note: {platform}_defconfig sets no {FRAGMENT_VAR}; "
               f"nothing to check", file=out)
         return 0
     firmware_fragments = firmware_value.split()
 
-    device_value = fragment_value(device_defconfig) or ""
-    device_fragments = {normalize_fragment(t) for t in device_value.split()}
+    device_text = device_defconfig.read_text(errors="replace")
+    device_value = fragment_value(device_text) or ""
+    device_vendor, device_family = soc_context(device_text)
+    firmware_vendor, firmware_family = soc_context(upstream)
+    # One build, one chip: a platform defconfig that skips the SOC lines is
+    # still read through the vendor and family the device's build carries.
+    firmware_vendor = firmware_vendor or device_vendor
+    firmware_family = firmware_family or device_family
+
+    device_fragments = {resolve_fragment(t, device_vendor, device_family)
+                        for t in device_value.split()}
     missing = [t for t in firmware_fragments
-               if normalize_fragment(t) not in device_fragments]
+               if resolve_fragment(t, firmware_vendor, firmware_family)
+               not in device_fragments]
     for fragment in missing:
         print(f"::error::device {device} replaces {FRAGMENT_VAR} and drops "
               f"firmware fragment {fragment}; add it next to the device's own "
@@ -168,11 +297,10 @@ def check(tree, device, out):
     dropped_symbols = 0
     checked_symbols = 0
     for fragment in firmware_fragments:
-        path = find_fragment_file(tree, fragment)
+        path, note = find_fragment_file(tree, fragment,
+                                        firmware_vendor, firmware_family)
         if path is None:
-            print(f"note: fragment {fragment} not found under "
-                  f"{tree}/br-ext-chip-*/board/; its symbols are not checked",
-                  file=out)
+            print(f"note: {note}", file=out)
             continue
         if not built_paths:
             continue
@@ -201,18 +329,38 @@ def check(tree, device, out):
     return 0
 
 
+def commit_firmware_state(tree):
+    """Commit the tree as firmware's own: the HEAD the checker reads from.
+
+    The checker reads firmware's copies from the clone's HEAD, the way
+    builder.sh leaves it -- clone first, device files after -- so the
+    self-test commits the firmware half of a tree before the device half
+    lands on top of it.
+    """
+    git = ["git", "-C", str(tree)]
+    subprocess.run(git + ["init", "-q"], check=True,
+                   stderr=subprocess.DEVNULL)
+    subprocess.run(git + ["add", "-A"], check=True)
+    subprocess.run(git + ["-c", "user.name=self-test",
+                          "-c", "user.email=self-test@example.com",
+                          "-c", "commit.gpgsign=false",
+                          "commit", "-q", "-m", "firmware"], check=True)
+
+
 def self_test():
     """Prove the checker still catches the clobber it was written for.
 
-    Each case builds a throwaway firmware clone: one chip, a board dir with
-    two fragment files, a platform defconfig asking for both, a device
-    defconfig per case, and a built kernel .config per case. TemporaryDirectory
-    takes the tree away again, so the test leaves nothing behind.
+    Each case builds a throwaway tree laid out the way builder.sh leaves a
+    firmware clone: a chip external with fragment files and a platform
+    defconfig, committed as firmware's HEAD, then the device's files copied
+    over it and a built kernel .config dropped in. TemporaryDirectory takes
+    the tree away again, so the test leaves nothing behind.
     """
     ok = True
 
     def case(name, device_defconfig, built_config, want_code, want_text=None,
-             device="fakeplat_lite_dev-1"):
+             device="fakeplat_lite_dev-1", overlay=None, clone=True,
+             firmware_files=None, firmware_defconfig=None):
         nonlocal ok
         with tempfile.TemporaryDirectory() as tmp:
             tree = Path(tmp)
@@ -226,49 +374,67 @@ def self_test():
                 "# the v1_30 GPIO block\nCONFIG_FAKE_GPIO_V1_30=y\n")
             (board / "fakefam_cmdline.config").write_text(
                 "CONFIG_CMDLINE_OVERRIDE=y\n")
+            for relpath, text in (firmware_files or {}).items():
+                target = tree / relpath
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(text)
             (configs / "fakeplat_lite_defconfig").write_text(
-                f'{FRAGMENT_VAR}="$(EXTERNAL_VENDOR)/board/'
-                '$(OPENIPC_SOC_FAMILY)/fakefam.lite.config '
-                '$(EXTERNAL_VENDOR)/board/$(OPENIPC_SOC_FAMILY)/'
-                'fakefam_cmdline.config"\n')
+                platform_defconfig if firmware_defconfig is None
+                else firmware_defconfig)
+            if clone:
+                commit_firmware_state(tree)
+            # builder.sh's copy step: the device defconfig, plus anything the
+            # case's overlay replaces firmware's copies with.
             (configs / f"{device}_defconfig").write_text(device_defconfig)
+            for relpath, text in (overlay or {}).items():
+                target = tree / relpath
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(text)
             build = tree / "output" / "build" / "linux-custom"
             build.mkdir(parents=True)
             (build / ".config").write_text(built_config)
             out = io.StringIO()
             code = check(tree, device, out)
         text = out.getvalue()
-        if code == want_code and (want_text is None or want_text in text):
+        wanted = [want_text] if isinstance(want_text, str) else want_text
+        if code == want_code and (wanted is None
+                                  or all(t in text for t in wanted)):
             print(f"ok   self-test: {name}")
         else:
             ok = False
             print(f"FAIL self-test: {name}: exit {code}, expected {want_code}"
-                  + (f" with {want_text!r} in the output" if want_text else ""))
+                  + (f" with {wanted!r} in the output" if wanted else ""))
             for line in text.splitlines():
                 print(f"     | {line}")
 
     lite = "$(EXTERNAL_VENDOR)/board/$(OPENIPC_SOC_FAMILY)/fakefam.lite.config"
     cmdline = ("$(EXTERNAL_VENDOR)/board/$(OPENIPC_SOC_FAMILY)/"
                "fakefam_cmdline.config")
+    dup = "$(EXTERNAL_VENDOR)/board/$(OPENIPC_SOC_FAMILY)/dup.config"
+    # The SOC lines give the build's meaning to $(EXTERNAL_VENDOR) and
+    # $(OPENIPC_SOC_FAMILY): vendor fake, family fakefam.
+    soc = 'BR2_OPENIPC_SOC_VENDOR="fake"\nBR2_OPENIPC_SOC_FAMILY="fakefam"\n'
+    platform_defconfig = f'{FRAGMENT_VAR}="{lite} {cmdline}"\n{soc}'
+    both_built = "CONFIG_FAKE_GPIO_V1_30=y\nCONFIG_CMDLINE_OVERRIDE=y\n"
 
     case(
         "device keeps every firmware fragment and the symbols land",
-        f'{FRAGMENT_VAR}="{lite} {cmdline}"\n',
-        "CONFIG_FAKE_GPIO_V1_30=y\nCONFIG_CMDLINE_OVERRIDE=y\n",
+        f'{FRAGMENT_VAR}="{lite} {cmdline}"\n{soc}',
+        both_built,
         0,
         "kernel fragments ok: fakeplat_lite_dev-1 (2 fragment(s) from "
         "firmware, 2 symbol(s))",
     )
     case(
         "device defconfig clobbers the firmware fragment",
-        f'{FRAGMENT_VAR}="{cmdline}"\n',
-        "CONFIG_FAKE_GPIO_V1_30=y\nCONFIG_CMDLINE_OVERRIDE=y\n",
+        f'{FRAGMENT_VAR}="{cmdline}"\n{soc}',
+        both_built,
         1,
         f"drops firmware fragment {lite}",
     )
     case(
         "listed fragment whose symbol olddefconfig dropped",
-        f'{FRAGMENT_VAR}="{lite} {cmdline}"\n',
+        f'{FRAGMENT_VAR}="{lite} {cmdline}"\n{soc}',
         "# CONFIG_FAKE_GPIO_V1_30 is not set\nCONFIG_CMDLINE_OVERRIDE=y\n",
         1,
         "sets CONFIG_FAKE_GPIO_V1_30=y but the built kernel .config has "
@@ -276,16 +442,100 @@ def self_test():
     )
     case(
         "common device: the platform defconfig is not a thing",
-        f'{FRAGMENT_VAR}="{cmdline}"\n',
+        f'{FRAGMENT_VAR}="{cmdline}"\n{soc}',
         "CONFIG_FAKE_GPIO_V1_30=y\n",
         0,
         device="fakecommon_v1",
+    )
+    case(
+        "a device copy replacing the platform defconfig cannot mask firmware's",
+        f'{FRAGMENT_VAR}="{cmdline}"\n{soc}',
+        both_built,
+        1,
+        ("comparing against firmware's own from the clone's HEAD",
+         f"drops firmware fragment {lite}"),
+        overlay={"br-ext-chip-fake/configs/fakeplat_lite_defconfig":
+                 f'{FRAGMENT_VAR}="{cmdline}"\n{soc}'},
+    )
+    case(
+        "a shared-name device copy that differs from firmware is still compared",
+        f'{FRAGMENT_VAR}="{cmdline}"\n{soc}',
+        both_built,
+        1,
+        f"drops firmware fragment {lite}",
+        device="fakeplat_lite",
+    )
+    case(
+        "a tree that is not a firmware clone is skipped, not guessed",
+        f'{FRAGMENT_VAR}="{cmdline}"\n{soc}',
+        both_built,
+        0,
+        "not a readable firmware clone",
+        clone=False,
+    )
+    case(
+        "a platform defconfig firmware never had is the device's own affair",
+        f'{FRAGMENT_VAR}="{cmdline}"\n{soc}',
+        "CONFIG_CMDLINE_OVERRIDE=y\n",
+        0,
+        "no fakeplat_wfbng_defconfig in firmware",
+        device="fakeplat_wfbng_dev-1",
+        overlay={"br-ext-chip-fake/configs/fakeplat_wfbng_defconfig":
+                 f'{FRAGMENT_VAR}="{cmdline}"\n{soc}'},
+    )
+    case(
+        "two chips shipping the same basename resolve to the vendor's file",
+        f'{FRAGMENT_VAR}="{dup}"\n{soc}',
+        "CONFIG_FAKE_DUP_SYMBOL=y\n",
+        0,
+        "kernel fragments ok: fakeplat_lite_dev-1 (1 fragment(s) from "
+        "firmware, 1 symbol(s))",
+        firmware_defconfig=f'{FRAGMENT_VAR}="{dup}"\n{soc}',
+        firmware_files={"br-ext-chip-fake/board/fakefam/dup.config":
+                        "CONFIG_FAKE_DUP_SYMBOL=y\n",
+                        "br-ext-chip-other/board/fakefam/dup.config":
+                        "CONFIG_OTHER_SYMBOL=y\n"},
+    )
+    case(
+        "a fragment spelled through another external's variable still compares",
+        f'{FRAGMENT_VAR}="$(BR2_EXTERNAL_FAKE_PATH)/board/fakefam/'
+        f'fakefam.lite.config $(BR2_EXTERNAL_FAKE_PATH)/board/fakefam/'
+        f'fakefam_cmdline.config"\n{soc}',
+        both_built,
+        0,
+        "kernel fragments ok: fakeplat_lite_dev-1 (2 fragment(s) from "
+        "firmware, 2 symbol(s))",
+    )
+    case(
+        "duplicate basenames with no vendor hint are diagnosed, not guessed",
+        f'{FRAGMENT_VAR}="$(BR2_EXTERNAL_UNKNOWN_PATH)/board/fakefam/'
+        f'dup.config"\n{soc}',
+        "CONFIG_FAKE_DUP_SYMBOL=y\nCONFIG_OTHER_SYMBOL=y\n",
+        0,
+        ("matches several chip trees", "0 symbol(s)"),
+        firmware_defconfig=(
+            f'{FRAGMENT_VAR}="$(BR2_EXTERNAL_UNKNOWN_PATH)/board/fakefam/'
+            f'dup.config"\n{soc}'),
+        firmware_files={"br-ext-chip-x/board/fakefam/dup.config":
+                        "CONFIG_FAKE_DUP_SYMBOL=y\n",
+                        "br-ext-chip-y/board/fakefam/dup.config":
+                        "CONFIG_OTHER_SYMBOL=y\n"},
+    )
+    case(
+        "a fragment token the build cannot resolve is diagnosed, not guessed",
+        f'{FRAGMENT_VAR}="{cmdline}"\n{soc}',
+        "CONFIG_CMDLINE_OVERRIDE=y\n",
+        1,
+        ("keeps an unresolvable variable", "drops firmware fragment"),
+        firmware_defconfig=(
+            f'{FRAGMENT_VAR}="$(SOME_VENDOR_VAR)/board/fakefam.lite.config"'
+            f"\n{soc}"),
     )
 
     if not ok:
         print("check-kernel-fragments: self-test FAILED")
         return 1
-    print("check-kernel-fragments: self-test ok (4 case(s))")
+    print("check-kernel-fragments: self-test ok (11 case(s))")
     return 0
 
 
