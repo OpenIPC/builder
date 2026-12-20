@@ -23,6 +23,13 @@ set_env() {
 rc=0
 set_env upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/ak3918av100_lite_oqo-icf001-nor.tgz' || rc=1
 
+# The sensor is the MIS5001, which reports MIS4001's chip id: the driver and
+# the tuning in the image carry the mis4001 names. Naming it here makes
+# load_anyka load open_sensor_mis4001 by name and S31hostname name the camera
+# ak3918av100-mis4001; without it a clean (erased) env falls back to the
+# build default openipc-ak3918av100 and load_anyka tries every sensor module.
+set_env sensor mis4001 || rc=1
+
 # The radio is a USB RTL8733BU whose 3.3 V rail is GPIO 98 (the line the EVB
 # drives as mmc2's SDIO card power; this board has no SDIO device). The
 # board's rtl8733bu-oqo-icf001 arm of /etc/wireless/usb (OpenIPC/firmware)
