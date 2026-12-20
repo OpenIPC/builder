@@ -34,6 +34,10 @@ the build just produced (--tree openipc):
      .config the build actually produced. A fragment can be listed and still
      not land: olddefconfig drops symbols the kernel source lacks without a
      word -- the mtdsplit lesson behind the dl-cache pruning in master.yml.
+     The fragment files are read from the clone's HEAD, too: a device copy
+     that strips a fragment file is the clobber again, one file down, and
+     the built .config has to answer for firmware's symbols, not the
+     overlay's.
 
 Both halves are needed: the first catches the defconfig clobber, the second
 catches a fragment that is listed but ineffective.
@@ -151,30 +155,33 @@ def resolve_fragment(token, vendor, family):
 
 
 def find_fragment_file(tree, token, vendor, family):
-    """The fragment file a token points at in the clone, or (None, note).
+    """The clone-relative path of the file a fragment token points at, or (None, note).
 
     The build reads $(EXTERNAL_VENDOR) as br-ext-chip-<vendor>, so that chip
     tree is asked first; a token naming any other external resolves through a
     search that must stay unambiguous. Whatever the token cannot pin down is
-    a note, never the first file with a matching basename.
+    a note, never the first file with a matching basename. A file counts as
+    found when the working tree or firmware's HEAD has it; which copy the
+    symbols are read from is fragment_content's call, not this one's.
     """
     relative = resolve_fragment(token, vendor, family)
     if not relative or "$(" in relative:
         return None, (f"fragment {token} keeps an unresolvable variable "
                       f"({relative}); its symbols are not checked")
     if vendor:
-        in_vendors_tree = tree / f"br-ext-chip-{vendor}" / relative
-        if in_vendors_tree.is_file():
+        in_vendors_tree = f"br-ext-chip-{vendor}/{relative}"
+        if (tree / in_vendors_tree).is_file() \
+                or upstream_file(tree, in_vendors_tree)[0] is not None:
             return in_vendors_tree, None
-    matches = sorted(path for path in
-                     tree.glob(f"br-ext-chip-*/{glob.escape(relative)}")
-                     if path.is_file())
+    matches = sorted(
+        path.relative_to(tree).as_posix()
+        for path in tree.glob(f"br-ext-chip-*/{glob.escape(relative)}")
+        if path.is_file())
     if len(matches) == 1:
         return matches[0], None
     if matches:
-        found = ", ".join(str(m.relative_to(tree)) for m in matches)
         return None, (f"fragment {token} matches several chip trees "
-                      f"({found}); its symbols are not checked")
+                      f"({', '.join(matches)}); its symbols are not checked")
     return None, (f"fragment {token} not found under {tree}/br-ext-chip-*/; "
                   f"its symbols are not checked")
 
@@ -202,6 +209,34 @@ def upstream_file(tree, relpath):
         return None, "absent"
     lines = err.strip().splitlines()
     return None, (lines[-1] if lines else "git show failed")
+
+
+def fragment_content(tree, relpath):
+    """The fragment content the symbol half checks, or (None, note).
+
+    The tree's copy is what the build read, but it is also the copy a device
+    overlay could have gutted, and a gutted fragment checks zero symbols and
+    passes -- the same clobber as a dropped defconfig line, one file down.
+    So firmware's own copy from the clone's HEAD is what gets checked; a
+    working copy that differs from it is named a device copy, and a file
+    firmware never had is checked from the tree with a note saying so.
+    """
+    upstream, why = upstream_file(tree, relpath)
+    working_file = tree / relpath
+    working = working_file.read_text(errors="replace") \
+        if working_file.is_file() else None
+    if upstream is None:
+        if working is None:
+            return None, f"{relpath} is gone from both HEAD and the tree"
+        if why == "absent":
+            return working, (f"{relpath} is not in firmware's HEAD; the "
+                             f"tree's copy is the device's own")
+        return working, (f"firmware's HEAD is unreadable ({why}); {relpath} "
+                         f"is checked from the tree's copy")
+    if working is not None and working != upstream:
+        return upstream, (f"{relpath} in the tree is a device copy; checking "
+                          f"firmware's own from the clone's HEAD")
+    return upstream, None
 
 
 def built_kernel_configs(tree):
@@ -297,14 +332,20 @@ def check(tree, device, out):
     dropped_symbols = 0
     checked_symbols = 0
     for fragment in firmware_fragments:
-        path, note = find_fragment_file(tree, fragment,
-                                        firmware_vendor, firmware_family)
-        if path is None:
+        relpath, note = find_fragment_file(tree, fragment,
+                                           firmware_vendor, firmware_family)
+        if relpath is None:
             print(f"note: {note}", file=out)
             continue
         if not built_paths:
             continue
-        for line in path.read_text(errors="replace").splitlines():
+        content, note = fragment_content(tree, relpath)
+        if content is None:
+            print(f"note: {note}", file=out)
+            continue
+        if note:
+            print(f"note: {note}", file=out)
+        for line in content.splitlines():
             match = CONFIG_SET_Y.match(line)
             if not match:
                 continue
@@ -497,6 +538,44 @@ def self_test():
                         "CONFIG_OTHER_SYMBOL=y\n"},
     )
     case(
+        "an overlay gutting a fragment file cannot hollow out the symbol half",
+        f'{FRAGMENT_VAR}="{lite} {cmdline}"\n{soc}',
+        "CONFIG_CMDLINE_OVERRIDE=y\n",
+        1,
+        ("in the tree is a device copy; checking firmware's own from the "
+         "clone's HEAD",
+         "sets CONFIG_FAKE_GPIO_V1_30=y but the built kernel .config has "
+         "CONFIG_FAKE_GPIO_V1_30 not set"),
+        overlay={"br-ext-chip-fake/board/fakefam/fakefam.lite.config": ""},
+    )
+    case(
+        "a working copy that differs from firmware is checked against firmware",
+        f'{FRAGMENT_VAR}="{lite} {cmdline}"\n{soc}',
+        "CONFIG_FAKE_GPIO_V1_30=y\nCONFIG_CMDLINE_OVERRIDE=y\n",
+        0,
+        ("in the tree is a device copy; checking firmware's own from the "
+         "clone's HEAD",
+         "kernel fragments ok: fakeplat_lite_dev-1 (2 fragment(s) from "
+         "firmware, 2 symbol(s))"),
+        overlay={"br-ext-chip-fake/board/fakefam/fakefam.lite.config":
+                 "CONFIG_FAKE_GPIO_V1_30=y\nCONFIG_DEVICE_EXTRA=y\n"},
+    )
+    case(
+        "a fragment only the device ships is checked from the tree, with a note",
+        f'{FRAGMENT_VAR}="$(EXTERNAL_VENDOR)/board/$(OPENIPC_SOC_FAMILY)/'
+        f'device-only.config"\n{soc}',
+        "CONFIG_DEVICE_ONLY=y\n",
+        0,
+        ("is not in firmware's HEAD",
+         "kernel fragments ok: fakeplat_lite_dev-1 (1 fragment(s) from "
+         "firmware, 1 symbol(s))"),
+        firmware_defconfig=(
+            f'{FRAGMENT_VAR}="$(EXTERNAL_VENDOR)/board/'
+            f'$(OPENIPC_SOC_FAMILY)/device-only.config"\n{soc}'),
+        overlay={"br-ext-chip-fake/board/fakefam/device-only.config":
+                 "CONFIG_DEVICE_ONLY=y\n"},
+    )
+    case(
         "a fragment spelled through another external's variable still compares",
         f'{FRAGMENT_VAR}="$(BR2_EXTERNAL_FAKE_PATH)/board/fakefam/'
         f'fakefam.lite.config $(BR2_EXTERNAL_FAKE_PATH)/board/fakefam/'
@@ -535,7 +614,7 @@ def self_test():
     if not ok:
         print("check-kernel-fragments: self-test FAILED")
         return 1
-    print("check-kernel-fragments: self-test ok (11 case(s))")
+    print("check-kernel-fragments: self-test ok (14 case(s))")
     return 0
 
 
