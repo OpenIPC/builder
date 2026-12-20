@@ -1,0 +1,4 @@
+vfat
+exfat
+sdio0_sd
+kmotor gpio_pin=3,70,75,77,74,76,69,71,-1,-1,-1,-1
