@@ -30,7 +30,11 @@ BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="$(EXTERNAL_VENDOR)/board/$(OPENIPC_SOC_FAMI
 # The fragment bakes the cmdline (root=/dev/mtdblock3 + mtdparts) into the
 # kernel; after the first boot the env is normalised with fw_setenv and later
 # images may drop it. See the fragment file for the flash layout.
-BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(EXTERNAL_VENDOR)/board/$(OPENIPC_SOC_FAMILY)/gk7102ca_393_2m_4g_cmdline.config"
+# This device defconfig replaces the firmware's value, so the board fragment
+# from firmware (gk7102ca.lite.config: CONFIG_GK_GPIO_GK7102C=y) has to be
+# listed here as well -- otherwise the GK7102C GPIO generation is not built
+# and the SD slot stays dead.
+BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(EXTERNAL_VENDOR)/board/$(OPENIPC_SOC_FAMILY)/gk7102ca.lite.config $(EXTERNAL_VENDOR)/board/$(OPENIPC_SOC_FAMILY)/gk7102ca_393_2m_4g_cmdline.config"
 BR2_LINUX_KERNEL_UIMAGE=y
 BR2_LINUX_KERNEL_XZ=y
 
