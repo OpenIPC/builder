@@ -1,11 +1,1130 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T14:30:44Z",
+  "generated_at": "2026-12-21T22:26:16Z",
   "channels": {
-    "nightly": "nightly-20261220-60b0a72",
-    "latest": "nightly-20261220-60b0a72"
+    "nightly": "nightly-20261221-774a220",
+    "latest": "nightly-20261221-774a220"
   },
   "builds": [
+    {
+      "id": "nightly-20261221-774a220",
+      "sha": "774a220d38bca6c2f664f56475734297cd7807fd",
+      "short": "774a220",
+      "built_at": "2026-12-21T19:58:58Z",
+      "release_url": "https://github.com/OpenIPC/builder/releases/tag/nightly-20261221-774a220",
+      "platforms": {
+        "ak3918av100_lite_oqo-icf001": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ak3918av100_lite_oqo-icf001-nor-split.tgz",
+            "size": 7276666
+          }
+        },
+        "ak3918av130_lite_yoton-ws03": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ak3918av130_lite_yoton-ws03-nor-split.tgz",
+            "size": 6694076
+          }
+        },
+        "ak3918ev200_lite_lookcam-v3089-v2": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ak3918ev200_lite_lookcam-v3089-v2-nor-split.tgz",
+            "size": 5875326
+          }
+        },
+        "ak3918ev200_ultimate_lookcam-v3089-v2": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ak3918ev200_ultimate_lookcam-v3089-v2-nor-split.tgz",
+            "size": 6683446
+          }
+        },
+        "ak3918ev300l_lite_appix-sc03w": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ak3918ev300l_lite_appix-sc03w-nor-split.tgz",
+            "size": 7008071
+          }
+        },
+        "ak3918ev300_lite_heimvision-pe3020w": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ak3918ev300_lite_heimvision-pe3020w-nor-split.tgz",
+            "size": 6750992
+          }
+        },
+        "fh8852v200_lite_tuya-f1602-d2": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/fh8852v200_lite_tuya-f1602-d2-nor-split.tgz",
+            "size": 6745468
+          }
+        },
+        "gk7102ca_lite_393-2m-4g": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7102ca_lite_393-2m-4g-nor-split.tgz",
+            "size": 6497443
+          }
+        },
+        "gk7102ca_lite_umea-qc01x": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7102ca_lite_umea-qc01x-nor-split.tgz",
+            "size": 6481253
+          }
+        },
+        "gk7102ca_lite_vstarcam-g8896wip": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7102ca_lite_vstarcam-g8896wip-nor-split.tgz",
+            "size": 6570009
+          }
+        },
+        "gk7201v200_lite_xm-7201v2-02m10-sp2308-rtl8733bu-16mb": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7201v200_lite_xm-7201v2-02m10-sp2308-rtl8733bu-16mb-nor-split.tgz",
+            "size": 7630796
+          }
+        },
+        "gk7201v200_lite_xm-7205-rtl8733bu-16mb": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7201v200_lite_xm-7205-rtl8733bu-16mb-nor-split.tgz",
+            "size": 7625811
+          }
+        },
+        "gk7201v300_lite_xm-g2-wr-v": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7201v300_lite_xm-g2-wr-v-nor-split.tgz",
+            "size": 7576933
+          }
+        },
+        "gk7202v300_lite_cootli_camv0103": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7202v300_lite_cootli_camv0103-nor-split.tgz",
+            "size": 7017062
+          }
+        },
+        "gk7202v300_lite_generic-w7": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7202v300_lite_generic-w7-nor-split.tgz",
+            "size": 7259200
+          }
+        },
+        "gk7202v300_lite_ipg-g3-wr": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7202v300_lite_ipg-g3-wr-nor-split.tgz",
+            "size": 7320696
+          }
+        },
+        "gk7202v300_lite_xg521": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7202v300_lite_xg521-nor-split.tgz",
+            "size": 7078487
+          }
+        },
+        "gk7202v300_lite_xm-rm1": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7202v300_lite_xm-rm1-nor-split.tgz",
+            "size": 7191287
+          }
+        },
+        "gk7205v200_lite_cpplus-cp-unc-ta21l2c": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7205v200_lite_cpplus-cp-unc-ta21l2c-nor-split.tgz",
+            "size": 6787648
+          }
+        },
+        "gk7205v200_lite_tiandy-tc-c321n": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7205v200_lite_tiandy-tc-c321n-nor-split.tgz",
+            "size": 6778153
+          }
+        },
+        "gk7205v200_lite_vixand-ipc-1": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7205v200_lite_vixand-ipc-1-nor-split.tgz",
+            "size": 5384522
+          }
+        },
+        "gk7205v200_lite_vixand-iph-5-4g": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7205v200_lite_vixand-iph-5-4g-nor-split.tgz",
+            "size": 6714342
+          }
+        },
+        "gk7205v200_otg_generic": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7205v200_otg_generic-nor-split.tgz",
+            "size": 6843486
+          }
+        },
+        "gk7205v200_wfbng_8812eu": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7205v200_wfbng_8812eu-nor-split.tgz",
+            "size": 7454519
+          }
+        },
+        "gk7205v210_lite_tiandy-tc-c32qn": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7205v210_lite_tiandy-tc-c32qn-nor-split.tgz",
+            "size": 6778190
+          }
+        },
+        "gk7205v210_lite_vixand-ivg-g3s": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7205v210_lite_vixand-ivg-g3s-nor-split.tgz",
+            "size": 6729574
+          }
+        },
+        "gk7205v210_lite_vixand-ivg-g4f-a": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7205v210_lite_vixand-ivg-g4f-a-nor-split.tgz",
+            "size": 6739644
+          }
+        },
+        "gk7205v210_lite_vixand-ivg-g4f-a-w": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7205v210_lite_vixand-ivg-g4f-a-w-nor-split.tgz",
+            "size": 7195621
+          }
+        },
+        "gk7205v210_lite_vixand-ivg-g4h": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7205v210_lite_vixand-ivg-g4h-nor-split.tgz",
+            "size": 6534502
+          }
+        },
+        "gk7205v300_lite_vixand-ivg-g6s": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7205v300_lite_vixand-ivg-g6s-nor-split.tgz",
+            "size": 7206251
+          }
+        },
+        "gk7205v300_lite_vixand-ivg-g6s-w": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7205v300_lite_vixand-ivg-g6s-w-nor-split.tgz",
+            "size": 7188317
+          }
+        },
+        "gk7205v300_ultimate_xm-g6s-20x": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7205v300_ultimate_xm-g6s-20x-nor-split.tgz",
+            "size": 8978294
+          }
+        },
+        "gk7205v510_ultimate_zenointel-sd-2n-4g": {
+          "nand": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7205v510_ultimate_zenointel-sd-2n-4g-nand.tgz",
+            "size": 13358898
+          },
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/gk7205v510_ultimate_zenointel-sd-2n-4g-nor-split.tgz",
+            "size": 8981052
+          }
+        },
+        "hi3516cv200_lite_spezvision-svi-252b-k202": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3516cv200_lite_spezvision-svi-252b-k202-nor-split.tgz",
+            "size": 5717216
+          }
+        },
+        "hi3516cv200_lite_trassir-tr-d4121ir1-v2": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3516cv200_lite_trassir-tr-d4121ir1-v2-nor-split.tgz",
+            "size": 6708616
+          }
+        },
+        "hi3516cv6xx_ultimate_sip-k662c6s": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3516cv6xx_ultimate_sip-k662c6s-nor-split.tgz",
+            "size": 8666652
+          }
+        },
+        "hi3516dv100_lite_anxinshi-asrih698t": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3516dv100_lite_anxinshi-asrih698t-nor-split.tgz",
+            "size": 6754105
+          }
+        },
+        "hi3516dv100_lite_xm-n81820": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3516dv100_lite_xm-n81820-nor-split.tgz",
+            "size": 6753827
+          }
+        },
+        "hi3516ev200_lite_garus-gsl-5030x-30ap-nm": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3516ev200_lite_garus-gsl-5030x-30ap-nm-nor-split.tgz",
+            "size": 6023935
+          }
+        },
+        "hi3516ev200_lite_imou-cue2-c22en": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3516ev200_lite_imou-cue2-c22en-nor-split.tgz",
+            "size": 7129158
+          }
+        },
+        "hi3516ev300_ultimate_rostelecom-ipc8232swc-we": {
+          "nand": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3516ev300_ultimate_rostelecom-ipc8232swc-we-nand.tgz",
+            "size": 14402154
+          },
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3516ev300_ultimate_rostelecom-ipc8232swc-we-nor-split.tgz",
+            "size": 9576995
+          }
+        },
+        "hi3516ev300_ultimate_rvi-1ncmw2028": {
+          "nand": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3516ev300_ultimate_rvi-1ncmw2028-nand.tgz",
+            "size": 14388225
+          },
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3516ev300_ultimate_rvi-1ncmw2028-nor-split.tgz",
+            "size": 9583052
+          }
+        },
+        "hi3516ev300_ultimate_xm-85h50ai": {
+          "nand": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3516ev300_ultimate_xm-85h50ai-nand.tgz",
+            "size": 15450584
+          },
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3516ev300_ultimate_xm-85h50ai-nor-split.tgz",
+            "size": 10392150
+          }
+        },
+        "hi3518cv100_lite_xm-n51813l": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518cv100_lite_xm-n51813l-nor-split.tgz",
+            "size": 6358108
+          }
+        },
+        "hi3518cv100_lite_zmodo-zp-ibh15-s": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518cv100_lite_zmodo-zp-ibh15-s-nor-split.tgz",
+            "size": 6237360
+          }
+        },
+        "hi3518ev100_lite_escam-qf002": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev100_lite_escam-qf002-nor-split.tgz",
+            "size": 6857950
+          }
+        },
+        "hi3518ev200_lite_baolian-11r6w25-hx20y": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev200_lite_baolian-11r6w25-hx20y-nor-split.tgz",
+            "size": 7016071
+          }
+        },
+        "hi3518ev200_lite_nightowl-wcm-pwnvr20w-bu": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev200_lite_nightowl-wcm-pwnvr20w-bu-nor-split.tgz",
+            "size": 7089962
+          }
+        },
+        "hi3518ev200_lite_qtech-qvc-ipc-136w": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev200_lite_qtech-qvc-ipc-136w-nor-split.tgz",
+            "size": 7188411
+          }
+        },
+        "hi3518ev200_lite_smartwares-cip-37210": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev200_lite_smartwares-cip-37210-nor-split.tgz",
+            "size": 7180247
+          }
+        },
+        "hi3518ev200_lite_switcam-hs303": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev200_lite_switcam-hs303-nor-split.tgz",
+            "size": 7246515
+          }
+        },
+        "hi3518ev200_lite_switcam-hs303-v2": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev200_lite_switcam-hs303-v2-nor-split.tgz",
+            "size": 7117392
+          }
+        },
+        "hi3518ev200_lite_vstarcam-c23s": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev200_lite_vstarcam-c23s-nor-split.tgz",
+            "size": 7008327
+          }
+        },
+        "hi3518ev200_lite_vstarcam-c8892wip": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev200_lite_vstarcam-c8892wip-nor-split.tgz",
+            "size": 6946126
+          }
+        },
+        "hi3518ev200_lite_yeskamo-nk02": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev200_lite_yeskamo-nk02-nor-split.tgz",
+            "size": 6951735
+          }
+        },
+        "hi3518ev200_ultimate_lenovo-snowman-1080p": {
+          "nand": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev200_ultimate_lenovo-snowman-1080p-nand.tgz",
+            "size": 11023986
+          },
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev200_ultimate_lenovo-snowman-1080p-nor-split.tgz",
+            "size": 8259188
+          }
+        },
+        "hi3518ev200_ultimate_tplink-kasa-kc110": {
+          "nand": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev200_ultimate_tplink-kasa-kc110-nand.tgz",
+            "size": 11541672
+          },
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev200_ultimate_tplink-kasa-kc110-nor-split.tgz",
+            "size": 8641077
+          }
+        },
+        "hi3518ev300_lite_generic-rtl8188eu": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev300_lite_generic-rtl8188eu-nor-split.tgz",
+            "size": 7270046
+          }
+        },
+        "hi3518ev300_lite_xiaomi-mjsxj02hl": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev300_lite_xiaomi-mjsxj02hl-nor-split.tgz",
+            "size": 7291925
+          }
+        },
+        "hi3518ev300_lite_yuancam-dgk423403": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev300_lite_yuancam-dgk423403-nor-split.tgz",
+            "size": 7304283
+          }
+        },
+        "hi3518ev300_ultimate_smitch-360ptz-t5810hct-m02": {
+          "nand": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev300_ultimate_smitch-360ptz-t5810hct-m02-nand.tgz",
+            "size": 13676140
+          },
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/hi3518ev300_ultimate_smitch-360ptz-t5810hct-m02-nor-split.tgz",
+            "size": 9142544
+          }
+        },
+        "nt98566_lite_xm-ivg-n8s": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/nt98566_lite_xm-ivg-n8s-nor-split.tgz",
+            "size": 6914713
+          }
+        },
+        "gk7205v200_lte": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.gk7205v200-nor-lte-split.tgz",
+            "size": 7102858
+          }
+        },
+        "gk7205v200_venc": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.gk7205v200-nor-venc-split.tgz",
+            "size": 6542424
+          }
+        },
+        "gk7205v200_wfbng": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.gk7205v200-nor-wfbng-split.tgz",
+            "size": 7455425
+          }
+        },
+        "gk7205v210_venc": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.gk7205v210-nor-venc-split.tgz",
+            "size": 6542377
+          }
+        },
+        "gk7205v210_wfbng": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.gk7205v210-nor-wfbng-split.tgz",
+            "size": 7383598
+          }
+        },
+        "gk7205v300_lte": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.gk7205v300-nor-lte-split.tgz",
+            "size": 7032348
+          }
+        },
+        "gk7205v300_venc": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.gk7205v300-nor-venc-split.tgz",
+            "size": 6471832
+          }
+        },
+        "gk7205v300_wfbng": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.gk7205v300-nor-wfbng-split.tgz",
+            "size": 7313042
+          }
+        },
+        "hi3516cv300_mini": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.hi3516cv300-nor-mini-split.tgz",
+            "size": 5265176
+          }
+        },
+        "hi3516ev200_lte": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.hi3516ev200-nor-lte-split.tgz",
+            "size": 7273234
+          }
+        },
+        "hi3516ev200_wfbng": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.hi3516ev200-nor-wfbng-split.tgz",
+            "size": 7301639
+          }
+        },
+        "hi3516ev300_lte": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.hi3516ev300-nor-lte-split.tgz",
+            "size": 7273224
+          }
+        },
+        "hi3516ev300_wfbng": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.hi3516ev300-nor-wfbng-split.tgz",
+            "size": 7301470
+          }
+        },
+        "hi3518ev200_mini": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.hi3518ev200-nor-mini-split.tgz",
+            "size": 6230532
+          }
+        },
+        "hi3536dv100_wfbng": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.hi3536dv100-nor-wfbng-split.tgz",
+            "size": 9644295
+          }
+        },
+        "ssc30kq_wfbng": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.ssc30kq-nor-wfbng-split.tgz",
+            "size": 10508847
+          }
+        },
+        "ssc338q_wfbng": {
+          "nand": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.ssc338q-nand-wfbng.tgz",
+            "size": 10519910
+          },
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.ssc338q-nor-wfbng-split.tgz",
+            "size": 10508429
+          }
+        },
+        "ssc338q_apfpv": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.ssc338q-nor-apfpv-split.tgz",
+            "size": 10206263
+          }
+        },
+        "ssc378qe_apfpv": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.ssc378qe-nor-apfpv-split.tgz",
+            "size": 9209398
+          }
+        },
+        "ssc378qe_wfbng": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/openipc.ssc378qe-nor-wfbng-split.tgz",
+            "size": 8755989
+          }
+        },
+        "s3l_ultimate_amcrest-ip4m1026e": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/s3l_ultimate_amcrest-ip4m1026e-nor-split.tgz",
+            "size": 7030927
+          }
+        },
+        "ssc30kd_lite_cmcc-ds-ytj5301": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc30kd_lite_cmcc-ds-ytj5301-nor-split.tgz",
+            "size": 8632683
+          }
+        },
+        "ssc30kq_apfpv_greg-generic-bu-eu": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc30kq_apfpv_greg-generic-bu-eu-nor-split.tgz",
+            "size": 9420151
+          }
+        },
+        "ssc30kq_apfpv_greg-generic-cu-eu": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc30kq_apfpv_greg-generic-cu-eu-nor-split.tgz",
+            "size": 9514332
+          }
+        },
+        "ssc30kq_rubyfpv_generic": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc30kq_rubyfpv_generic-nor-split.tgz",
+            "size": 10144533
+          }
+        },
+        "ssc30kq_ultimate_anjoy-mc-l18": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc30kq_ultimate_anjoy-mc-l18-nor-split.tgz",
+            "size": 16008825
+          }
+        },
+        "ssc325de_lite_imou-c22ep-s2": {
+          "nand": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc325de_lite_imou-c22ep-s2-nand.tgz",
+            "size": 7388201
+          },
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc325de_lite_imou-c22ep-s2-nor-split.tgz",
+            "size": 7379783
+          }
+        },
+        "ssc325_lite_chuangmi-ipc017": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc325_lite_chuangmi-ipc017-nor-split.tgz",
+            "size": 7206332
+          }
+        },
+        "ssc325_lite_heimvision-hm202": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc325_lite_heimvision-hm202-nor-split.tgz",
+            "size": 7298713
+          }
+        },
+        "ssc325_lite_imilab-ec3-cmsxj25a": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc325_lite_imilab-ec3-cmsxj25a-nor-split.tgz",
+            "size": 6746517
+          }
+        },
+        "ssc325_lite_imou-c22cp": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc325_lite_imou-c22cp-nor-split.tgz",
+            "size": 7318176
+          }
+        },
+        "ssc325_lite_mercury-ms200c": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc325_lite_mercury-ms200c-nor-split.tgz",
+            "size": 7126938
+          }
+        },
+        "ssc325_lite_tp-link-tapo-c310-v1": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc325_lite_tp-link-tapo-c310-v1-nor-split.tgz",
+            "size": 7227077
+          }
+        },
+        "ssc325_lite_trassir-tr-w2c1-v1": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc325_lite_trassir-tr-w2c1-v1-nor-split.tgz",
+            "size": 7205717
+          }
+        },
+        "ssc333_lite_tp-link-tapo-c110-v2": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc333_lite_tp-link-tapo-c110-v2-nor-split.tgz",
+            "size": 7471378
+          }
+        },
+        "ssc333_lite_tp-link-tapo-c110-v26": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc333_lite_tp-link-tapo-c110-v26-nor-split.tgz",
+            "size": 7441459
+          }
+        },
+        "ssc333_lite_tp-link-tapo-c210-v2": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc333_lite_tp-link-tapo-c210-v2-nor-split.tgz",
+            "size": 7558851
+          }
+        },
+        "ssc333_ultimate_babysense-see-hd-ip206": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc333_ultimate_babysense-see-hd-ip206-nor-split.tgz",
+            "size": 8541707
+          }
+        },
+        "ssc333_ultimate_meari-speed-6s": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc333_ultimate_meari-speed-6s-nor-split.tgz",
+            "size": 8543971
+          }
+        },
+        "ssc333_ultimate_vstarcam-c43s_b": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc333_ultimate_vstarcam-c43s_b-nor-split.tgz",
+            "size": 8596871
+          }
+        },
+        "ssc335de_lite_dahua-hfw1230sp-v2": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc335de_lite_dahua-hfw1230sp-v2-nor-split.tgz",
+            "size": 6839376
+          }
+        },
+        "ssc335de_lite_imou-c22e-s2-v2": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc335de_lite_imou-c22e-s2-v2-nor-split.tgz",
+            "size": 7475357
+          }
+        },
+        "ssc335de_lite_uniview-c1l-2wn-g": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc335de_lite_uniview-c1l-2wn-g-nor-split.tgz",
+            "size": 7475707
+          }
+        },
+        "ssc335_lite_tp-link-tapo-c110-v1": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc335_lite_tp-link-tapo-c110-v1-nor-split.tgz",
+            "size": 7500303
+          }
+        },
+        "ssc335_lite_tp-link-tapo-c310-v220": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc335_lite_tp-link-tapo-c310-v220-nor-split.tgz",
+            "size": 7527668
+          }
+        },
+        "ssc335_lite_trassir-tr-w2c1-v2": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc335_lite_trassir-tr-w2c1-v2-nor-split.tgz",
+            "size": 7545675
+          }
+        },
+        "ssc337de_lite_zte-k543": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc337de_lite_zte-k543-nor-split.tgz",
+            "size": 7523462
+          }
+        },
+        "ssc337de_ultimate_foscam-x5": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc337de_ultimate_foscam-x5-nor-split.tgz",
+            "size": 8539027
+          }
+        },
+        "ssc337_lite_h3c-tc2101": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc337_lite_h3c-tc2101-nor-split.tgz",
+            "size": 7540269
+          }
+        },
+        "ssc337_lite_tiandy-tc-c321n-v2": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc337_lite_tiandy-tc-c321n-v2-nor-split.tgz",
+            "size": 6901228
+          }
+        },
+        "ssc337_lite_tp-link-tapo-c110-v1": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc337_lite_tp-link-tapo-c110-v1-nor-split.tgz",
+            "size": 7511486
+          }
+        },
+        "ssc338q_apfpv_greg-generic-bu-eu": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc338q_apfpv_greg-generic-bu-eu-nor-split.tgz",
+            "size": 9420604
+          }
+        },
+        "ssc338q_apfpv_greg-generic-cu-eu": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc338q_apfpv_greg-generic-cu-eu-nor-split.tgz",
+            "size": 9514584
+          }
+        },
+        "ssc338q_rubyfpv_generic": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc338q_rubyfpv_generic-nor-split.tgz",
+            "size": 10145190
+          }
+        },
+        "ssc338q_rubyfpv_thinker_internal_wifi": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc338q_rubyfpv_thinker_internal_wifi-nor-split.tgz",
+            "size": 10109709
+          }
+        },
+        "ssc338q_waybeam_generic": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc338q_waybeam_generic-nor-split.tgz",
+            "size": 9249823
+          }
+        },
+        "ssc338q_wfbng_caddx-fly": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc338q_wfbng_caddx-fly-nor-split.tgz",
+            "size": 10435560
+          }
+        },
+        "ssc338q_wfbng_emax-wyvern-link": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc338q_wfbng_emax-wyvern-link-nor-split.tgz",
+            "size": 10389894
+          }
+        },
+        "ssc338q_wfbng_openipc-mario-aio": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc338q_wfbng_openipc-mario-aio-nor-split.tgz",
+            "size": 10454918
+          }
+        },
+        "ssc338q_wfbng_openipc-thinker-aio": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc338q_wfbng_openipc-thinker-aio-nor-split.tgz",
+            "size": 10419300
+          }
+        },
+        "ssc338q_wfbng_openipc-urllc-aio": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc338q_wfbng_openipc-urllc-aio-nor-split.tgz",
+            "size": 10442438
+          }
+        },
+        "ssc338q_wfbng_runcam-wifilink": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc338q_wfbng_runcam-wifilink-nor-split.tgz",
+            "size": 10435311
+          }
+        },
+        "ssc377d_lite_anjoy-mc-l12d2": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc377d_lite_anjoy-mc-l12d2-nor-split.tgz",
+            "size": 6993735
+          }
+        },
+        "ssc377qe_wfbng_ccdcam-im50q01-tipoman": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc377qe_wfbng_ccdcam-im50q01-tipoman-nor-split.tgz",
+            "size": 10274256
+          }
+        },
+        "ssc377_lite_tp-link-tapo-c120": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/ssc377_lite_tp-link-tapo-c120-nor-split.tgz",
+            "size": 7748541
+          }
+        },
+        "t10_lite_hb-wifi-z6": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t10_lite_hb-wifi-z6-nor-split.tgz",
+            "size": 6352311
+          }
+        },
+        "t10_lite_jvs-ingt10-gqs60ep": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t10_lite_jvs-ingt10-gqs60ep-nor-split.tgz",
+            "size": 6574084
+          }
+        },
+        "t20_lite_ec37-t11": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t20_lite_ec37-t11-nor-split.tgz",
+            "size": 6762332
+          }
+        },
+        "t20_ultimate_azarton-c1": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t20_ultimate_azarton-c1-nor-split.tgz",
+            "size": 7705441
+          }
+        },
+        "t21_lite_chinamobile-hdc-51-a5-v12": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t21_lite_chinamobile-hdc-51-a5-v12-nor-split.tgz",
+            "size": 6576446
+          }
+        },
+        "t21_lite_smartwares-cip-37210at": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t21_lite_smartwares-cip-37210at-nor-split.tgz",
+            "size": 6678922
+          }
+        },
+        "t21_lite_wansview-q5-1080p": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t21_lite_wansview-q5-1080p-nor-split.tgz",
+            "size": 6703593
+          }
+        },
+        "t21_lite_xyx-06s": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t21_lite_xyx-06s-nor-split.tgz",
+            "size": 6707784
+          }
+        },
+        "t23_lite_jooan-a6m-u": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t23_lite_jooan-a6m-u-nor-split.tgz",
+            "size": 6797599
+          }
+        },
+        "t23_lite_jooan-q3r-u": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t23_lite_jooan-q3r-u-nor-split.tgz",
+            "size": 6859130
+          }
+        },
+        "t23_lite_lsc-3215672": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t23_lite_lsc-3215672-nor-split.tgz",
+            "size": 6654937
+          }
+        },
+        "t23_lite_vstarcam-c8622": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t23_lite_vstarcam-c8622-nor-split.tgz",
+            "size": 6604056
+          }
+        },
+        "t31_lite_aceline-aip-o4": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t31_lite_aceline-aip-o4-nor-split.tgz",
+            "size": 7137944
+          }
+        },
+        "t31_lite_chinamobile-hdc-51-a6-v11": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t31_lite_chinamobile-hdc-51-a6-v11-nor-split.tgz",
+            "size": 7148729
+          }
+        },
+        "t31_lite_chinatelecom-y4h-50": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t31_lite_chinatelecom-y4h-50-nor-split.tgz",
+            "size": 7221988
+          }
+        },
+        "t31_lite_cmcc-hdc-51-a6-v10": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t31_lite_cmcc-hdc-51-a6-v10-nor-split.tgz",
+            "size": 7143637
+          }
+        },
+        "t31_lite_tp-link-tapo-tc70-v3": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t31_lite_tp-link-tapo-tc70-v3-nor-split.tgz",
+            "size": 7222453
+          }
+        },
+        "t31_lite_tuya-gv7630-t31-ptz": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t31_lite_tuya-gv7630-t31-ptz-nor-split.tgz",
+            "size": 7136097
+          }
+        },
+        "t31_lite_vstarcam-cs55": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t31_lite_vstarcam-cs55-nor-split.tgz",
+            "size": 7151843
+          }
+        },
+        "t31_lite_wansview-q5-2k": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t31_lite_wansview-q5-2k-nor-split.tgz",
+            "size": 7139508
+          }
+        },
+        "t31_lite_wyze-v3b": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t31_lite_wyze-v3b-nor-split.tgz",
+            "size": 8028915
+          }
+        },
+        "t31_lite_xiaomi-mjsxj03hl-jxq03": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t31_lite_xiaomi-mjsxj03hl-jxq03-nor-split.tgz",
+            "size": 7121949
+          }
+        },
+        "t31_lite_xiaomi-mjsxj03hl": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t31_lite_xiaomi-mjsxj03hl-nor-split.tgz",
+            "size": 7129630
+          }
+        },
+        "t31_lite_xvi-isi-2010c": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t31_lite_xvi-isi-2010c-nor-split.tgz",
+            "size": 5380876
+          }
+        },
+        "t31_lite_zte-k540": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t31_lite_zte-k540-nor-split.tgz",
+            "size": 7043610
+          }
+        },
+        "t31_lite_zte-k545": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t31_lite_zte-k545-nor-split.tgz",
+            "size": 6836509
+          }
+        },
+        "t31_ultimate_aoni-ep01j05": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t31_ultimate_aoni-ep01j05-nor-split.tgz",
+            "size": 8277069
+          }
+        },
+        "t31_ultimate_azarton-c1-t31x": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t31_ultimate_azarton-c1-t31x-nor-split.tgz",
+            "size": 8215340
+          }
+        },
+        "t31_ultimate_gcraftsman-gca50": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t31_ultimate_gcraftsman-gca50-nor-split.tgz",
+            "size": 7502588
+          }
+        },
+        "t31_ultimate_jienuo-jn-107ar-e-wifi": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t31_ultimate_jienuo-jn-107ar-e-wifi-nor-split.tgz",
+            "size": 8414735
+          }
+        },
+        "t40_lite_movols-mo-805p": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t40_lite_movols-mo-805p-nor-split.tgz",
+            "size": 6048550
+          }
+        },
+        "t40_ultimate_movols-mo-805p": {
+          "nand": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/t40_ultimate_movols-mo-805p-nand.tgz",
+            "size": 11707190
+          }
+        },
+        "xm530v200_lite_xm-85x40": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm530v200_lite_xm-85x40-nor-split.tgz",
+            "size": 5698487
+          }
+        },
+        "xm530v200_lite_xm-ipg-x6-weq2": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm530v200_lite_xm-ipg-x6-weq2-nor-split.tgz",
+            "size": 6033762
+          }
+        },
+        "xm530v200_lite_xm-k80xv40": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm530v200_lite_xm-k80xv40-nor-split.tgz",
+            "size": 6077070
+          }
+        },
+        "xm530v200_lite_xm-x2-wq-bl": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm530v200_lite_xm-x2-wq-bl-nor-split.tgz",
+            "size": 5911077
+          }
+        },
+        "xm530v200_lite_xm-x2-wq-m": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm530v200_lite_xm-x2-wq-m-nor-split.tgz",
+            "size": 6081222
+          }
+        },
+        "xm530v200_lite_xm-x2-wq": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm530v200_lite_xm-x2-wq-nor-split.tgz",
+            "size": 6081288
+          }
+        },
+        "xm530v200_lite_xm-x2-wq2": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm530v200_lite_xm-x2-wq2-nor-split.tgz",
+            "size": 6077059
+          }
+        },
+        "xm530v200_lite_xm-x2-wr": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm530v200_lite_xm-x2-wr-nor-split.tgz",
+            "size": 6081191
+          }
+        },
+        "xm530v200_lite_xm-x2s-wr-bl": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm530v200_lite_xm-x2s-wr-bl-nor-split.tgz",
+            "size": 6029494
+          }
+        },
+        "xm530v200_lite_xm-x3-wr-bl": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm530v200_lite_xm-x3-wr-bl-nor-split.tgz",
+            "size": 6033670
+          }
+        },
+        "xm530v200_lite_xm-x4-weq": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm530v200_lite_xm-x4-weq-nor-split.tgz",
+            "size": 6029433
+          }
+        },
+        "xm530v200_lite_xm-x4-wq2": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm530v200_lite_xm-x4-wq2-nor-split.tgz",
+            "size": 6081044
+          }
+        },
+        "xm530v200_lite_xm-x4c-wq-bl": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm530v200_lite_xm-x4c-wq-bl-nor-split.tgz",
+            "size": 5923985
+          }
+        },
+        "xm530v200_lite_xm-x6-weq": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm530v200_lite_xm-x6-weq-nor-split.tgz",
+            "size": 6033708
+          }
+        },
+        "xm530v200_lite_xm-x6c-weq": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm530v200_lite_xm-x6c-weq-nor-split.tgz",
+            "size": 6081228
+          }
+        },
+        "xm530_lite_anbiux-a8b-3mp": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm530_lite_anbiux-a8b-3mp-nor-split.tgz",
+            "size": 5783069
+          }
+        },
+        "xm530_lite_misecu-xm-63-ai-50w": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm530_lite_misecu-xm-63-ai-50w-nor-split.tgz",
+            "size": 5783285
+          }
+        },
+        "xm533_lite_xm-ipg-x2c-wr": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm533_lite_xm-ipg-x2c-wr-nor-split.tgz",
+            "size": 5257292
+          }
+        },
+        "xm533_lite_xm-x3-wq-b": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm533_lite_xm-x3-wq-b-nor-split.tgz",
+            "size": 5302012
+          }
+        },
+        "xm535d1_lite_xm-x6e-weq": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261221-774a220/xm535d1_lite_xm-x6e-weq-nor-split.tgz",
+            "size": 5603781
+          }
+        }
+      }
+    },
     {
       "id": "nightly-20261220-60b0a72",
       "sha": "60b0a72fd9a8e2f0d7227bb3a4ac06c2a0f3c22c",
@@ -69145,699 +70264,6 @@
           "nor": {
             "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260914-c98aded/t40_lite_movols-mo-805p-nor.tgz",
             "size": 5511229
-          }
-        }
-      }
-    },
-    {
-      "id": "nightly-20260913-a225f75",
-      "sha": "a225f75f6d59cfc33cc5cc9180ac33f350ace6b7",
-      "short": "a225f75",
-      "built_at": "2026-09-13T18:57:44Z",
-      "release_url": "https://github.com/OpenIPC/builder/releases/tag/nightly-20260913-a225f75",
-      "platforms": {
-        "gk7202v300_lite_cootli_camv0103": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/gk7202v300_lite_cootli_camv0103-nor.tgz",
-            "size": 7048575
-          }
-        },
-        "gk7202v300_lite_generic-w7": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/gk7202v300_lite_generic-w7-nor.tgz",
-            "size": 7070208
-          }
-        },
-        "gk7202v300_lite_ipg-g3-wr": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/gk7202v300_lite_ipg-g3-wr-nor.tgz",
-            "size": 7092601
-          }
-        },
-        "gk7202v300_lite_xg521": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/gk7202v300_lite_xg521-nor.tgz",
-            "size": 6768767
-          }
-        },
-        "gk7205v200_fpv_8812eu": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/gk7205v200_fpv_8812eu-nor.tgz",
-            "size": 7256825
-          }
-        },
-        "gk7205v200_lite_cpplus-cp-unc-ta21l2c": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/gk7205v200_lite_cpplus-cp-unc-ta21l2c-nor.tgz",
-            "size": 6523505
-          }
-        },
-        "gk7205v200_lite_tiandy-tc-c321n": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/gk7205v200_lite_tiandy-tc-c321n-nor.tgz",
-            "size": 6512724
-          }
-        },
-        "gk7205v200_lite_vixand-ipc-1": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/gk7205v200_lite_vixand-ipc-1-nor.tgz",
-            "size": 5502229
-          }
-        },
-        "gk7205v200_lite_vixand-iph-5-4g": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/gk7205v200_lite_vixand-iph-5-4g-nor.tgz",
-            "size": 6449662
-          }
-        },
-        "gk7205v200_otg_generic": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/gk7205v200_otg_generic-nor.tgz",
-            "size": 6413205
-          }
-        },
-        "gk7205v210_lite_tiandy-tc-c32qn": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/gk7205v210_lite_tiandy-tc-c32qn-nor.tgz",
-            "size": 6512754
-          }
-        },
-        "gk7205v210_lite_vixand-ivg-g3s": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/gk7205v210_lite_vixand-ivg-g3s-nor.tgz",
-            "size": 6460379
-          }
-        },
-        "gk7205v210_lite_vixand-ivg-g4f-a": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/gk7205v210_lite_vixand-ivg-g4f-a-nor.tgz",
-            "size": 6474352
-          }
-        },
-        "gk7205v210_lite_vixand-ivg-g4f-a-w": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/gk7205v210_lite_vixand-ivg-g4f-a-w-nor.tgz",
-            "size": 6934220
-          }
-        },
-        "gk7205v210_lite_vixand-ivg-g4h": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/gk7205v210_lite_vixand-ivg-g4h-nor.tgz",
-            "size": 6268470
-          }
-        },
-        "gk7205v300_lite_vixand-ivg-g6s": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/gk7205v300_lite_vixand-ivg-g6s-nor.tgz",
-            "size": 6815415
-          }
-        },
-        "gk7205v300_lite_vixand-ivg-g6s-w": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/gk7205v300_lite_vixand-ivg-g6s-w-nor.tgz",
-            "size": 6929612
-          }
-        },
-        "hi3516cv200_lite_trassir-tr-d4121ir1-v2": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/hi3516cv200_lite_trassir-tr-d4121ir1-v2-nor.tgz",
-            "size": 6402742
-          }
-        },
-        "hi3516ev300_lite_xm-85h50ai": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/hi3516ev300_lite_xm-85h50ai-nor.tgz",
-            "size": 6841490
-          }
-        },
-        "hi3516ev300_ultimate_rostelecom-ipc8232swc-we": {
-          "nand": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/hi3516ev300_ultimate_rostelecom-ipc8232swc-we-nand.tgz",
-            "size": 11366901
-          },
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/hi3516ev300_ultimate_rostelecom-ipc8232swc-we-nor.tgz",
-            "size": 9319002
-          }
-        },
-        "hi3516ev300_ultimate_rvi-1ncmw2028": {
-          "nand": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/hi3516ev300_ultimate_rvi-1ncmw2028-nand.tgz",
-            "size": 11392765
-          },
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/hi3516ev300_ultimate_rvi-1ncmw2028-nor.tgz",
-            "size": 9344651
-          }
-        },
-        "hi3518ev200_lite_qtech-qvc-ipc-136w": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/hi3518ev200_lite_qtech-qvc-ipc-136w-nor.tgz",
-            "size": 6854801
-          }
-        },
-        "hi3518ev200_lite_smartwares-cip-37210": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/hi3518ev200_lite_smartwares-cip-37210-nor.tgz",
-            "size": 6845060
-          }
-        },
-        "hi3518ev200_lite_switcam-hs303": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/hi3518ev200_lite_switcam-hs303-nor.tgz",
-            "size": 6916119
-          }
-        },
-        "hi3518ev200_lite_switcam-hs303-v2": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/hi3518ev200_lite_switcam-hs303-v2-nor.tgz",
-            "size": 6781867
-          }
-        },
-        "hi3518ev200_lite_vstarcam-c8892wip": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/hi3518ev200_lite_vstarcam-c8892wip-nor.tgz",
-            "size": 6624325
-          }
-        },
-        "hi3518ev200_ultimate_lenovo-snowman-1080p": {
-          "nand": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/hi3518ev200_ultimate_lenovo-snowman-1080p-nand.tgz",
-            "size": 10565695
-          },
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/hi3518ev200_ultimate_lenovo-snowman-1080p-nor.tgz",
-            "size": 7941459
-          }
-        },
-        "hi3518ev200_ultimate_tplink-kasa-kc110": {
-          "nand": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/hi3518ev200_ultimate_tplink-kasa-kc110-nand.tgz",
-            "size": 10930796
-          },
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/hi3518ev200_ultimate_tplink-kasa-kc110-nor.tgz",
-            "size": 8218382
-          }
-        },
-        "hi3518ev300_lite_generic-rtl8188eu": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/hi3518ev300_lite_generic-rtl8188eu-nor.tgz",
-            "size": 6874703
-          }
-        },
-        "hi3518ev300_lite_xiaomi-mjsxj02hl": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/hi3518ev300_lite_xiaomi-mjsxj02hl-nor.tgz",
-            "size": 7091103
-          }
-        },
-        "hi3518ev300_lite_yuancam-dgk423403": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/hi3518ev300_lite_yuancam-dgk423403-nor.tgz",
-            "size": 7069259
-          }
-        },
-        "gk7205v200_fpv": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.gk7205v200-nor-fpv.tgz",
-            "size": 7256674
-          }
-        },
-        "gk7205v200_lte": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.gk7205v200-nor-lte.tgz",
-            "size": 6844648
-          }
-        },
-        "gk7205v200_venc": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.gk7205v200-nor-venc.tgz",
-            "size": 6618339
-          }
-        },
-        "gk7205v210_fpv": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.gk7205v210-nor-fpv.tgz",
-            "size": 7150701
-          }
-        },
-        "gk7205v210_venc": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.gk7205v210-nor-venc.tgz",
-            "size": 6618353
-          }
-        },
-        "gk7205v300_fpv": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.gk7205v300-nor-fpv.tgz",
-            "size": 7079739
-          }
-        },
-        "gk7205v300_lte": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.gk7205v300-nor-lte.tgz",
-            "size": 6773672
-          }
-        },
-        "gk7205v300_venc": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.gk7205v300-nor-venc.tgz",
-            "size": 6547177
-          }
-        },
-        "hi3516cv300_mini": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.hi3516cv300-nor-mini.tgz",
-            "size": 5537579
-          }
-        },
-        "hi3516ev200_fpv": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.hi3516ev200-nor-fpv.tgz",
-            "size": 7052910
-          }
-        },
-        "hi3516ev200_lte": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.hi3516ev200-nor-lte.tgz",
-            "size": 7015801
-          }
-        },
-        "hi3516ev300_fpv": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.hi3516ev300-nor-fpv.tgz",
-            "size": 7053104
-          }
-        },
-        "hi3516ev300_lte": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.hi3516ev300-nor-lte.tgz",
-            "size": 7016227
-          }
-        },
-        "hi3518ev200_mini": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.hi3518ev200-nor-mini.tgz",
-            "size": 6422565
-          }
-        },
-        "hi3536dv100_fpv": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.hi3536dv100-nor-fpv.tgz",
-            "size": 8941993
-          }
-        },
-        "ssc30kq_fpv": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.ssc30kq-nor-fpv.tgz",
-            "size": 10189059
-          }
-        },
-        "ssc338q_fpv": {
-          "nand": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.ssc338q-nand-fpv.tgz",
-            "size": 10201051
-          },
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.ssc338q-nor-fpv.tgz",
-            "size": 10189026
-          }
-        },
-        "ssc338q_apfpv": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.ssc338q-nor-apfpv.tgz",
-            "size": 10336238
-          }
-        },
-        "ssc378qe_apfpv": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.ssc378qe-nor-apfpv.tgz",
-            "size": 8889570
-          }
-        },
-        "ssc378qe_fpv": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/openipc.ssc378qe-nor-fpv.tgz",
-            "size": 8426175
-          }
-        },
-        "ssc30kd_lite_cmcc-ds-ytj5301": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc30kd_lite_cmcc-ds-ytj5301-nor.tgz",
-            "size": 8740490
-          }
-        },
-        "ssc30kq_apfpv_greg-generic-bu-eu": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc30kq_apfpv_greg-generic-bu-eu-nor.tgz",
-            "size": 9542419
-          }
-        },
-        "ssc30kq_apfpv_greg-generic-cu-eu": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc30kq_apfpv_greg-generic-cu-eu-nor.tgz",
-            "size": 9635920
-          }
-        },
-        "ssc30kq_rubyfpv_generic": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc30kq_rubyfpv_generic-nor.tgz",
-            "size": 9975078
-          }
-        },
-        "ssc325de_lite_imou-c22ep-s2": {
-          "nand": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc325de_lite_imou-c22ep-s2-nand.tgz",
-            "size": 6943876
-          },
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc325de_lite_imou-c22ep-s2-nor.tgz",
-            "size": 6935523
-          }
-        },
-        "ssc325_lite_imilab-ec3-cmsxj25a": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc325_lite_imilab-ec3-cmsxj25a-nor.tgz",
-            "size": 6286155
-          }
-        },
-        "ssc325_lite_imou-c22cp": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc325_lite_imou-c22cp-nor.tgz",
-            "size": 6863609
-          }
-        },
-        "ssc325_lite_tp-link-tapo-c310-v1": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc325_lite_tp-link-tapo-c310-v1-nor.tgz",
-            "size": 6772923
-          }
-        },
-        "ssc325_lite_trassir-tr-w2c1-v1": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc325_lite_trassir-tr-w2c1-v1-nor.tgz",
-            "size": 6748050
-          }
-        },
-        "ssc333_lite_tp-link-tapo-c110-v2": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc333_lite_tp-link-tapo-c110-v2-nor.tgz",
-            "size": 7188039
-          }
-        },
-        "ssc333_lite_tp-link-tapo-c110-v26": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc333_lite_tp-link-tapo-c110-v26-nor.tgz",
-            "size": 7222986
-          }
-        },
-        "ssc333_lite_vstarcam-c43s_b": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc333_lite_vstarcam-c43s_b-nor.tgz",
-            "size": 7215102
-          }
-        },
-        "ssc335de_lite_dahua-hfw1230sp-v2": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc335de_lite_dahua-hfw1230sp-v2-nor.tgz",
-            "size": 6537162
-          }
-        },
-        "ssc335_lite_tp-link-tapo-c110-v1": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc335_lite_tp-link-tapo-c110-v1-nor.tgz",
-            "size": 7170817
-          }
-        },
-        "ssc335_lite_tp-link-tapo-c310-v220": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc335_lite_tp-link-tapo-c310-v220-nor.tgz",
-            "size": 7193953
-          }
-        },
-        "ssc335_lite_trassir-tr-w2c1-v2": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc335_lite_trassir-tr-w2c1-v2-nor.tgz",
-            "size": 7213001
-          }
-        },
-        "ssc337de_lite_zte-k543": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc337de_lite_zte-k543-nor.tgz",
-            "size": 7144370
-          }
-        },
-        "ssc337de_ultimate_foscam-x5": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc337de_ultimate_foscam-x5-nor.tgz",
-            "size": 8070603
-          }
-        },
-        "ssc337_lite_tiandy-tc-c321n-v2": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc337_lite_tiandy-tc-c321n-v2-nor.tgz",
-            "size": 6583335
-          }
-        },
-        "ssc337_lite_tp-link-tapo-c110-v1": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc337_lite_tp-link-tapo-c110-v1-nor.tgz",
-            "size": 7182537
-          }
-        },
-        "ssc338q_apfpv_greg-generic-bu-eu": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc338q_apfpv_greg-generic-bu-eu-nor.tgz",
-            "size": 9542340
-          }
-        },
-        "ssc338q_apfpv_greg-generic-cu-eu": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc338q_apfpv_greg-generic-cu-eu-nor.tgz",
-            "size": 9636400
-          }
-        },
-        "ssc338q_fpv_caddx-fly": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc338q_fpv_caddx-fly-nor.tgz",
-            "size": 10369282
-          }
-        },
-        "ssc338q_fpv_emax-wyvern-link": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc338q_fpv_emax-wyvern-link-nor.tgz",
-            "size": 10369164
-          }
-        },
-        "ssc338q_fpv_openipc-mario-aio": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc338q_fpv_openipc-mario-aio-nor.tgz",
-            "size": 10388494
-          }
-        },
-        "ssc338q_fpv_openipc-thinker-aio": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc338q_fpv_openipc-thinker-aio-nor.tgz",
-            "size": 10352815
-          }
-        },
-        "ssc338q_fpv_openipc-urllc-aio": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc338q_fpv_openipc-urllc-aio-nor.tgz",
-            "size": 10377048
-          }
-        },
-        "ssc338q_fpv_runcam-wifilink": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc338q_fpv_runcam-wifilink-nor.tgz",
-            "size": 10369586
-          }
-        },
-        "ssc338q_rubyfpv_generic": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc338q_rubyfpv_generic-nor.tgz",
-            "size": 9975081
-          }
-        },
-        "ssc338q_rubyfpv_thinker_internal_wifi": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc338q_rubyfpv_thinker_internal_wifi-nor.tgz",
-            "size": 9940068
-          }
-        },
-        "ssc377qe_fpv_ccdcam-im50q01-tipoman": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/ssc377qe_fpv_ccdcam-im50q01-tipoman-nor.tgz",
-            "size": 9966133
-          }
-        },
-        "t10_lite_hb-wifi-z6": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t10_lite_hb-wifi-z6-nor.tgz",
-            "size": 6746178
-          }
-        },
-        "t10_lite_jvs-ingt10-gqs60ep": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t10_lite_jvs-ingt10-gqs60ep-nor.tgz",
-            "size": 6338077
-          }
-        },
-        "t20_lite_ec37-t11": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t20_lite_ec37-t11-nor.tgz",
-            "size": 6634091
-          }
-        },
-        "t20_ultimate_azarton-c1": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t20_ultimate_azarton-c1-nor.tgz",
-            "size": 7442450
-          }
-        },
-        "t21_lite_chinamobile-hdc-51-a5-v12": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t21_lite_chinamobile-hdc-51-a5-v12-nor.tgz",
-            "size": 6340957
-          }
-        },
-        "t21_lite_smartwares-cip-37210at": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t21_lite_smartwares-cip-37210at-nor.tgz",
-            "size": 6442978
-          }
-        },
-        "t21_lite_wansview-q5-1080p": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t21_lite_wansview-q5-1080p-nor.tgz",
-            "size": 6485570
-          }
-        },
-        "t21_lite_xyx-06s": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t21_lite_xyx-06s-nor.tgz",
-            "size": 6490107
-          }
-        },
-        "t23_lite_jooan-a6m-u": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t23_lite_jooan-a6m-u-nor.tgz",
-            "size": 6529530
-          }
-        },
-        "t23_lite_jooan-q3r-u": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t23_lite_jooan-q3r-u-nor.tgz",
-            "size": 6533457
-          }
-        },
-        "t23_lite_lsc-3215672": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t23_lite_lsc-3215672-nor.tgz",
-            "size": 6408440
-          }
-        },
-        "t31_lite_aceline-aip-o4": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t31_lite_aceline-aip-o4-nor.tgz",
-            "size": 6909557
-          }
-        },
-        "t31_lite_aoni-ep01j05": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t31_lite_aoni-ep01j05-nor.tgz",
-            "size": 7041440
-          }
-        },
-        "t31_lite_chinamobile-hdc-51-a6-v11": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t31_lite_chinamobile-hdc-51-a6-v11-nor.tgz",
-            "size": 6907245
-          }
-        },
-        "t31_lite_chinatelecom-y4h-50": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t31_lite_chinatelecom-y4h-50-nor.tgz",
-            "size": 6952793
-          }
-        },
-        "t31_lite_cmcc-hdc-51-a6-v10": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t31_lite_cmcc-hdc-51-a6-v10-nor.tgz",
-            "size": 6902159
-          }
-        },
-        "t31_lite_tp-link-tapo-tc70-v3": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t31_lite_tp-link-tapo-tc70-v3-nor.tgz",
-            "size": 6957663
-          }
-        },
-        "t31_lite_tuya-gv7630-t31-ptz": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t31_lite_tuya-gv7630-t31-ptz-nor.tgz",
-            "size": 6906883
-          }
-        },
-        "t31_lite_vstarcam-cs55": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t31_lite_vstarcam-cs55-nor.tgz",
-            "size": 6911058
-          }
-        },
-        "t31_lite_wansview-q5-2k": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t31_lite_wansview-q5-2k-nor.tgz",
-            "size": 6909635
-          }
-        },
-        "t31_lite_wyze-v3b": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t31_lite_wyze-v3b-nor.tgz",
-            "size": 7841455
-          }
-        },
-        "t31_lite_xiaomi-mjsxj03hl-jxq03": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t31_lite_xiaomi-mjsxj03hl-jxq03-nor.tgz",
-            "size": 6876092
-          }
-        },
-        "t31_lite_xiaomi-mjsxj03hl": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t31_lite_xiaomi-mjsxj03hl-nor.tgz",
-            "size": 6883998
-          }
-        },
-        "t31_lite_zte-k540": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t31_lite_zte-k540-nor.tgz",
-            "size": 6803798
-          }
-        },
-        "t31_lite_zte-k545": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t31_lite_zte-k545-nor.tgz",
-            "size": 6535424
-          }
-        },
-        "t31_ultimate_azarton-c1-t31x": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t31_ultimate_azarton-c1-t31x-nor.tgz",
-            "size": 7938848
-          }
-        },
-        "t31_ultimate_gcraftsman-gca50": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t31_ultimate_gcraftsman-gca50-nor.tgz",
-            "size": 7215867
-          }
-        },
-        "t40_lite_movols-mo-805p": {
-          "nor": {
-            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20260913-a225f75/t40_lite_movols-mo-805p-nor.tgz",
-            "size": 5480013
           }
         }
       }
