@@ -28,8 +28,9 @@ the build just produced (--tree openipc):
      $(EXTERNAL_VENDOR) is br-ext-chip-$(BR2_OPENIPC_SOC_VENDOR) (firmware's
      general/external.mk), $(OPENIPC_SOC_FAMILY) is the defconfig's
      BR2_OPENIPC_SOC_FAMILY -- so a variable spelling and its literal
-     expansion compare equal, and what compares is the full path inside the
-     chip's tree, never a basename;
+     expansion compare equal, and what compares is the chip tree together
+     with the full path inside it, never a basename: a same-named file in
+     another chip's tree does not stand in for firmware's fragment;
   2. every CONFIG_X=y those fragment files set is CONFIG_X=y in the kernel
      .config the build actually produced. A fragment can be listed and still
      not land: olddefconfig drops symbols the kernel source lacks without a
@@ -62,7 +63,6 @@ Usage:
 """
 
 import argparse
-import glob
 import io
 import re
 import subprocess
@@ -87,13 +87,14 @@ CONFIG_ANY = re.compile(r"^\s*(CONFIG_[A-Za-z0-9_]+)=(\S+)\s*$")
 SOC_VENDOR_LINE = re.compile(r'^\s*BR2_OPENIPC_SOC_VENDOR\s*=\s*"?([^"\n]*)"?\s*$')
 SOC_FAMILY_LINE = re.compile(r'^\s*BR2_OPENIPC_SOC_FAMILY\s*=\s*"?([^"\n]*)"?\s*$')
 
-# A fragment token starts at a chip external's directory, whether spelled as
-# the variable firmware defines, the name buildroot gives that external, or
-# the literal directory: $(EXTERNAL_VENDOR), $(BR2_EXTERNAL_GOKE_PATH),
-# br-ext-chip-goke. What follows is the same chip-relative path either way.
-EXTERNAL_PREFIX = re.compile(
-    r"^(?:\$\((?:EXTERNAL_VENDOR|BR2_EXTERNAL_[A-Za-z0-9_]+_PATH)\)"
-    r"|br-ext-chip-[^/]+)/")
+# A fragment token names a chip external's directory, whether spelled as the
+# variable firmware defines, the name buildroot gives a registered external,
+# or the literal directory: $(EXTERNAL_VENDOR), $(BR2_EXTERNAL_GOKE_PATH),
+# br-ext-chip-goke. The BR2_EXTERNAL_* spelling's infix is that external's
+# name, which for firmware's tree is the chip: FAKE lowercased is
+# br-ext-chip-fake. Resolving rewrites only the variables and keeps the chip
+# in the path, so tokens naming different chip trees never compare equal.
+EXTERNAL_VAR = re.compile(r"\$\(BR2_EXTERNAL_([A-Za-z0-9_]+)_PATH\)")
 
 
 def find_defconfig(tree, name):
@@ -136,14 +137,16 @@ def soc_context(defconfig_text):
 
 
 def resolve_fragment(token, vendor, family):
-    """A fragment token as a path inside its chip external's directory.
+    """A fragment token as the firmware-root path the build would read.
 
     $(EXTERNAL_VENDOR)/board/$(OPENIPC_SOC_FAMILY)/foo.config,
     $(BR2_EXTERNAL_GOKE_PATH)/board/gk7205v200/foo.config and
     br-ext-chip-goke/board/gk7205v200/foo.config all resolve to
-    board/gk7205v200/foo.config. A variable this build gives no value stays
-    spelled out: an unresolvable token is compared and reported as such,
-    never matched on a basename.
+    br-ext-chip-goke/board/gk7205v200/foo.config: the chip stays in the
+    path, so tokens naming different chip trees resolve differently no
+    matter how the paths inside those trees match. A variable this build
+    gives no value stays spelled out: an unresolvable token is compared and
+    reported as such, never matched on a basename.
     """
     resolved = token
     if family:
@@ -151,39 +154,30 @@ def resolve_fragment(token, vendor, family):
     if vendor:
         resolved = resolved.replace("$(EXTERNAL_VENDOR)",
                                     f"br-ext-chip-{vendor}")
-    return EXTERNAL_PREFIX.sub("", resolved, count=1)
+    return EXTERNAL_VAR.sub(
+        lambda match: f"br-ext-chip-{match.group(1).lower()}", resolved)
 
 
 def find_fragment_file(tree, token, vendor, family):
     """The clone-relative path of the file a fragment token points at, or (None, note).
 
-    The build reads $(EXTERNAL_VENDOR) as br-ext-chip-<vendor>, so that chip
-    tree is asked first; a token naming any other external resolves through a
-    search that must stay unambiguous. Whatever the token cannot pin down is
-    a note, never the first file with a matching basename. A file counts as
-    found when the working tree or firmware's HEAD has it; which copy the
-    symbols are read from is fragment_content's call, not this one's.
+    resolve_fragment pins both the chip tree and the path inside it, so the
+    lookup is that one path, and a file counts as found when the working
+    tree or firmware's HEAD has it there. Whatever the token cannot pin
+    down -- a variable left unexpanded, a chip no directory in the tree
+    answers for -- is a note, never the first file with a matching basename.
+    Which copy the symbols are read from is fragment_content's call, not
+    this one's.
     """
-    relative = resolve_fragment(token, vendor, family)
-    if not relative or "$(" in relative:
+    relpath = resolve_fragment(token, vendor, family)
+    if not relpath or "$(" in relpath:
         return None, (f"fragment {token} keeps an unresolvable variable "
-                      f"({relative}); its symbols are not checked")
-    if vendor:
-        in_vendors_tree = f"br-ext-chip-{vendor}/{relative}"
-        if (tree / in_vendors_tree).is_file() \
-                or upstream_file(tree, in_vendors_tree)[0] is not None:
-            return in_vendors_tree, None
-    matches = sorted(
-        path.relative_to(tree).as_posix()
-        for path in tree.glob(f"br-ext-chip-*/{glob.escape(relative)}")
-        if path.is_file())
-    if len(matches) == 1:
-        return matches[0], None
-    if matches:
-        return None, (f"fragment {token} matches several chip trees "
-                      f"({', '.join(matches)}); its symbols are not checked")
-    return None, (f"fragment {token} not found under {tree}/br-ext-chip-*/; "
-                  f"its symbols are not checked")
+                      f"({relpath}); its symbols are not checked")
+    if (tree / relpath).is_file() \
+            or upstream_file(tree, relpath)[0] is not None:
+        return relpath, None
+    return None, (f"fragment {token} points at {relpath}, which neither the "
+                  f"tree nor firmware's HEAD has; its symbols are not checked")
 
 
 def upstream_file(tree, relpath):
@@ -398,11 +392,13 @@ def self_test():
     the tree away again, so the test leaves nothing behind.
     """
     ok = True
+    ran = []
 
     def case(name, device_defconfig, built_config, want_code, want_text=None,
              device="fakeplat_lite_dev-1", overlay=None, clone=True,
              firmware_files=None, firmware_defconfig=None):
         nonlocal ok
+        ran.append(name)
         with tempfile.TemporaryDirectory() as tmp:
             tree = Path(tmp)
             board = tree / "br-ext-chip-fake" / "board" / "fakefam"
@@ -586,12 +582,36 @@ def self_test():
         "firmware, 2 symbol(s))",
     )
     case(
-        "duplicate basenames with no vendor hint are diagnosed, not guessed",
+        "a same-named fragment from another chip's tree does not stand in",
+        f'{FRAGMENT_VAR}="br-ext-chip-other/board/fakefam/fakefam.lite.config '
+        f'{cmdline}"\n{soc}',
+        "CONFIG_FAKE_GPIO_V1_30=y\nCONFIG_CMDLINE_OVERRIDE=y\n"
+        "CONFIG_OTHER_CHIP_GPIO=y\n",
+        1,
+        "drops firmware fragment "
+        "$(EXTERNAL_VENDOR)/board/$(OPENIPC_SOC_FAMILY)/fakefam.lite.config",
+        firmware_files={"br-ext-chip-other/board/fakefam/fakefam.lite.config":
+                        "CONFIG_OTHER_CHIP_GPIO=y\n"},
+    )
+    case(
+        "one chip spelled three ways is still firmware's fragments",
+        f'{FRAGMENT_VAR}="$(BR2_EXTERNAL_FAKE_PATH)/board/fakefam/'
+        f'fakefam.lite.config br-ext-chip-fake/board/fakefam/'
+        f'fakefam_cmdline.config"\n{soc}',
+        both_built,
+        0,
+        "kernel fragments ok: fakeplat_lite_dev-1 (2 fragment(s) from "
+        "firmware, 2 symbol(s))",
+    )
+    case(
+        "duplicate basenames in other chips are not substituted for a chip "
+        "nothing answers for",
         f'{FRAGMENT_VAR}="$(BR2_EXTERNAL_UNKNOWN_PATH)/board/fakefam/'
         f'dup.config"\n{soc}',
         "CONFIG_FAKE_DUP_SYMBOL=y\nCONFIG_OTHER_SYMBOL=y\n",
         0,
-        ("matches several chip trees", "0 symbol(s)"),
+        ("points at br-ext-chip-unknown/board/fakefam/dup.config",
+         "0 symbol(s)"),
         firmware_defconfig=(
             f'{FRAGMENT_VAR}="$(BR2_EXTERNAL_UNKNOWN_PATH)/board/fakefam/'
             f'dup.config"\n{soc}'),
@@ -614,7 +634,7 @@ def self_test():
     if not ok:
         print("check-kernel-fragments: self-test FAILED")
         return 1
-    print("check-kernel-fragments: self-test ok (14 case(s))")
+    print(f"check-kernel-fragments: self-test ok ({len(ran)} case(s))")
     return 0
 
 
