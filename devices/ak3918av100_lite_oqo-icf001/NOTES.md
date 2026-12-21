@@ -37,7 +37,8 @@ microSD on mmc1.
   `/etc/modprobe.d/mis4001.conf` (`mode=1 lane_mbps=675`). Sensor drivers
   and ISP tunings of the other chips are excluded from the image.
 - **Updates** stay on this profile — `customizer.sh` sets `upgrade` to
-  `ak3918av100_lite_oqo-icf001-nor-split.tgz`.
+  `ak3918av100_lite_oqo-icf001-nor.tgz`; `sysupgrade` resolves the published
+  `-nor-split.tgz` beside it.
 
 #### Verified on hardware
 
