@@ -22,6 +22,9 @@ cli -s .nightMode.irCutPin2 17
 cli -s .nightMode.backlightPin 23
 cli -s .nightMode.whiteLightPin 24
 cli -s .nightMode.whiteLight manual
+# The white LED on pin 24 is active-low on this board: without the inversion
+# the WebUI and /night/white switch it backwards (verified on hardware).
+cli -s .nightMode.whiteLightInvert true
 cli -s .audio.speakerPin 12
 cli -s .video0.codec h264
 #

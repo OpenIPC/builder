@@ -70,7 +70,8 @@ checking the head's power rail).
 ## Other pins
 
 IR LED 23, white LED 24, IR-cut 14/17, speaker 12. The white lamp is in manual
-mode, so the WebUI owns it instead of motion detection.
+mode, so the WebUI owns it instead of motion detection. White LED 24 is
+active-low, the profile sets `nightMode.whiteLightInvert`.
 
 ## Status
 
