@@ -161,8 +161,10 @@ via `SITE_METHOD = local`), `demo-openipc`. Read the package `Config.in` help te
   lives. It maps the paths a PR touches to the devices that build them, reading the mapping
   off the tree the same way `builder.sh` does: a file affects exactly the devices whose
   defconfig shares its directory (which is why `devices/common/` is 18 targets, not one).
-  Recognising a path can only *narrow*; anything it has never heard of widens back to the
-  full matrix, so a misclassification costs runner time, never coverage. The nightly is never
+  **A PR never builds every device.** `builder.sh`, `package/`, `master.yml` and any path it
+  does not recognise build `SMOKE_TARGETS` (one device per way a build can differ), plus the
+  devices the PR touches; `MAX_PR_DEVICES` caps a PR that edits many devices directly. Only
+  the `ci:full` label, set by a maintainer, builds them all from a PR. The nightly is never
   narrowed. `ci-matrix.py --self-test` checks the file still agrees with the tree and runs in
   the `Select devices` job, so it fails the PR rather than silently skipping a device — run it
   after touching anything under `devices/`.
