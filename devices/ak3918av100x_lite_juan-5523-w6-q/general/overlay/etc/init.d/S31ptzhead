@@ -1,0 +1,28 @@
+#!/bin/sh
+#
+# Juan 5523-W6-Q pan/tilt head, for majestic-af's gpiostep actuator: the
+# ptz.head* keys of majestic.yaml. Every boot, before majestic starts, a key
+# the file does not hold yet is set to this board's value. A key already set,
+# by this script or by the camera's owner, is left alone.
+
+fill() {
+	[ -n "$(cli -g .ptz.$1 2>/dev/null)" ] || cli -s .ptz.$1 "$2"
+}
+
+case "$1" in
+	start)
+		# The coils are on GPIO (gpiostep pan_gpios=66,65,50,55
+		# tilt_gpios=58,67,68,69, see /etc/modules), in the order the stock driver
+		# logs them at boot.
+		# Travel from one gearbox stop to the other, in gpiostep steps, counted on
+		# the camera. Some units have another head, with the tilt motor the other
+		# way round (stock config bPtzVertical 1): set ptz.headTiltUp false and
+		# their own travel by hand.
+		fill headPanTravel 1020
+		fill headTiltTravel 160
+		# Pan at 125 steps/s (1 ms a micro-step); tilt keeps the head's own rate.
+		fill headPanSpeed 125
+		# Find both stops once per boot, then centre the head.
+		fill headCalibrate true
+		;;
+esac

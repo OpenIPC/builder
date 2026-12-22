@@ -59,6 +59,7 @@ Jooan A6M-U              T23N         SC1346    ATBM6012B_USB    NOR_8M    **INI
 Jooan A6M-U vB           T23N         SC1A4T    ATBM6012B_USB    NOR_8M    **INIT** - in progress
 Jooan Q3R-U              T23N         SC1346    ATBM6012B_USB    NOR_8M    **INIT** - in progress
 JVS INGT10 GQS60EP       T10A         OV9750    -                NOR_8M    done
+Juan 5523-W6-Q           AK3918AV100X SC3336    AIC8800D80_USB   NOR_8M    testing, video-ok (needs stock ISP file), wifi-ok, pan/tilt-ok (gpiostep), day/night-ok, ir-ok, audio-ok, sd-ok
 Lenovo Snowman 1080P     HI3518EV200  SC2035    RTL8188EUS_USB   NOR_16M   in progress, LightSensor-no
 LookCam V3089-V2         AK3918EV200  JXH63P    RTL8188FU_USB    NOR_8M    testing, video-ok, wifi-ok, softap-ok, irled-ok, day/night-ok, audio-ok, battery-ok (also NOR_16M ultimate)
 LSC 3215672              T23N         SC2331    ATBM6012B_USB    NOR_8M    **INIT** - progress
