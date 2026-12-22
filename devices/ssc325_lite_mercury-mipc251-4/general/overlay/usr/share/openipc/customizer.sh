@@ -3,9 +3,9 @@
 # Mercury MIPC251-4 V2.0: SSC325 (infinity6, ssc009a), SC2231 MIPI -- ipctool
 # reads the die as SC2235E -- 8 MiB SPI NOR, 5-wire shared-coil pan/tilt
 # steppers (phases 53/52/47/46, axis select GPIO 80, inverted: 1=pan, 0=tilt).
-# Fill lamp on GPIO 15 (high lights it, low turns it off), IR-cut on GPIO 78
-# (set = night, clear = day; the relay is audible). GPIO 14 is the vendor's
-# ir_led pin: toggling it does not light the lamp. Speaker amplifier on
+# IR lamp on GPIO 14 (high lights it, low turns it off; PWM channel 0 alone
+# does not light it), white fill lamp on GPIO 15, IR-cut on GPIO 78
+# (set = night, clear = day; the relay is audible). Speaker amplifier on
 # GPIO 61.
 #
 # Known and tested: video (sensor_sc2231_mipi.ko + /etc/sensors/sc2235e.bin),
@@ -39,7 +39,11 @@ cli -s .audio.speakerPin 61
 #
 cli -s .nightMode.irCut auto
 cli -s .nightMode.irCutPin1 78
-cli -s .nightMode.backlightPin 15
+# The IR lamp is majestic's "camera light" (backlightPin); the white fill
+# lamp is whiteLightPin. With whiteLight left at its default the white lamp
+# stays off at night and only the IR one lights.
+cli -s .nightMode.backlightPin 14
+cli -s .nightMode.whiteLightPin 15
 cli -s .nightMode.colorToGray true
 cli -s .nightMode.lightMonitor true
 # The exposure-exhaustion trigger never fires here (the driver reports a

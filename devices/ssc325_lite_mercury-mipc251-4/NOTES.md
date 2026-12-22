@@ -14,8 +14,8 @@ down here; everything else is listed as unknown so it is not invented later.
 | Pan/tilt | 5-wire shared-coil, phases 53/52/47/46, select GPIO 80 | vendor `gpio-motor.ko` `.data`, then `gpio-motors` on the board |
 | Axis select | inverted (`ptz_select_invert 1`) | `20 0` moves pan, `0 20` moves tilt only with this value |
 | Coil polarity | active-high (default) | motors turn with `ptz_coil_active` unset |
-| Fill lamp | GPIO 15, `set` lights it, `clear` turns it off | GPIO sweep on the board, then `gpio set/clear 15` |
-| IR LED | GPIO 14 | vendor dn_switch log `ir_led_gpio_port 14`; toggling it does not light the fill lamp |
+| Fill lamp | white lamp, GPIO 15; `nightMode.whiteLightPin 15` | GPIO sweep on the board, then `gpio set/clear 15` |
+| IR LED | GPIO 14, high lights it, low turns it off; `nightMode.backlightPin 14` | vendor dn_switch log `ir_led_gpio_port 14`; `gpio set 14` lights it and `gpio clear 14` turns it off. PWM channel 0 exists (`/sys/class/pwm/pwmchip0/pwm0`, npwm 11) but enabling it alone lights nothing |
 | IR-cut | GPIO 78, `set` = night, `clear` = day (relay audible) | vendor dn_switch log `ir_cut_gpio_port 78`; `gpio set/clear 78` on the board |
 | Lamps off at boot | `muxes.sh` drives GPIO 15 and 14 low | script placed in `/usr/share/openipc/muxes.sh` on the board, rebooted; lamp stays dark until majestic takes over |
 | Web UI PTZ | Live page pan/tilt pad moves the head; Motor controls shows Service Available / Backend gpio / Axes pan tilt | PTZ files and `gpio-motors` copied onto the board from the webui dist, then rebooted |
@@ -28,11 +28,17 @@ down here; everything else is listed as unknown so it is not invented later.
 
 ## Night mode
 
-`customizer.sh` sets `nightMode.irCut auto`, `irCutPin1 78`, `backlightPin 15`,
+`customizer.sh` sets `nightMode.irCut auto`, `irCutPin1 78`, `backlightPin 14`
+(the IR lamp), `whiteLightPin 15` (the white lamp), `colorToGray true`,
 `lightMonitor true`, `autoNightGain 8` / `autoDayGain 4`, and
 `autoNightDelay` / `autoDayDelay` 8 s. The switch is driven by the gain
 threshold: daylight sits at about 2x (`night_auto_gain_milli 2049`), the dark
 well above it.
+
+At night the IR lamp lights and the white one stays off -- `whiteLight` is left
+at its default, and covering the lens lit only the IR lamp. (Before the IR lamp
+was mapped, `backlightPin 15` put the white lamp on the "camera light" key and
+that is what lit up; it worked, but it was the wrong lamp on the wrong key.)
 
 The driver used to report an exposure ceiling of 333 s -- a units bug, the
 value is microseconds -- so exposure exhaustion could never fire; the review
