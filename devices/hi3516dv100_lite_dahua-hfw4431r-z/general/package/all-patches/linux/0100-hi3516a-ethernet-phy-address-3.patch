@@ -1,0 +1,20 @@
+Dahua IPC-HFW4431R-Z: the Ethernet PHY is at MDIO address 3
+
+The RTL8201F on this board is strapped to address 3. With the demo board's
+address 1 the kernel reports "phy 1 not found" and there is no network.
+
+diff --git a/arch/arm/boot/dts/hi3516a-demb.dts b/arch/arm/boot/dts/hi3516a-demb.dts
+index 842b3a51..376db886 100644
+--- a/arch/arm/boot/dts/hi3516a-demb.dts
++++ b/arch/arm/boot/dts/hi3516a-demb.dts
+@@ -162,8 +162,8 @@
+ };
+ 
+ &mdio {
+-	ethphy: ethernet-phy@1 {
+-		reg = <1>; /* Disable to invoke autoprobe */
++	ethphy: ethernet-phy@3 {
++		reg = <3>; /* Disable to invoke autoprobe */
+ 	};
+ };
+ 
