@@ -62,6 +62,7 @@ JVS INGT10 GQS60EP       T10A         OV9750    -                NOR_8M    done
 Lenovo Snowman 1080P     HI3518EV200  SC2035    RTL8188EUS_USB   NOR_16M   in progress, LightSensor-no
 LookCam V3089-V2         AK3918EV200  JXH63P    RTL8188FU_USB    NOR_8M    testing, video-ok, wifi-ok, softap-ok, irled-ok, day/night-ok, audio-ok, battery-ok (also NOR_16M ultimate)
 LSC 3215672              T23N         SC2331    ATBM6012B_USB    NOR_8M    **INIT** - progress
+MBK-IP4510A              RV1109       IMX335    -                eMMC      testing: stock-web-UI FLS upgrade-ok,video-ok; ircut-ok; irled-ok; audio-ok; sd-ok; zoom-no, af-no
 Meari Speed 6S           SSC333       JXF37     RTL8188FU_USB    NOR_16M   video-yes, wifi-yes, motors-no
 Mercury MS200C           SSC325       GC2053    RTL8188FU_USB    NOR_16M   done
 Misecu XM-63-AI-50W      XM550        SC5332    ATBM603X_USB     NOR_8M    testing, video-ok, wifi-ok (several-day owner test), ircut-ok, irled-ok, day/night-ok (exposure), speaker-ok, mic-ok

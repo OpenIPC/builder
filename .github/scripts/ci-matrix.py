@@ -120,6 +120,7 @@ SMOKE_TARGETS = [
     "nt98566_lite_xm-ivg-n8s",           # Novatek
     "fh8852v200_lite_tuya-f1602-d2",     # Fullhan
     "ak3918av100_lite_oqo-icf001",       # Anyka
+    "rv1109_ultimate_mbk-ip4510a",       # Rockchip, the only eMMC/ext4 target
 ]
 
 # LICENSE and README anchored to whole filenames; unanchored they would also
