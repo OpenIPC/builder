@@ -49,10 +49,12 @@ cli -s .osd.enabled true
 # Set audio
 #
 # The microphone is wired to the SoC codec (ak_pcm): on this camera RTSP
-# carries a live Opus 48 kHz track. The speaker on the SPK connector has its
-# codec path initialized by majestic, but nobody has heard it yet: if the
-# amplifier has an enable GPIO, audio.speakerPin will need that pin.
+# carries a live Opus 48 kHz track. The speaker amplifier on the SPK connector
+# is enabled by GPIO 37, active low (confirmed on the camera by playing a tone
+# through /play_audio).
 cli -s .audio.enabled true
 cli -s .audio.srate 48000
 cli -s .audio.codec opus
 cli -s .audio.outputEnabled true
+cli -s .audio.speakerPin 37
+cli -s .audio.speakerPinInvert true

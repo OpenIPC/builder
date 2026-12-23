@@ -64,14 +64,15 @@ disappears (filter out of the optical path), and it comes back for day. The IR
 LED is on GPIO 65 (confirmed by eye; GPIO 10 and 68 held high do not light
 it).
 
+Speaker: the amplifier enable is GPIO 37, active low; with `audio.speakerPin
+37` and `audio.speakerPinInvert true` a tone sent to `/play_audio` is audible
+at the default volume and gain (confirmed by ear).
+
 #### TODO
 
 - Video: the 2-D picture is still row-flat — OpenIPC/firmware#3185.
 - 5 GHz access points set to 802.11ac-only need the VHT change from
   OpenIPC/realtek-wlan#11.
-- Speaker audibility by ear: the microphone path works, the speaker path is
-  initialized, but nobody has listened to it yet; an amplifier enable GPIO may
-  still need `audio.speakerPin`.
 - OSD text on screen: fonts are installed and `osd.enabled` is set, but the
   rendered OSD has not been checked.
 - Reset button held actions: press readout on GPIO 5 works, but the 5 s reboot
