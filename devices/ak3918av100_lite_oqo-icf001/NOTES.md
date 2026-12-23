@@ -25,6 +25,16 @@ microSD on mmc1.
   `ak_hcd` comes from `/etc/modules`; the dongle enumerates as a hot-plug.
 - **Onboarding** — `openipc-wifi-ap` setup AP (`OpenIPC_<last4mac>`,
   192.168.42.1), 900 s per power-up while the camera is unclaimed.
+- **Status LEDs** — red on GPIO 2, blue on GPIO 3, both active-high (the
+  vendor U-Boot drives the same pair as `red_led`/`blue_led`; the mapping is
+  confirmed on hardware by eye). The board DTS describes them as standard
+  `gpio-leds` — the EVB's vendor `leds` node stays disabled, the OpenIPC
+  kernel has no driver for that binding — and the kernel fragment enables
+  `CONFIG_LEDS_GPIO` with the heartbeat trigger. `S99oqo-leds` in the overlay
+  takes the pair over once it runs: blue heartbeat while `wlan0` does not
+  exist (boot), red slow blink with no radio, blue fast blink while waiting
+  for DHCP, blue solid online, red/blue alternating in the onboarding setup
+  AP (192.168.42.x).
 - **Hostname** — not pinned: `customizer.sh` sets `sensor=mis4001` and the
   loader env has `soc=ak3918av100`, so `S31hostname` names the camera
   `ak3918av100-mis4001`. mDNS comes from majestic (`<name>.local` and
@@ -45,7 +55,8 @@ microSD on mmc1.
 #### Verified on hardware
 
 Boot, microSD, Wi-Fi 2.4/5 GHz, WebUI and onboarding; 1080p and 1440p
-main; 1080p + sub + JPEG.
+main; 1080p + sub + JPEG. The red/blue LED wiring (both blink through the
+GPIO sysfs).
 
 #### TODO
 
@@ -62,6 +73,13 @@ main; 1080p + sub + JPEG.
 - IR-cut direction and IR LED at night: pins 58/66 produce the filter click
   on a day/night switch (58/67 does not); majestic pulses 58 for night and 66
   for day and drives GPIO 10 as the backlight, but the filter direction and
-  the IR lamp have not been confirmed visually yet.
+  the IR lamp have not been confirmed visually yet. Measured remotely
+  (1080p JPEG luma): neither the 58/66 filter pulses nor GPIO 10/65/68 held
+  high change the picture in either filter position, so the check needs eyes
+  on the camera — the day/night luma step itself comes from the night-mode
+  pipeline, not from the filter.
+- LED state script: `S99oqo-leds` is syntax- and logic-tested against a mock
+  sysfs/ip only; the real `/sys/class/leds/{red,blue}` path needs the next
+  image build (the current test image kernel has no leds-gpio).
 
 [logo]: https://raw.githubusercontent.com/OpenIPC/.github/refs/heads/main/assets/openipc-logo-black.svg

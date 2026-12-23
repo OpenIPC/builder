@@ -1,0 +1,85 @@
+#!/bin/sh
+#
+# oQo ICF001 status LEDs.
+#
+# The board has two visible LEDs wired as plain GPIOs, both active-high:
+# red on GPIO 2 and blue on GPIO 3 (the vendor U-Boot drives the same pair as
+# red_led/blue_led).  They come up as /sys/class/leds/{red,blue} from the
+# gpio-leds node of the board DTS; the blue LED heartbeats from boot until
+# this script takes the pair over.
+#
+# States, checked every half second:
+#
+#   blue heartbeat   boot: the kernel default trigger, kept while there is
+#                    no wlan0 yet (driver still loading)
+#   red slow blink   no wlan0: the radio or its driver failed, or the Wi-Fi
+#                    power rail is down
+#   blue fast blink  wlan0 up, no IPv4 yet: associated, waiting for DHCP
+#   blue solid       wlan0 up with an IPv4 address: online
+#   red/blue alt     the onboarding setup AP (192.168.42.1): waiting for a
+#                    phone to claim the camera
+#
+# No state machine beyond that: every tick the wanted state is computed from
+# the interface, and only a change writes to sysfs.  The watcher runs in the
+# background so rcS moves on.
+#
+
+LEDS="${LEDS:-/sys/class/leds}"
+IFACE="${IFACE:-wlan0}"
+AP_NET="192.168.42."
+PIDFILE="${PIDFILE:-/var/run/${0##*/}.pid}"
+TICK=0.5
+
+[ -d "$LEDS/red" ] && [ -d "$LEDS/blue" ] || exit 0
+
+# One watcher at a time: a rerun of this script must not spawn a second one.
+# A pid can outlive this script and get recycled by someone else, so the
+# check is not just kill -0: the process has to be this script.
+if [ -f "$PIDFILE" ]; then
+	oldpid=$(cat "$PIDFILE" 2>/dev/null)
+	case "$(tr '\0' ' ' < "/proc/$oldpid/cmdline" 2>/dev/null)" in
+		*oqo-leds*) exit 0 ;;
+	esac
+fi
+
+watcher() {
+	# $1 state tag for the change detector, $2/$3 red/blue brightness.
+	set_leds() {
+		[ "$1" = "$prev" ] && return 0
+		prev="$1"
+		printf '%s' "$2" > "$LEDS/red/brightness" 2>/dev/null
+		printf '%s' "$3" > "$LEDS/blue/brightness" 2>/dev/null
+	}
+
+	prev=''
+
+	# The boot heartbeat comes from the kernel trigger; taking brightness
+	# control of an LED requires the trigger gone first.
+	for led in red blue; do
+		echo none > "$LEDS/$led/trigger" 2>/dev/null
+	done
+
+	while :; do
+		addr=$(ip -4 addr show "$IFACE" 2>/dev/null | grep -o 'inet [0-9.]*' | cut -d ' ' -f2)
+		t=$(( $(date +%s) * 2 ))	# a tick is half a second
+
+		if [ -z "$(ip link show "$IFACE" 2>/dev/null)" ]; then
+			# no interface: red slow blink (2 s period)
+			set_leds "down$(( t / 4 % 2 ))" $(( t / 4 % 2 )) 0
+		elif [ -n "$addr" ] && [ "${addr#"$AP_NET"}" != "$addr" ]; then
+			# onboarding setup AP: alternate red and blue every second
+			set_leds "ap$(( t / 2 % 2 ))" $(( t / 2 % 2 )) $(( (t / 2 + 1) % 2 ))
+		elif [ -n "$addr" ]; then
+			# online: blue solid
+			set_leds "online" 0 1
+		else
+			# associated, waiting for DHCP: blue fast blink (1 s period)
+			set_leds "dhcp$(( t / 2 % 2 ))" 0 $(( t / 2 % 2 ))
+		fi
+
+		sleep "$TICK"
+	done
+}
+
+watcher &
+echo $! > "$PIDFILE"
