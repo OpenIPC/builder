@@ -1,0 +1,19 @@
+#!/bin/sh
+
+# Ginzzu HK-428W and its siblings: an MT7601U on an internal USB board, powered
+# from GPIO 2, active low (OpenIPC/firmware#3270).
+if [ "$1" = "mt7601u-fh8856v100-ginzzu" ]; then
+	gpio clear 2 > /dev/null
+	modprobe mt7601sta
+	# The radio enumerates only once it has power, and wlan0 comes after that.
+	i=0
+	while [ ! -e /sys/class/net/wlan0 ] && [ $i -lt 15 ]; do
+		sleep 1
+		i=$((i + 1))
+	done
+	# S40network falls back to the wired port only when this fails.
+	[ -e /sys/class/net/wlan0 ]
+	exit $?
+fi
+
+exit 1
