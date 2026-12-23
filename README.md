@@ -151,7 +151,7 @@ XM X2-WQ-BL              XM530V200    ?         SSV6355_USB      NOR_8M    new, 
 XM X4C-WQ-BL             XM530V200    SC2336P   SV6115C_USB      NOR_8M    video-yes (1080p), wifi-yes (ssv6x5x#1), ir+audio+sd-yes, pan/tilt-yes (gpiostep, calibrated), day/night manual
 XM X2-WQ2                XM530V200    ?         XM713G_USB       NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
 XM X4-WEQ                XM530V200    ?         SSV6158M_SDIO    NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
-XM X2S-WR-BL             XM530V200    ?         SSV6158M_SDIO    NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware; 64 MB RAM: no video expected until OpenIPC/firmware#3226 (unmerged) lands
+XM X2S-WR-BL             XM530V200    ?         SSV6158M_SDIO    NOR_8M    wifi+sd-yes (clock phase 0), pan/tilt-yes (gpiostep), SC2336 (autodetected), 64 MB RAM
 XM X6C-WEQ               XM530V200    2xSC2336P ATBM6012B_USB    NOR_8M    new, untested on hardware
 XM X6-WEQ                XM530V200    ?         SSV6020_SDIO     NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
 XM IPG-X6-WEQ2           XM530V200    ?         SSV6020_SDIO     NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
