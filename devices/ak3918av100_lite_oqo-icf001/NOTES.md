@@ -14,7 +14,7 @@ microSD on mmc1.
 #### Board specifics
 
 - **Devicetree** `arch/arm/boot/dts/ak3918av100-oqo-icf001.dts`
-  (OpenIPC/linux#427), selected by the one-line kernel config fragment
+  (OpenIPC/linux#427), selected by the kernel config fragment line
   `CONFIG_AK_OPENIPC_DTB="ak3918av100-oqo-icf001"`: microSD card detect on
   GPIO 4 (the EVB uses GPIO 9), no inverted slot power, no SDIO host, no
   Ethernet PHY, sensor reset on GPIO 23, MIPI lanes 0 1 4 2 3 5.
@@ -31,10 +31,18 @@ microSD on mmc1.
   `gpio-leds` — the EVB's vendor `leds` node stays disabled, the OpenIPC
   kernel has no driver for that binding — and the kernel fragment enables
   `CONFIG_LEDS_GPIO` with the heartbeat trigger. `S99oqo-leds` in the overlay
-  takes the pair over once it runs: blue heartbeat while `wlan0` does not
-  exist (boot), red slow blink with no radio, blue fast blink while waiting
-  for DHCP, blue solid online, red/blue alternating in the onboarding setup
-  AP (192.168.42.x).
+  checks the state once a second and takes the pair over at its first real
+  state (both triggers go to `none`, afterwards only brightness changes):
+  blue heartbeat while `wlan0` does not exist and uptime is under 30 s
+  (boot; the driver may still be loading), red slow blink — 4 s period,
+  2 s on / 2 s off — when there is no carrier (not associated: wrong
+  credentials, the onboarding AP has expired, no radio; or `wlan0` is gone
+  after the grace period), blue blink — 2 s period — when associated but
+  still waiting for DHCP, blue solid once `wlan0` has an IPv4 address, and
+  red/blue alternating every second while the onboarding setup AP is up,
+  detected by `/var/run/wlanap/state` (whichever interface serves it —
+  `wlan1` in concurrent mode — and removed by `S41wlanap` when the AP
+  stops).
 - **Hostname** — not pinned: `customizer.sh` sets `sensor=mis4001` and the
   loader env has `soc=ak3918av100`, so `S31hostname` names the camera
   `ak3918av100-mis4001`. mDNS comes from majestic (`<name>.local` and
