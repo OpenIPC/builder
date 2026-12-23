@@ -23,6 +23,9 @@ microSD on mmc1.
   `rtl8733bu-oqo-icf001` arm of `/etc/wireless/usb` raises the rail, loads
   the driver and waits for wlan0; `customizer.sh` sets `wlandev` to it.
   `ak_hcd` comes from `/etc/modules`; the dongle enumerates as a hot-plug.
+  `/etc/wireless/adapters` declares `rtl8733bu-oqo-icf001` as this board's
+  only adapter, so the Network page does not offer the generic arm (no pad)
+  or the cellular arms (OpenIPC/majestic-webui#817).
 - **Onboarding** — `openipc-wifi-ap` setup AP (`OpenIPC_<last4mac>`,
   192.168.42.1), 900 s per power-up while the camera is unclaimed.
 - **Status LEDs** — red on GPIO 2, blue on GPIO 3, both active-high (the
