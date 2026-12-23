@@ -37,10 +37,11 @@ fw_setenv wlandev rtl8733bu-oqo-icf001
 # Set custom majestic settings
 #
 # Night mode pins from the board: the IR-cut filter is a two-pin motor on
-# GPIO 58/66, the IR LED is on GPIO 10 (the stock DTB's ir_led).
+# GPIO 58/66, the IR LED is on GPIO 65 (confirmed by eye; GPIO 10/68 do not
+# light it).
 cli -s .nightMode.irCutPin1 58
 cli -s .nightMode.irCutPin2 66
-cli -s .nightMode.backlightPin 10
+cli -s .nightMode.backlightPin 65
 # OSD text uses the font shipped by the majestic-fonts package.
 cli -s .osd.enabled true
 #

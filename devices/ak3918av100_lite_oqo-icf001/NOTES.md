@@ -40,7 +40,7 @@ microSD on mmc1.
   `ak3918av100-mis4001`. mDNS comes from majestic (`<name>.local` and
   `openipc.local`).
 - **Night mode** — the image ships no `majestic.yaml`; `customizer.sh` sets
-  the IR-cut pins 58/66 and the IR LED on GPIO 10 with `cli -s`. Automatic
+  the IR-cut pins 58/66 and the IR LED on GPIO 65 with `cli -s`. Automatic
   day/night stays off on purpose: `nightMode.lightMonitor` keeps its default
   `false`; day/night is switched manually through the WebUI/API.
 - **Sensor and tuning** — `open_sensor_mis4001` with the factory ISP conf
@@ -70,14 +70,12 @@ GPIO sysfs).
   rendered OSD has not been checked.
 - Reset button held actions: press readout on GPIO 5 works, but the 5 s reboot
   and 15 s factory-reset holds have not been exercised.
-- IR-cut direction and IR LED at night: pins 58/66 produce the filter click
-  on a day/night switch (58/67 does not); majestic pulses 58 for night and 66
-  for day and drives GPIO 10 as the backlight, but the filter direction and
-  the IR lamp have not been confirmed visually yet. Measured remotely
-  (1080p JPEG luma): neither the 58/66 filter pulses nor GPIO 10/65/68 held
-  high change the picture in either filter position, so the check needs eyes
-  on the camera — the day/night luma step itself comes from the night-mode
-  pipeline, not from the filter.
+- IR-cut direction: pins 58/66 produce the filter click on a day/night
+  switch (58/67 does not); the IR LED is on GPIO 65 (confirmed by eye; GPIO
+  10 and 68 held high do not light it), and `backlightPin` is set to 65.
+  The filter direction (which position removes it from the optical path) is
+  still to be confirmed visually; the day/night luma step (1080p JPEG) comes
+  from the night-mode pipeline, not from the filter.
 - LED state script: `S99oqo-leds` is syntax- and logic-tested against a mock
   sysfs/ip only; the real `/sys/class/leds/{red,blue}` path needs the next
   image build (the current test image kernel has no leds-gpio).
