@@ -58,6 +58,12 @@ Boot, microSD, Wi-Fi 2.4/5 GHz, WebUI and onboarding; 1080p and 1440p
 main; 1080p + sub + JPEG. The red/blue LED wiring (both blink through the
 GPIO sysfs).
 
+Night mode: the IR-cut filter clicks and moves the right way on pins 58/66 —
+with majestic's night position the reflection seen on the lens in day
+disappears (filter out of the optical path), and it comes back for day. The IR
+LED is on GPIO 65 (confirmed by eye; GPIO 10 and 68 held high do not light
+it).
+
 #### TODO
 
 - Video: the 2-D picture is still row-flat — OpenIPC/firmware#3185.
@@ -70,12 +76,6 @@ GPIO sysfs).
   rendered OSD has not been checked.
 - Reset button held actions: press readout on GPIO 5 works, but the 5 s reboot
   and 15 s factory-reset holds have not been exercised.
-- IR-cut direction: pins 58/66 produce the filter click on a day/night
-  switch (58/67 does not); the IR LED is on GPIO 65 (confirmed by eye; GPIO
-  10 and 68 held high do not light it), and `backlightPin` is set to 65.
-  The filter direction (which position removes it from the optical path) is
-  still to be confirmed visually; the day/night luma step (1080p JPEG) comes
-  from the night-mode pipeline, not from the filter.
 - LED state script: `S99oqo-leds` is syntax- and logic-tested against a mock
   sysfs/ip only; the real `/sys/class/leds/{red,blue}` path needs the next
   image build (the current test image kernel has no leds-gpio).
