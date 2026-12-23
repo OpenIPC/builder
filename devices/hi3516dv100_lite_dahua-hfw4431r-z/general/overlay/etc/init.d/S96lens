@@ -1,7 +1,7 @@
 #!/bin/sh
 # Dahua IPC-HFW4431R-Z motor lens: chip init, homing, back to the last zoom, then
 # one autofocus pass once majestic reports sharpness.
-# Positions are kept in /etc/lensctl.pos.
+# The position is kept in /etc/lensctl.pos.
 
 case "$1" in
 start)
@@ -13,8 +13,11 @@ start)
 		exit 0
 	fi
 	(
-		lensctl home >/dev/null 2>&1
-		lensctl zoom "${z:-0}" >/dev/null 2>&1
+		# -n: /etc keeps the old zoom until the lens is back there
+		lensctl -n home >/dev/null 2>&1
+		lensctl -n zoom "${z:-0}" >/dev/null 2>&1
+		# on the curve, so the picture is usable if autofocus cannot run
+		lensctl track >/dev/null 2>&1
 		i=0
 		while [ $i -lt 60 ]; do
 			v=$(curl -s -m 2 'http://127.0.0.1/metrics/isp?value=isp_afmetrics' | awk '{v=$NF} END{printf "%d", v+0}')
