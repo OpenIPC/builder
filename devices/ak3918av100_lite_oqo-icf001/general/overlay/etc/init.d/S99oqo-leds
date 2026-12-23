@@ -1,0 +1,155 @@
+#!/bin/sh
+#
+# oQo ICF001 status LEDs.
+#
+# The board has two visible LEDs wired as plain GPIOs, both active-high:
+# red on GPIO 2 and blue on GPIO 3 (the vendor U-Boot drives the same pair as
+# red_led/blue_led).  They come up as /sys/class/leds/{red,blue} from the
+# gpio-leds node of the board DTS; the blue LED heartbeats from boot until
+# this script takes the pair over.
+#
+# States, checked every second:
+#
+#   blue heartbeat   boot: the kernel default trigger, left alone while
+#                    wlan0 does not exist yet (driver still loading) and
+#                    uptime is under BOOT_HOLD seconds
+#   red slow blink   no link, 4 s period (2 s on / 2 s off): wlan0 has no
+#                    carrier — not associated (wrong credentials, the setup
+#                    AP has expired, radio off), or wlan0 is gone once the
+#                    grace period is over (radio or driver failed, Wi-Fi
+#                    power rail down)
+#   blue blink       carrier is up, no IPv4 yet — waiting for DHCP, 2 s
+#                    period (1 s on / 1 s off)
+#   blue solid       wlan0 has an IPv4 address: online
+#   red/blue alt     the onboarding setup AP is up — /var/run/wlanap/state
+#                    exists (S41wlanap removes the file when the AP stops),
+#                    on whichever interface; 1 s alternation
+#
+# The first state other than the boot heartbeat clears the kernel triggers
+# once (and after that a vanished wlan0 never brings the heartbeat back);
+# from then on only brightness is written, and only when the pattern
+# changes.  `ip` runs only while the carrier is up and the setup AP is off,
+# every other state costs a couple of file reads per tick.  The watcher
+# runs in the background so rcS moves on.  Every path the script touches
+# is env-overridable for mock testing (LEDS, SYSFS_NET, AP_STATE, UPTIME,
+# BOOT_HOLD, PIDFILE, TICK).
+#
+
+LEDS="${LEDS:-/sys/class/leds}"
+SYSFS_NET="${SYSFS_NET:-/sys/class/net}"
+AP_STATE="${AP_STATE:-/var/run/wlanap/state}"
+UPTIME="${UPTIME:-/proc/uptime}"
+IFACE="${IFACE:-wlan0}"
+BOOT_HOLD="${BOOT_HOLD:-30}"	# seconds of uptime to keep the boot heartbeat
+PIDFILE="${PIDFILE:-/var/run/${0##*/}.pid}"
+TICK="${TICK:-1}"
+
+# True when $1 is the pid of a watcher of this script.  A pid can outlive
+# the watcher and get recycled by someone else, so the check is not just
+# kill -0: the process has to be this script.
+is_watcher() {
+	[ -r "/proc/$1/cmdline" ] || return 1
+	case "$(tr '\0' ' ' 2>/dev/null < "/proc/$1/cmdline")" in
+		*oqo-leds*) return 0 ;;
+	esac
+	return 1
+}
+
+watcher() {
+	# Taking brightness control of an LED requires its trigger gone
+	# first; the pair is left alone while the boot heartbeat is on.
+	claim() {
+		[ "$claimed" ] && return 0
+		for led in red blue; do
+			echo none > "$LEDS/$led/trigger" 2>/dev/null
+		done
+		claimed=1
+	}
+
+	# $1 state tag for the change detector, $2/$3 red/blue brightness.
+	set_leds() {
+		[ "$1" = "$prev" ] && return 0
+		prev="$1"
+		claim
+		printf '%s' "$2" > "$LEDS/red/brightness" 2>/dev/null
+		printf '%s' "$3" > "$LEDS/blue/brightness" 2>/dev/null
+	}
+
+	# True when $IFACE has an IPv4 address; the `ip` output is matched
+	# with a shell pattern, no grep/cut/awk.
+	have_addr() {
+		case $(ip -4 addr show dev "$IFACE" 2>/dev/null) in
+			*'inet '[0-9]*) return 0 ;;
+		esac
+		return 1
+	}
+
+	prev=''
+	claimed=''
+
+	while :; do
+		read up rest 2>/dev/null < "$UPTIME" || up=0
+		t=${up%%.*}
+		t=${t:-0}
+
+		if [ -e "$AP_STATE" ]; then
+			# onboarding setup AP: alternate red and blue every second
+			set_leds "ap$(( t % 2 ))" $(( t % 2 )) $(( (t + 1) % 2 ))
+		elif [ -z "$claimed" ] && [ ! -e "$SYSFS_NET/$IFACE" ] && [ "$t" -lt "$BOOT_HOLD" ]; then
+			# boot: the kernel heartbeat keeps blinking
+			:
+		elif [ ! -e "$SYSFS_NET/$IFACE" ]; then
+			# no interface after the grace period: red slow blink (4 s period)
+			set_leds "down$(( t / 2 % 2 ))" $(( t / 2 % 2 )) 0
+		else
+			read carrier rest 2>/dev/null < "$SYSFS_NET/$IFACE/carrier" || carrier=0
+			if [ "$carrier" != 1 ]; then
+				# not associated: red slow blink (4 s period)
+				set_leds "down$(( t / 2 % 2 ))" $(( t / 2 % 2 )) 0
+			elif have_addr; then
+				# online: blue solid
+				set_leds "online" 0 1
+			else
+				# waiting for DHCP: blue blink (2 s period)
+				set_leds "dhcp$(( t % 2 ))" 0 $(( t % 2 ))
+			fi
+		fi
+
+		sleep "$TICK"
+	done
+}
+
+do_stop() {
+	[ -f "$PIDFILE" ] || return 0
+	pid=$(cat "$PIDFILE" 2>/dev/null)
+	if is_watcher "$pid"; then
+		kill "$pid" 2>/dev/null
+		n=0
+		while is_watcher "$pid" && [ "$n" -lt 10 ]; do
+			n=$(( n + 1 ))
+			sleep 0.1
+		done
+	fi
+	rm -f "$PIDFILE"
+}
+
+do_start() {
+	[ -d "$LEDS/red" ] && [ -d "$LEDS/blue" ] || return 0
+
+	# One watcher at a time: a rerun of this script must not spawn a
+	# second one.
+	if [ -f "$PIDFILE" ]; then
+		is_watcher "$(cat "$PIDFILE" 2>/dev/null)" && return 0
+	fi
+
+	watcher &
+	echo $! > "$PIDFILE"
+}
+
+case "$1" in
+	start)	do_start ;;
+	stop)	do_stop ;;
+	restart) do_stop; do_start ;;
+	*)	echo "Usage: $0 {start|stop|restart}" >&2
+		exit 1 ;;
+esac
