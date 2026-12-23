@@ -9,8 +9,9 @@
 # GPIO 61.
 #
 # Known and tested: video (sensor_sc2231_mipi.ko + /etc/sensors/sc2235e.bin),
-# pan/tilt, night mode, audio in and out. Not mapped on this board yet:
-# Wi-Fi, reset button, status LEDs -- see NOTES.md before adding any of them.
+# pan/tilt, night mode, audio in and out, the reset button (button=66 in
+# gpio.conf). Not mapped on this board yet: the status LEDs -- see NOTES.md
+# before adding anything for them. The board has no Wi-Fi: Ethernet only.
 #
 #
 # Set custom upgrade url
@@ -46,13 +47,14 @@ cli -s .nightMode.backlightPin 14
 cli -s .nightMode.whiteLightPin 15
 cli -s .nightMode.colorToGray true
 cli -s .nightMode.lightMonitor true
-# The exposure-exhaustion trigger never fires here (the driver reports a
-# loose exposure ceiling), so day/night is decided on the sensor gain:
-# daylight sits at about 2x (night_auto_gain_milli 2049), the dark far
-# above it. Values in 1x multiples; autoNightGain must be 2 or more.
+# Day/night is decided on the sensor gain: daylight sits at about 2x
+# (night_auto_gain_milli 2049), the dark far above it. Values in 1x
+# multiples; autoNightGain must be 2 or more.
 cli -s .nightMode.autoNightGain 8
 cli -s .nightMode.autoDayGain 4
-# Hold time before a day/night decision is taken, in seconds (default 15).
+# Hold time before a day/night decision is taken, in seconds. The defaults are
+# 15 s going to night and 60 s coming back to day; both are 8 s here so the
+# switch takes about as long either way.
 cli -s .nightMode.autoNightDelay 8
 cli -s .nightMode.autoDayDelay 8
 #

@@ -83,22 +83,23 @@ could not be read on this image either. Day/night stays on the gain thresholds
 
 ## What this device needs outside this directory
 
-Three pieces live in other repositories and are **not** part of the device
+Four things live in other repositories and are **not** part of the device
 profile:
 
-1. `openipc/sensors` — `sigmastar/infinity6/sensor_sc2231_mipi.c`, the sensor
-   driver. Without it `load_sigmastar` has no `sc2235e` arm and no module to
-   load.
-2. `OpenIPC/firmware` — the `sc2235e` arm in
+1. `OpenIPC/sensors` (merged as #18) -- `sigmastar/infinity6/sensor_sc2231_mipi.c`,
+   the sensor driver module itself.
+2. `OpenIPC/firmware` #3296 -- the `sc2235e` arm in
    `general/package/sigmastar-osdrv-infinity6/files/script/load_sigmastar`.
-3. `OpenIPC/firmware` — `ln -sf sc2239.bin $(TARGET_DIR)/etc/sensors/sc2235e.bin`
-   in the same package's `.mk`. `BR2_OPENIPC_SNS_MODEL` is left unset on this
-   device on purpose: with it set the install glob would look for a
-   `sc2235e.bin` that does not exist in the package.
+   Without it the detected name reaches the unsupported-sensor branch and the
+   driver from item 1 is never loaded.
+3. `OpenIPC/firmware` #3296 -- the `sc2235e.bin -> sc2239.bin` link in the same
+   package's `.mk`, made only when `sc2239.bin` is in the image.
+   `BR2_OPENIPC_SNS_MODEL` is left unset on this device on purpose: with it set
+   the install glob would look for a `sc2235e.bin` that does not exist in the
+   package.
+4. `OpenIPC/firmware` #3296 -- `ptz_invert` in `gpio-motors`. Without it the
+   tilt axis runs backwards; the four phases are shared between the two axes
+   on this 5-wire head, so the pin order cannot turn one of them round.
 
-## Collected data
-
-`mipc251-4-creak/` in the firmware workspace holds the vendor firmware dump,
-the ABI comparison of the vendor modules against the OpenIPC image, the
-sensor register-table cross-check against openipc/openhisilicon, and the
-build artifacts used while bringing the board up.
+This profile therefore has to go in **after** #3296: before it, an image built
+from it has no video and `ptz_invert` does nothing.
