@@ -89,6 +89,9 @@ BR2_PACKAGE_OPENIPC_WIFI_AP=y
 # factory-resets (firstboot wipes the overlay, the U-Boot env is kept).
 BR2_PACKAGE_RESET_BUTTON=y
 BR2_PACKAGE_OPUS_OPENIPC=y
+# QR Wi-Fi onboarding: the camera reads a Wi-Fi QR code shown to the lens
+# (OpenIPC generator or a phone's Wi-Fi share) and saves the credentials.
+BR2_PACKAGE_QUIRC_OPENIPC=y
 # The camera's radio is a USB RTL8733BU; the rtl8733bu-oqo-icf001 arm of
 # /etc/wireless/usb (OpenIPC/firmware) raises its 3.3 V rail and loads the
 # driver, on wlandev set by customizer.sh.
