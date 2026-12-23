@@ -30,7 +30,9 @@ microSD on mmc1.
   `ak3918av100-mis4001`. mDNS comes from majestic (`<name>.local` and
   `openipc.local`).
 - **Night mode** — the image ships no `majestic.yaml`; `customizer.sh` sets
-  the IR-cut pins 58/66 and the IR LED on GPIO 10 with `cli -s`.
+  the IR-cut pins 58/66 and the IR LED on GPIO 10 with `cli -s`. Automatic
+  day/night stays off on purpose: `nightMode.lightMonitor` keeps its default
+  `false`; day/night is switched manually through the WebUI/API.
 - **Sensor and tuning** — `open_sensor_mis4001` with the factory ISP conf
   `/etc/sensor/isp_mis4001_mipi_2lane_av100.conf` plus one measured 10-byte
   WB override (the factory tuning gives a blue cast); module options in
@@ -50,5 +52,16 @@ main; 1080p + sub + JPEG.
 - Video: the 2-D picture is still row-flat — OpenIPC/firmware#3185.
 - 5 GHz access points set to 802.11ac-only need the VHT change from
   OpenIPC/realtek-wlan#11.
+- Speaker audibility by ear: the microphone path works, the speaker path is
+  initialized, but nobody has listened to it yet; an amplifier enable GPIO may
+  still need `audio.speakerPin`.
+- OSD text on screen: fonts are installed and `osd.enabled` is set, but the
+  rendered OSD has not been checked.
+- Reset button held actions: press readout on GPIO 5 works, but the 5 s reboot
+  and 15 s factory-reset holds have not been exercised.
+- IR-cut direction and IR LED at night: pins 58/66 produce the filter click
+  on a day/night switch (58/67 does not); majestic pulses 58 for night and 66
+  for day and drives GPIO 10 as the backlight, but the filter direction and
+  the IR lamp have not been confirmed visually yet.
 
 [logo]: https://raw.githubusercontent.com/OpenIPC/.github/refs/heads/main/assets/openipc-logo-black.svg
