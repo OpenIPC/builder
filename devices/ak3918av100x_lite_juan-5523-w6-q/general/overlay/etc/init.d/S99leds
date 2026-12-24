@@ -1,0 +1,19 @@
+#!/bin/sh
+#
+# Late-boot LED state: the status LED (GPIO 6, active high) on once boot is
+# done, or off when led_disabled=1.
+
+case "$1" in
+	start | "")
+		if [ "$(fw_printenv -n led_disabled 2>/dev/null)" = "1" ]; then
+			gpio clear 6 >/dev/null
+		else
+			gpio set 6 >/dev/null
+		fi
+		;;
+	stop)
+		gpio clear 6 >/dev/null
+		;;
+esac
+
+exit 0
