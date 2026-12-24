@@ -1,7 +1,6 @@
 #!/bin/sh
 # firmware's load_grainmedia, changed for the JRS P08GM1SXN: GPIO16, 15 fps and
-# no sensor mirror for the SC1045, and the audio codec with its line output on
-# and left running (OpenIPC/firmware#3348).
+# no sensor mirror for the SC1045, and the audio codec's line output on.
 
 config_path=/etc/sensors
 video_frontend=ov2715
@@ -33,6 +32,11 @@ if [ "$SENSOR" = "unknown" ]; then
 	SENSOR=
 	fw_setenv sensor
 fi
+
+# This board: GPIO16 high powers the sensor down, and it floats high (no answer
+# on I2C, "VI1 no clock!"). Drive it low before ipcinfo looks for the sensor.
+[ -d /sys/class/gpio/gpio16 ] || echo 16 > /sys/class/gpio/export
+echo low > /sys/class/gpio/gpio16/direction
 
 if [ -n "$SENSOR" ]; then
 	logger -s -p daemon.info -t grainmedia "Manualy set SENSOR as ${SENSOR}"
@@ -107,11 +111,8 @@ case "$video_frontend" in
     codec_max_height=720
     mirror=1
     if [ "$video_frontend" = "sc1045" ]; then
-        # This board: GPIO16 high powers the sensor down, and it floats high
-        # (no answer on I2C, "VI1 no clock!"). The sensor tears at 30 fps, and
-        # its own mirror gives a purple line and noise.
-        [ -d /sys/class/gpio/gpio16 ] || echo 16 > /sys/class/gpio/export
-        echo low > /sys/class/gpio/gpio16/direction
+        # This board: the sensor tears at 30 fps, and its own mirror gives a
+        # purple line and noise.
         fps=15
         mirror=0
     fi

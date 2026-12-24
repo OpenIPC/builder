@@ -2,6 +2,16 @@
 #
 # JRS P08GM1SXN pan/tilt head: route the motor pins, then centre it.
 
+# gpio-motors refuses a move while another one runs, a pad press for example.
+# Such a move takes a few seconds, so try again for a while.
+move() {
+	for try in 1 2 3 4 5 6 7 8 9 10; do
+		gpio-motors "$1" "$2" 1 && return 0
+		sleep 1
+	done
+	return 1
+}
+
 case "$1" in
 	start)
 		# These pads are muxed to other functions at reset, and gpio-motors
@@ -15,8 +25,7 @@ case "$1" in
 		# Travel counted on the camera: pan 515 steps, tilt 180, about 6 of
 		# them backlash. Takes about 13 s.
 		(
-			gpio-motors -540 -200 1
-			gpio-motors 260 93 1
+			move -540 -200 && move 260 93
 		) >/dev/null 2>&1 &
 		;;
 esac

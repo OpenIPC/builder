@@ -61,7 +61,7 @@ Jienuo JN-107AR-E-WIFI   T31X         SC5235    RTL8733BU_USB    NOR_16M   done
 Jooan A6M-U              T23N         SC1346    ATBM6012B_USB    NOR_8M    **INIT** - in progress
 Jooan A6M-U vB           T23N         SC1A4T    ATBM6012B_USB    NOR_8M    **INIT** - in progress
 Jooan Q3R-U              T23N         SC1346    ATBM6012B_USB    NOR_8M    **INIT** - in progress
-JRS P08GM1SXN            GM8135S      SC1045    MT7601U_USB      NOR_8M    this image untested; an older local build on one camera: video-ok (mirrored), wifi-ok, ethernet-ok, pan/tilt-ok, audio-no, day/night off (vendor U-Boot)
+JRS P08GM1SXN            GM8135S      SC1045    MT7601U_USB      NOR_8M    this image untested on the camera; an older local build on one camera: video-ok (mirrored), wifi-ok, ethernet-ok, pan/tilt-ok, audio-no, day/night off (vendor U-Boot)
 JVS INGT10 GQS60EP       T10A         OV9750    -                NOR_8M    done
 Juan 5523-W6-Q           AK3918AV100X SC3336    AIC8800D80_USB   NOR_8M    testing, video-ok, wifi-ok, pan/tilt-ok (gpiostep), day/night-ok, ir-ok, audio-ok, sd-ok
 Lenovo Snowman 1080P     HI3518EV200  SC2035    RTL8188EUS_USB   NOR_16M   in progress, LightSensor-no

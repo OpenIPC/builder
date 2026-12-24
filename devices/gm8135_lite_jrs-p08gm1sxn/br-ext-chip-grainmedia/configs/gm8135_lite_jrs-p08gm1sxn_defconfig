@@ -40,6 +40,10 @@ BR2_OPENIPC_SOC_MODEL="gm8135"
 BR2_OPENIPC_SOC_FAMILY="gm8136"
 BR2_OPENIPC_VARIANT="lite"
 BR2_OPENIPC_FLASH_SIZE="8"
+# The vendor U-Boot stays, with its environment at 0x50000, so the firmware
+# starts one block later than usual, and `lm` (NOTES.md) reads 0x1f0000 of it.
+BR2_OPENIPC_NOR_FIRMWARE_OFFSET=0x60000
+BR2_OPENIPC_NOR_KERNEL_READ_SIZE=0x1f0000
 
 # Packages
 BR2_PACKAGE_DROPBEAR_OPENIPC=y
