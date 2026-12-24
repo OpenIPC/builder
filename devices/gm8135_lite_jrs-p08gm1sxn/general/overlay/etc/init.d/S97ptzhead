@@ -1,0 +1,24 @@
+#!/bin/sh
+#
+# JRS P08GM1SXN pan/tilt head: route the motor pins, then centre it.
+
+case "$1" in
+	start)
+		# These pads are muxed to other functions at reset, and gpio-motors
+		# alone makes the tilt motor only buzz. Clear their mux bits, as the
+		# vendor's motor driver does.
+		devmem 0x90c00058 32 $(($(devmem 0x90c00058) & ~0x3F000))
+		devmem 0x90c0005c 32 $(($(devmem 0x90c0005c) & 0x03FFFFFF))
+		devmem 0x90c00064 32 $(($(devmem 0x90c00064) & ~0x30))
+		# There are no end switches, so the position is unknown after a boot.
+		# Drive each axis past its negative stop, then half the travel back.
+		# Travel counted on the camera: pan 515 steps, tilt 180, about 6 of
+		# them backlash. Takes about 13 s.
+		(
+			gpio-motors -540 -200 1
+			gpio-motors 260 93 1
+		) >/dev/null 2>&1 &
+		;;
+esac
+
+exit 0
