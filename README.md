@@ -17,6 +17,7 @@ _(based on Buildroot)_
 ```
 Amcrest IP4M-1026E       S3L          OV4689    -                NOR_32M   testing, video-ok, ircut-ok, day/night-ok
 anbiux A8B-3MP           XM530AI      SC3335    ATBM603X_USB     NOR_8M    in progress
+Anjoy MC-D80             SSC359G      GC5623x2  -                NOR_16M   testing, video-ok (stacked or panorama), day/night and lamp untested (OpenIPC/majestic#494)
 Anjoy MC-L12D2           SSC377D      IMX335    -                NOR_16M   testing, video-ok, zoom/focus-ok (pelco-xm ttyS2), af-pending (OpenIPC/majestic#373)
 Anjoy MC-L18             SSC30KQ      GC5603    -                NOR_16M   video-ok, no ir-cut or lamp (starlight, fixed lens) (OpenIPC/firmware#3210)
 Anxinshi ASRIH698T       HI3516DV100  IMX291    -                NOR_8M    video-ok, pan/tilt-ok (pelco-d UART1), zoom/focus-no
@@ -41,6 +42,7 @@ Escam QF002              HI3518EV100  JXH22     RTL8188EU_USB    NOR_8M    testi
 Foscam X5                SSC337DE     GC4653    RTL8188FU_USB    NOR_16M   done
 GARUS GSL-5030X-30AP-NM  HI3516EV200  SC2315E?  -                NOR_8M    done
 G.Craftsman GCA50        T31ZX        GC4653    -                NOR_16M   done
+Ginzzu HK-428W           FH8856V100   JXK05     MT7601U_USB      NOR       testing, video-ok (OpenIPC/firmware#3269), wifi untested with this profile (OpenIPC/firmware#3270)
 EC37-T11                 T20L         SC2232    RTL8188FU_USB    MOR_16M   in progress
 H3C TC2101               SSC337       JXQ03     RTL8188FU_USB    NOR_16M   done
 HB-WIFI-Z6 v1.2          T10          JXH62     RTL8188EU_USB    NOR_8M    in progress
@@ -63,6 +65,7 @@ JVS INGT10 GQS60EP       T10A         OV9750    -                NOR_8M    done
 Lenovo Snowman 1080P     HI3518EV200  SC2035    RTL8188EUS_USB   NOR_16M   in progress, LightSensor-no
 LookCam V3089-V2         AK3918EV200  JXH63P    RTL8188FU_USB    NOR_8M    testing, video-ok, wifi-ok, softap-ok, irled-ok, day/night-ok, audio-ok, battery-ok (also NOR_16M ultimate)
 LSC 3215672              T23N         SC2331    ATBM6012B_USB    NOR_8M    **INIT** - progress
+MBK-IP4510A              RV1109       IMX335    -                eMMC      testing: stock-web-UI FLS upgrade-ok,video-ok; ircut-ok; irled-ok; audio-ok; sd-ok; zoom-no, af-no
 Meari Speed 6S           SSC333       JXF37     RTL8188FU_USB    NOR_16M   video-yes, wifi-yes, motors-no
 Mercury MS200C           SSC325       GC2053    RTL8188FU_USB    NOR_16M   done
 Misecu XM-63-AI-50W      XM550        SC5332    ATBM603X_USB     NOR_8M    testing, video-ok, wifi-ok (several-day owner test), ircut-ok, irled-ok, day/night-ok (exposure), speaker-ok, mic-ok
@@ -151,7 +154,7 @@ XM X2-WQ-BL              XM530V200    ?         SSV6355_USB      NOR_8M    new, 
 XM X4C-WQ-BL             XM530V200    SC2336P   SV6115C_USB      NOR_8M    video-yes (1080p), wifi-yes (ssv6x5x#1), ir+audio+sd-yes, pan/tilt-yes (gpiostep, calibrated), day/night manual
 XM X2-WQ2                XM530V200    ?         XM713G_USB       NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
 XM X4-WEQ                XM530V200    ?         SSV6158M_SDIO    NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
-XM X2S-WR-BL             XM530V200    ?         SSV6158M_SDIO    NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware; 64 MB RAM: no video expected until OpenIPC/firmware#3226 (unmerged) lands
+XM X2S-WR-BL             XM530V200    ?         SSV6158M_SDIO    NOR_8M    wifi+sd-yes (clock phase 0), pan/tilt-yes (gpiostep), SC2336 (autodetected), 64 MB RAM
 XM X6C-WEQ               XM530V200    2xSC2336P ATBM6012B_USB    NOR_8M    new, untested on hardware
 XM X6-WEQ                XM530V200    ?         SSV6020_SDIO     NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
 XM IPG-X6-WEQ2           XM530V200    ?         SSV6020_SDIO     NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
@@ -179,6 +182,9 @@ Model names                            Our firmware
 Dahua IPC-HFW1230SP-V3          =>     Dahua IPC-HFW1230SP-V2
 Dahua IPC-C22C-LC               =>     Imou IPC-С22CP
 Dahua IPC-HFW5431R-Z            =>     Dahua IPC-HFW4431R-Z
+Ginzzu HK-429W                  =>     Ginzzu HK-428W
+Ginzzu HK-840W                  =>     Ginzzu HK-428W
+Ginzzu HK-841W                  =>     Ginzzu HK-428W
 Heimlink HM202                  =>     HeimVision HM202
 HeimVision HM202A               =>     HeimVision HM202
 Imou IPC-С22EP-A                =>     Imou IPC-С22CP

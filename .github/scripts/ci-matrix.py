@@ -8,11 +8,14 @@ it was never turned on. Almost every change here is one device -- 639 of the
 file touches in the last 200 commits sit under a single devices/<dir>/ -- so
 narrowing first is what makes PR CI affordable at all.
 
-The rule is deliberately one-directional: a path has to be *recognised* as
-belonging to particular devices before it can narrow anything. The shared
-packages, builder.sh, and anything this script has never heard of all widen back
-out to the full matrix. Getting the classification wrong therefore costs runner
-time, never coverage.
+A PULL REQUEST NEVER BUILDS EVERY DEVICE. A path that belongs to particular
+devices builds those. The shared packages, builder.sh, and anything this script
+has never heard of build SMOKE_TARGETS, one device per way a build can differ.
+They used to widen to the full matrix, and one eMMC board whose PR also touched
+builder.sh queued 180 builds for it (#300). MAX_PR_DEVICES holds the same line
+for a PR that edits many devices directly. What the smoke set misses, the
+nightly builds. The one way to the full matrix from a PR is a maintainer asking
+for it with the ci:full label.
 
 The device -> files mapping is not written down here, it is read off the tree
 the same way builder.sh reads it. builder.sh line 121 does
@@ -54,9 +57,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fi
 # The build matrix is every device in the tree, minus the opt-outs below. It is
 # derived rather than listed because adding a camera IS the work here -- 8 of
 # the 10 PRs open when this landed add a device, and 14% of recent commits do.
-# A written-down list would mean every one of them also edits this file, and a
-# change to this file never narrows below the smoke set (see SMOKE_SCRIPTS), so
-# registering a camera would cost a smoke build to prove one.
+# A written-down list would mean every one of them also edits this file.
 #
 # This is the opposite call to OpenIPC/firmware's ci-matrix.py, deliberately.
 # There the matrix is curated -- 29 defconfigs are intentionally never built and
@@ -74,13 +75,16 @@ NOT_BUILT = {
 
 # Workflows and scripts that cannot change what a build produces. Matched on the
 # whole filename, never as a prefix: one this list has never heard of is unknown,
-# and unknown widens. package.sh and repack.sh are developer and end-user tools
+# and unknown gets the smoke set. package.sh and repack.sh are developer and end-user tools
 # that no workflow invokes -- only builder.sh is on the CI path.
 NO_BUILD_WORKFLOWS = {"build-one.yml", "cleanup.yml", "lint.yml", "manifest.yml",
                       "firmware-drift.yml"}
 NO_BUILD_SCRIPTS = {"enrich_manifest.py", "lint-workflow-shell.py",
                     "check-firmware-drift.py", "push_build.py", "soc_aliases.py",
-                    "test_push_build.py"}
+                    "test_push_build.py",
+                    # This file. No image depends on it, and --self-test, which
+                    # every PR runs, is what proves its classification.
+                    "ci-matrix.py"}
 NO_BUILD_FILES = {
     ".gitignore", "LICENSE", "package.sh", "repack.sh",
     # The drift checker's config. It records what has been reconciled against
@@ -88,20 +92,6 @@ NO_BUILD_FILES = {
     # must not cost 107 device builds.
     ".github/firmware-drift.json",
 }
-
-# CI plumbing: decides how the build runs, cannot change a byte of what it
-# produces. Gets SMOKE_TARGETS.
-SMOKE_WORKFLOWS = {"master.yml"}
-# This file is plumbing too. It used to widen to every device, on the theory
-# that it cannot be trusted to narrow for itself -- but no image depends on it,
-# --self-test is what proves its classification, and building 175 devices
-# proves nothing about which devices a later PR selects. The smoke set still
-# proves the matrix it emits drives a real build. Dropping CODEOWNERS (#313)
-# paid a full matrix for removing one line of classification; that is the cost
-# this stops. Only alone, though: with anything that reaches a build in the
-# same PR, the edited rules would be classifying that path for themselves, so
-# it widens to every device as it always did.
-SMOKE_SCRIPTS = {"ci-matrix.py"}
 
 # One target per way a build can differ: every SoC vendor, every architecture,
 # every toolchain tuple, every variant, and both of the shared device
@@ -130,6 +120,7 @@ SMOKE_TARGETS = [
     "nt98566_lite_xm-ivg-n8s",           # Novatek
     "fh8852v200_lite_tuya-f1602-d2",     # Fullhan
     "ak3918av100_lite_oqo-icf001",       # Anyka
+    "rv1109_ultimate_mbk-ip4510a",       # Rockchip, the only eMMC/ext4 target
 ]
 
 # LICENSE and README anchored to whole filenames; unanchored they would also
@@ -148,6 +139,11 @@ PACKAGE_PATH = re.compile(r"^package/([^/]+)/")
 
 FULL_LABEL = "ci:full"
 
+# The most devices a pull request may build. Above the smoke set plus
+# devices/common, the widest thing one ordinary change reaches; a PR that edits
+# more devices than this gets the smoke set instead.
+MAX_PR_DEVICES = 45
+
 
 class Tree:
     """Which devices a file reaches, read off the checkout.
@@ -160,12 +156,16 @@ class Tree:
         self.root = root
         self.directory_of = {}    # target -> devices/<dir>
         self.traits_of = {}
+        self.enabled_in = {}      # target -> the options its defconfig sets to y
         for path in sorted(glob.glob(f"{root}/devices/*/**/configs/*_defconfig",
                                      recursive=True)):
             relative = path[len(root) + 1:]
             target = os.path.basename(path)[: -len("_defconfig")]
             self.directory_of[target] = "/".join(relative.split("/")[:2])
             self.traits_of[target] = self._traits(path)
+            with open(path) as handle:
+                self.enabled_in[target] = set(
+                    re.findall(r"^(BR2_PACKAGE_\w+)=y", handle.read(), re.M))
         self.built = sorted(t for t in self.directory_of if t not in NOT_BUILT)
         self.smoke = [t for t in self.built if t in set(SMOKE_TARGETS)]
 
@@ -203,6 +203,16 @@ class Tree:
         """
         return [t for t in self.directory_of if self.directory_of[t] == directory]
 
+    def selecting(self, package):
+        """Every built target whose defconfig turns on package/<package>/."""
+        try:
+            with open(f"{self.root}/package/{package}/Config.in") as handle:
+                options = set(re.findall(r"^(?:menu)?config (BR2_PACKAGE_\w+)",
+                                         handle.read(), re.M))
+        except OSError:
+            return []
+        return [t for t in self.built if options & self.enabled_in[t]]
+
 
 def classify(tree, changed, labels=(), event="pull_request", draft=False):
     """Map a list of changed paths to {rows, needs_build, reason}."""
@@ -216,32 +226,24 @@ def classify(tree, changed, labels=(), event="pull_request", draft=False):
         return _decision(full, True, reason=f"{FULL_LABEL} label set")
     if draft:
         return _decision([], False, reason="draft pull request")
-    if not changed:
-        return _decision(full, True, reason="no file list available")
 
-    targets, smoked, selector = set(), False, False
+    def smoke(reason):
+        return _decision(list(tree.smoke), True, reason=f"{reason}: smoke set")
+
+    if not changed:
+        return smoke("no file list available")
+
+    targets, smoked = set(), None
     for path in changed:
         if (DOCS.match(path) or MARKDOWN.match(path) or GITHUB_META.match(path)
                 or path in NO_BUILD_FILES):
             continue
         workflow = WORKFLOW.match(path)
-        if workflow:
-            if workflow.group(1) in NO_BUILD_WORKFLOWS:
-                continue
-            if workflow.group(1) in SMOKE_WORKFLOWS:
-                targets.update(tree.smoke)
-                smoked = True
-                continue
-            return _decision(full, True, reason=f"{path} affects every device")
+        if workflow and workflow.group(1) in NO_BUILD_WORKFLOWS:
+            continue
         script = GITHUB_SCRIPT.match(path)
-        if script:
-            if script.group(1) in NO_BUILD_SCRIPTS:
-                continue
-            if script.group(1) in SMOKE_SCRIPTS:
-                targets.update(tree.smoke)
-                smoked = selector = True
-                continue
-            return _decision(full, True, reason=f"{path} affects every device")
+        if script and script.group(1) in NO_BUILD_SCRIPTS:
+            continue
 
         device = DEVICE_PATH.match(path)
         if device:
@@ -261,35 +263,31 @@ def classify(tree, changed, labels=(), event="pull_request", draft=False):
                 # The directory is known -- every device in it is in NOT_BUILT.
                 # Reaching nothing is the whole point of that list, and their
                 # defconfigs already behave this way, so an overlay or kernel
-                # config beside one has to as well. Without this the opt-out
-                # inverts: touching a device CI deliberately skips widens to
-                # all of them.
+                # config beside one has to as well.
                 continue
-            return _decision(full, True,
-                             reason=f"{path} is in no directory CI builds")
 
-        if PACKAGE_PATH.match(path):
-            # builder.sh copy_extra_packages() copies package/* into the
-            # firmware tree and appends every one to its Config.in, for every
-            # build. Nothing here is per-device.
-            return _decision(full, True, reason=f"{path} is built into every device")
+        # builder.sh copy_extra_packages() adds every package/* to every build's
+        # Config.in, which the smoke set proves still parses. The devices that
+        # select the package are the ones that compile it.
+        package = PACKAGE_PATH.match(path)
+        if package:
+            targets.update(tree.selecting(package.group(1)))
 
-        # builder.sh itself, a new top-level file, or something this script has
-        # never seen. Widen.
-        return _decision(full, True, reason=f"{path} affects every device")
+        # CI plumbing, builder.sh, a package, a deleted or renamed device's old
+        # path, or something this script has never seen.
+        smoked = smoked or path
 
-    if not targets:
+    if not smoked and not targets:
         return _decision([], False, reason="nothing that reaches a build")
-    if selector and targets != set(tree.smoke):
-        return _decision(full, True,
-                         reason="the selector cannot narrow a change it ships with")
+    affected = len(targets)
+    if smoked:
+        targets.update(tree.smoke)
+    if len(targets) > MAX_PR_DEVICES:
+        return smoke(f"{affected} devices affected, over the {MAX_PR_DEVICES} a PR may build")
     if not smoked:
         return _decision(sorted(targets), True, reason="narrowed to the affected devices")
-    if targets == set(tree.smoke):
-        return _decision(sorted(targets), True,
-                         reason="CI plumbing only: smoke set, not every device")
     return _decision(sorted(targets), True,
-                     reason="affected devices plus the CI-plumbing smoke set")
+                     reason=f"affected devices plus the smoke set, for {smoked}")
 
 
 def _decision(rows, needs_build, reason):
@@ -330,7 +328,7 @@ def changed_files_from_api():
             return files
         page += 1
         # The endpoint stops at 3000 files. A partial list can only narrow too
-        # far, so say we do not know, which reads as "build everything".
+        # far, so say we do not know, which reads as the smoke set.
         if page > 30:
             print("ci-matrix: PR exceeds the 3000-file listing limit", file=sys.stderr)
             return None
@@ -375,8 +373,8 @@ def self_test():
     for target in SMOKE_TARGETS:
         if target not in tree.built:
             problems.append(f"{target} is in SMOKE_TARGETS but is not built")
-    if len(tree.smoke) >= len(tree.built):
-        problems.append("SMOKE_TARGETS is not smaller than the full matrix")
+    if len(tree.smoke) > MAX_PR_DEVICES or MAX_PR_DEVICES >= len(tree.built):
+        problems.append("want SMOKE_TARGETS <= MAX_PR_DEVICES < the full matrix")
     covered = set().union(*(tree.traits_of[t] for t in tree.smoke)) if tree.smoke else set()
     for trait in sorted(set().union(*(tree.traits_of[t] for t in tree.built))):
         if trait not in covered:
@@ -391,18 +389,9 @@ def self_test():
                 f"no target in SMOKE_TARGETS lives in {directory}/, which backs "
                 f"{len(tree.targets_in(directory))} devices")
 
-    # 4. A name in both a no-build and a smoke list is dead config, and a
-    #    classified file that no longer exists is a name describing nothing.
-    for name in sorted(NO_BUILD_WORKFLOWS & SMOKE_WORKFLOWS):
-        problems.append(
-            f"{name} is both a no-build and a smoke workflow; the no-build list "
-            f"wins and the smoke entry never fires")
-    for name in sorted(NO_BUILD_SCRIPTS & SMOKE_SCRIPTS):
-        problems.append(
-            f"{name} is both a no-build and a smoke script; the no-build list "
-            f"wins and the smoke entry never fires")
-    for names, directory in [(NO_BUILD_WORKFLOWS | SMOKE_WORKFLOWS, "workflows"),
-                             (NO_BUILD_SCRIPTS | SMOKE_SCRIPTS, "scripts")]:
+    # 4. A classified file that no longer exists is a name describing nothing.
+    for names, directory in [(NO_BUILD_WORKFLOWS, "workflows"),
+                             (NO_BUILD_SCRIPTS, "scripts")]:
         for name in sorted(names):
             if not os.path.exists(os.path.join(REPO_ROOT, ".github", directory, name)):
                 problems.append(
@@ -441,33 +430,40 @@ def self_test():
           "hi3516cv200/hi3518ev200.generic.config"], 0, "a kernel config in an unbuilt device"),
         (["devices/t31_lite_xiaomi-mjsxj05hl/general/overlay/usr/share/"
           "openipc/customizer.sh"], 0, "an overlay file in an unbuilt device"),
-        # A directory with no defconfig at all is still unknown, and unknown
-        # still widens -- that is the half of this rule worth keeping.
+        # Shared or unknown: the smoke set, never every device.
         (["devices/a-device-that-does-not-exist/br-ext-chip-goke/board/x.config"],
-         full, "a devices/ directory with no defconfig widens"),
-        # Everything shared or unknown widens.
-        (["builder.sh"], full, "the build script"),
+         smoke, "a devices/ directory with no defconfig"),
+        (["builder.sh"], smoke, "the build script"),
+        (["package/demo-openipc/src/demo-openipc.c"],
+         smoke, "a package no device selects"),
         (["package/kc110-board-support/Config.in"],
-         full, "package/ is copied into every build"),
-        (["package/demo-openipc/src/demo-openipc.c"], full, "same for its sources"),
-        ([".github/workflows/some-new-thing.yml"], full, "an unknown workflow widens"),
-        ([".github/scripts/some-new-thing.sh"], full, "an unknown script widens"),
-        (["some-new-top-level-file"], full, "an unknown path widens"),
-        (["devices/t31_lite_wyze-v3b/x", "builder.sh"],
-         full, "one shared path widens the whole set"),
-        # CI plumbing smoke-tests.
-        ([".github/workflows/master.yml"], smoke, "the build workflow smoke-tests"),
+         len(set(tree.smoke) | set(tree.selecting("kc110-board-support"))),
+         "a package adds the devices that select it"),
+        ([".github/workflows/some-new-thing.yml"], smoke, "an unknown workflow"),
+        ([".github/scripts/some-new-thing.sh"], smoke, "an unknown script"),
+        (["some-new-top-level-file"], smoke, "an unknown path"),
+        ([], smoke, "no file list"),
+        # One device plus shared paths: that device and the smoke set. The
+        # second is OpenIPC/builder#300, which queued every device.
+        (["devices/ssc337_lite_h3c-tc2101/x", "builder.sh"],
+         smoke + 1, "a device plus the build script"),
+        (["devices/ssc337_lite_h3c-tc2101/x", "builder.sh", "README.md",
+          ".github/workflows/master.yml", ".github/workflows/build-one.yml",
+          ".github/scripts/ci-matrix.py", ".github/scripts/enrich_manifest.py"],
+         smoke + 1, "a device plus the CI plumbing it needs"),
+        (["devices/common/x", "builder.sh"],
+         len(set(tree.smoke) | set(tree.targets_in("devices/common"))),
+         "a shared directory plus the build script stays under the cap"),
+        # A sweep over every device directory is still not every device.
+        ([f"{directory}/x" for directory in sorted(set(tree.directory_of.values()))],
+         smoke, "a change to every device at once"),
+        # CI plumbing.
+        ([".github/workflows/master.yml"], smoke, "the build workflow"),
         ([".github/workflows/master.yml", ".github/workflows/cleanup.yml"],
          smoke, "smoke plus something that never builds"),
-        ([".github/workflows/master.yml", "builder.sh"],
-         full, "smoke loses to anything that changes a build"),
-        ([".github/scripts/ci-matrix.py"], smoke, "this file smoke-tests"),
-        ([".github/scripts/ci-matrix.py", "README.md"],
-         smoke, "this file plus something that never builds"),
+        ([".github/scripts/ci-matrix.py", "CLAUDE.md"], 0, "this file never builds"),
         ([".github/scripts/ci-matrix.py", "devices/ssc337_lite_h3c-tc2101/x"],
-         full, "this file plus a device widens: it would classify that device"),
-        ([".github/scripts/ci-matrix.py", "builder.sh"],
-         full, "this file loses to anything that changes every build"),
+         1, "this file plus a device is that device"),
         # Nothing that reaches a build.
         (["README.md"], 0, "readme"),
         (["NOTES.md"], 0, "notes"),
@@ -476,7 +472,7 @@ def self_test():
         ([".github/CODEOWNERS"], 0, "codeowners, present or not"),
         ([".github/PULL_REQUEST_TEMPLATE.md"], 0, "the PR template"),
         ([".github/ISSUE_TEMPLATE/bug.yml"], 0, "issue templates"),
-        ([".github/CODEOWNERS.bak"], full, "metadata names are anchored"),
+        ([".github/CODEOWNERS.bak"], smoke, "metadata names are anchored"),
         ([".github/workflows/manifest.yml"], 0, "manifest never builds"),
         ([".github/scripts/enrich_manifest.py"], 0, "manifest script"),
         ([".github/workflows/lint.yml"], 0, "the workflow linter never builds"),
@@ -490,12 +486,14 @@ def self_test():
         # Anchoring: the same names elsewhere are not them.
         (["devices/t31_lite_wyze-v3b/README.md"],
          1, "markdown inside a device is that device"),
-        (["package/demo-openipc/README.md"], full, "markdown inside a package widens"),
-        (["READMEgenerator.c"], full, "README prefix is not a readme"),
-        (["scripts/repack.sh"], full, "same name in a subdirectory is not the tool"),
+        (["package/demo-openipc/README.md"], smoke, "markdown inside a package"),
+        (["READMEgenerator.c"], smoke, "README prefix is not a readme"),
+        (["scripts/repack.sh"], smoke, "same name in a subdirectory is not the tool"),
     ]
     for paths, expected, what in cases:
         got = len(classify(tree, paths)["rows"])
+        if got > MAX_PR_DEVICES:
+            problems.append(f"{what}: a PR builds {got} devices, over {MAX_PR_DEVICES}")
         if got != expected:
             problems.append(f"{what}: expected {expected} rows, got {got}")
 
@@ -568,7 +566,7 @@ def main():
             try:
                 changed = changed_files_from_api()
             except (urllib.error.URLError, OSError, ValueError) as exc:
-                # Never fail the run over this; an empty list means full matrix.
+                # Never fail the run over this; an empty list means the smoke set.
                 print(f"ci-matrix: cannot list PR files ({exc})", file=sys.stderr)
 
     decision = classify(tree, changed or [], labels, event, draft)
