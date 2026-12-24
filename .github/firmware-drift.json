@@ -8,6 +8,13 @@
   ],
   "shadows": [
     {
+      "builder": "devices/ak3918av100x_lite_juan-5523-w6-q/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-22",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
       "builder": "devices/apfpv/general/overlay/etc/init.d/S40network",
       "firmware": "general/overlay/etc/init.d/S40network",
       "blob": "b8fd109321b556bbfdc9f1671b376992897fb9f1",
@@ -717,6 +724,8 @@
   ],
   "builder_only_symbols": {
     "BR2_PACKAGE_ADAPTIVE_LINK": "FPV link adaptation; firmware ships the package but no firmware defconfig enables it",
+    "BR2_PACKAGE_AIC8800_OPENIPC": "wifi driver for specific retail models",
+    "BR2_PACKAGE_AIC8800_OPENIPC_D80": "sub-option of AIC8800_OPENIPC",
     "BR2_PACKAGE_ATBM_WIFI": "ATBM wifi, only retail models here carry the part",
     "BR2_PACKAGE_ATBM_WIFI_INTERFACE_USB": "sub-option of ATBM_WIFI",
     "BR2_PACKAGE_ATBM_WIFI_MODEL_6012B": "sub-option of ATBM_WIFI",
@@ -747,7 +756,8 @@
       "devices": [
         "ak3918ev200_lite_lookcam-v3089-v2/*/configs/*_defconfig",
         "ak3918ev200_ultimate_lookcam-v3089-v2/*/configs/*_defconfig",
-        "ak3918av100_lite_oqo-icf001/*/configs/*_defconfig"
+        "ak3918av100_lite_oqo-icf001/*/configs/*_defconfig",
+        "ak3918av100x_lite_juan-5523-w6-q/*/configs/*_defconfig"
       ]
     },
     "BR2_PACKAGE_PHP": "upstream Buildroot; the PHP webui profiles",

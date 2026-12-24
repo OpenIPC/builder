@@ -1,87 +1,95 @@
 ![OpenIPC logo][logo]
 
 ## OpenIPC Builder
+_Experimental system for building OpenIPC firmware for known devices_
+
 
 ### Release notes for the device
 
-oQo ICF001 (AnyCloud39AV100 / AK3918AV100N): 64 MB RAM, 8 MB SPI NOR
-(XM25QH64C), ImageDesign MIS5001 on 2-lane MIPI RAW10, RTL8733BU on USB,
+**oQo ICF001** — AnyCloud39AV100 / AK3918AV100N, ImageDesign MIS5001
+(reports MIS4001's chip id, hence the mis4001 names; OpenIPC/firmware#3147)
+on 2-lane MIPI RAW10, RTL8733BU on USB, 64 MB RAM, 8 MB SPI NOR (XM25QH64C),
 microSD on mmc1.
 
-What this profile adds to the AK3918AV100 family image:
+#### Board specifics
 
-- **Its own devicetree.** The family image appends the EVB's blob; this board
-  needs microSD card detect on GPIO 4 (the EVB uses GPIO 9), no inverted slot
-  power, no SDIO host, no Ethernet PHY, sensor reset on GPIO 23, and MIPI
-  lanes in the order 0 1 4 2 3 5. The board file is
-  `arch/arm/boot/dts/ak3918av100-oqo-icf001.dts` in OpenIPC/linux, and the
-  profile's kernel config fragment
-  (`br-ext-chip-anyka/board/ak3918av100/ak3918av100-oqo-icf001.config`, one
-  line on the family config) names it in `CONFIG_AK_OPENIPC_DTB`.
-- **The Wi-Fi power rail.** The RTL8733BU's 3.3 V switch is GPIO 98, which the
-  EVB drives as mmc2's SDIO card power; with mmc2 disabled nothing raises it,
-  and it cannot be a gpio-hog (the pinctrl registers its gpiochip before its
-  pinctrl device, so a request made at chip registration fails). The board's
-  `rtl8733bu-oqo-icf001` arm of `/etc/wireless/usb` (OpenIPC/firmware) raises
-  the rail from userspace and loads the driver, as the stock firmware does;
-  `customizer.sh` points `wlandev` at it, so S40network runs it. The rail
-  does not have to be up before the `ak_hcd` USB host probes: that host is
-  in `/etc/modules`, so S35modules brings it up first, and the camera raises
-  the rail one script later today (its S36wifipower) with Wi-Fi coming up --
-  the host picks the dongle up as a hot-plug, its connect event seen seconds
-  after the hub is registered, and the arm waits for wlan0 before
-  S40network's MAC and ifup.
-- **Wi-Fi onboarding.** The camera has no Ethernet port and the user has no
-  UART, so a brand-new camera would be unreachable. `openipc-wifi-ap`
-  (upstream) serves a setup AP (`OpenIPC_<last4mac>`, 192.168.42.1) for
-  900 s per power-up while the camera is unclaimed — root password still
-  empty; once the camera is claimed the AP stays for a short grace period and
-  goes away, whether or not it has joined a network. It rides on
-  wpa_supplicant's built-in AP mode (`select WPA_SUPPLICANT_AP_SUPPORT`) and
-  BusyBox udhcpd, both already in the family image's toolchain reach.
-- **The hostname follows the OpenIPC naming.** The profile does not pin it:
-  the standard `S31hostname` (OpenIPC/firmware) sets the name —
-  `<soc>-<sensor>` once the U-Boot env carries both `soc` and `sensor`, the
-  build default `openipc-ak3918av100` (`BR2_TARGET_GENERIC_HOSTNAME` in
-  `general/openipc.fragment`) before that — and keeps `/etc/hosts` in sync
-  without overwriting a name the user has set. `majestic` ships mDNS and has
-  it enabled by default (`mdns:` in `/etc/majestic.yaml`), so the camera is
-  found as `<name>.local` — `ak3918av100-mis4001.local` once `sensor` is in
-  the env, the build default `openipc-ak3918av100.local` until then — and it
-  also answers to `openipc.local`. No second responder is installed; the
-  current name is always in `/etc/hostname`.
-- **Updates stay on this profile** (`fw_setenv upgrade` in `customizer.sh`):
-  the family image has the EVB devicetree and would undo both of the above.
+- **Devicetree** `arch/arm/boot/dts/ak3918av100-oqo-icf001.dts`
+  (OpenIPC/linux#427), selected by the kernel config fragment line
+  `CONFIG_AK_OPENIPC_DTB="ak3918av100-oqo-icf001"`: microSD card detect on
+  GPIO 4 (the EVB uses GPIO 9), no inverted slot power, no SDIO host, no
+  Ethernet PHY, sensor reset on GPIO 23, MIPI lanes 0 1 4 2 3 5.
+- **Wi-Fi power rail** — GPIO 98 (the EVB's mmc2 SDIO card power); with
+  mmc2 disabled nothing raises it, and it can't be a gpio-hog. The board's
+  `rtl8733bu-oqo-icf001` arm of `/etc/wireless/usb` raises the rail, loads
+  the driver and waits for wlan0; `customizer.sh` sets `wlandev` to it.
+  `ak_hcd` comes from `/etc/modules`; the dongle enumerates as a hot-plug.
+  `/etc/wireless/adapters` declares `rtl8733bu-oqo-icf001` as this board's
+  only adapter, so the Network page does not offer the generic arm (no pad)
+  or the cellular arms (OpenIPC/majestic-webui#817).
+- **Onboarding** — `openipc-wifi-ap` setup AP (`OpenIPC_<last4mac>`,
+  192.168.42.1), 900 s per power-up while the camera is unclaimed.
+- **Status LEDs** — red on GPIO 2, blue on GPIO 3, both active-high (the
+  vendor U-Boot drives the same pair as `red_led`/`blue_led`; the mapping is
+  confirmed on hardware by eye). The board DTS describes them as standard
+  `gpio-leds` — the EVB's vendor `leds` node stays disabled, the OpenIPC
+  kernel has no driver for that binding — and the kernel fragment enables
+  `CONFIG_LEDS_GPIO` with the heartbeat trigger. `S99oqo-leds` in the overlay
+  checks the state once a second and takes the pair over at its first real
+  state (both triggers go to `none`, afterwards only brightness changes):
+  blue heartbeat while `wlan0` does not exist and uptime is under 30 s
+  (boot; the driver may still be loading), red slow blink — 4 s period,
+  2 s on / 2 s off — when there is no carrier (not associated: wrong
+  credentials, the onboarding AP has expired, no radio; or `wlan0` is gone
+  after the grace period), blue blink — 2 s period — when associated but
+  still waiting for DHCP, blue solid once `wlan0` has an IPv4 address, and
+  red/blue alternating every second while the onboarding setup AP is up,
+  detected by `/var/run/wlanap/state` (whichever interface serves it —
+  `wlan1` in concurrent mode — and removed by `S41wlanap` when the AP
+  stops).
+- **Hostname** — not pinned: `customizer.sh` sets `sensor=mis4001` and the
+  loader env has `soc=ak3918av100`, so `S31hostname` names the camera
+  `ak3918av100-mis4001`. mDNS comes from majestic (`<name>.local` and
+  `openipc.local`).
+- **Night mode** — the image ships no `majestic.yaml`; `customizer.sh` sets
+  the IR-cut pins 58/66 and the IR LED on GPIO 65 with `cli -s`. Automatic
+  day/night stays off on purpose: `nightMode.lightMonitor` keeps its default
+  `false`; day/night is switched manually through the WebUI/API.
+- **Sensor and tuning** — `open_sensor_mis4001` with the factory ISP conf
+  `/etc/sensor/isp_mis4001_mipi_2lane_av100.conf` plus one measured 10-byte
+  WB override (the factory tuning gives a blue cast); module options in
+  `/etc/modprobe.d/mis4001.conf` (`mode=1 lane_mbps=675`). Sensor drivers
+  and ISP tunings of the other chips are excluded from the image.
+- **Updates** stay on this profile — `customizer.sh` sets `upgrade` to
+  `ak3918av100_lite_oqo-icf001-nor.tgz`; `sysupgrade` resolves the published
+  `-nor-split.tgz` beside it.
 
-The part is an ImageDesign MIS5001 (it reports MIS4001's chip id, hence the
-names in the port — OpenIPC/firmware#3147). The driver and the tuning are in
-the image now, but the video is not done: the 2-D picture still comes out
-row-flat (OpenIPC/firmware#3185). `open_sensor_mis4001.ko`, an open MIS4001
-driver in the anyka-opensdk-ak3918av100 package, ships with the family
-image, and this profile adds the two pieces that stay board-specific — the
-factory ISP tuning (`/etc/sensor/isp_mis4001_mipi_2lane_av100.conf`) with
-one manual white-balance record on top, and the verified module options
-(`/etc/modprobe.d/mis4001.conf`, `mode=1 lane_mbps=675`;
-`load_anyka` passes `check_id=1` itself, and the reset GPIO comes from the
-device tree).
+#### Verified on hardware
 
-The WB record is a measured change, not a taste call. The factory record
-leaves the picture blue at every brightness: mean R/G/B 74/80/128 (B/R
-1.73), p95 168/180/230. The 10-byte override (`wb_type=0`,
-`r/g/b=2048/256/128` at `0x1405C`; the rest of the blob is untouched, md5
-`6722247a…` → `17bf9b3d…`) balances the channels: mean 84/91/97 (B/R 1.16),
-p95 176/182/176, chroma (Cb/Cr std) 11.6/7.9 → 7.8/7.1 — measured on the
-live camera on 2026-12-08 (/image.jpg before and after) and verified across
-a reboot (ISP up, MJPEG and RTSP working). Forcing manual WB gives nothing
-away: this ISP build's AWB does not run usefully — `wb_status=2` does not
-converge (gains stay 450/256/460, `IsStable 0`, and the conf's
-`awb_calib_info` is all zeros), and majestic's `isp.awbMode: auto` is
-accepted and ignored on anyka/AV100, the same finding as upstream's
-#378/#443 for other Anyka parts. It is a fixed calibration for the scene
-the camera sees: a different illuminant needs a different record, and that
-is a later change on top.
+Boot, microSD, Wi-Fi 2.4/5 GHz, WebUI and onboarding; 1080p and 1440p
+main; 1080p + sub + JPEG. The red/blue LED wiring (both blink through the
+GPIO sysfs).
 
-The excludes list still prunes every sensor driver and ISP conf the family
-image carries for the other sensors: none of them can bind this chip.
+Night mode: the IR-cut filter clicks and moves the right way on pins 58/66 —
+with majestic's night position the reflection seen on the lens in day
+disappears (filter out of the optical path), and it comes back for day. The IR
+LED is on GPIO 65 (confirmed by eye; GPIO 10 and 68 held high do not light
+it).
 
-[logo]: https://openipc.org/assets/openipc-logo-black.svg
+Speaker: the amplifier enable is GPIO 37, active low; with `audio.speakerPin
+37` and `audio.speakerPinInvert true` a tone sent to `/play_audio` is audible
+at the default volume and gain (confirmed by ear).
+
+#### TODO
+
+- Video: the 2-D picture is still row-flat — OpenIPC/firmware#3185.
+- 5 GHz access points set to 802.11ac-only need the VHT change from
+  OpenIPC/realtek-wlan#11.
+- OSD text on screen: fonts are installed and `osd.enabled` is set, but the
+  rendered OSD has not been checked.
+- Reset button held actions: press readout on GPIO 5 works, but the 5 s reboot
+  and 15 s factory-reset holds have not been exercised.
+- LED state script: `S99oqo-leds` is syntax- and logic-tested against a mock
+  sysfs/ip only; the real `/sys/class/leds/{red,blue}` path needs the next
+  image build (the current test image kernel has no leds-gpio).
+
+[logo]: https://raw.githubusercontent.com/OpenIPC/.github/refs/heads/main/assets/openipc-logo-black.svg

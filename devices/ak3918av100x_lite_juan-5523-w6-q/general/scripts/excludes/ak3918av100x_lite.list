@@ -1,0 +1,44 @@
+# Juan 5523-W6-Q: SC3336 only. The family image's other sensor drivers
+# and tunings cannot bind this chip, so they are only rootfs size.
+/lib/modules/4.4.282/anyka/sensor_gc2063.ko
+/lib/modules/4.4.282/anyka/sensor_gc3003.ko
+/lib/modules/4.4.282/anyka/sensor_gc4653.ko
+/lib/modules/4.4.282/anyka/sensor_mis2008.ko
+/lib/modules/4.4.282/anyka/sensor_sc1346.ko
+/lib/modules/4.4.282/anyka/sensor_sc223a.ko
+/lib/modules/4.4.282/anyka/sensor_sc2336.ko
+/lib/modules/4.4.282/anyka/sensor_sc2336x.ko
+/lib/modules/4.4.282/anyka/sensor_sc401ai.ko
+/lib/modules/4.4.282/anyka/sensor_sc5238.ko
+/lib/modules/4.4.282/anyka/open_sensor_sc5336.ko
+/lib/modules/4.4.282/anyka/open_sensor_mis4001.ko
+/etc/sensor/isp_gc3003_mipi_2lane_av100_hp.conf
+/etc/sensor/isp_gc4653_mipi_2lane_av100_hp.conf
+/etc/sensor/isp_sc2336_mipi_2lane_av100.conf
+/etc/sensor/isp_sc5238_mipi_2lane_av100_hp.conf
+
+# AIC8800D80 images not loaded on 5523-W6-Q USB units. Keep BOTH
+# fmacfw_8800d80_u02.bin (chip_id=7) and fmacfw_8800d80_h_u02.bin (chip_id=c3),
+# as different 5523-W6-Q production batches ship with either revision.
+/lib/firmware/aic8800D80/fmacfw_8800d80_u02_ipc.bin
+/lib/firmware/aic8800D80/fw_ble_scan_ad_filter.bin
+/lib/firmware/aic8800D80/calibmode_8800d80.bin
+# RF test firmware, loaded only in the driver's test mode
+/lib/firmware/aic8800D80/lmacfw_rf_8800d80_u02.bin
+
+# Kernel modules nothing on this board loads: the AIC8800D80 is FullMAC
+# (aic8800.ko needs cfg80211 only), and the board has no LTE modem and no
+# display.
+/lib/modules/4.4.282/kernel/net/mac80211/mac80211.ko
+/lib/modules/4.4.282/kernel/drivers/usb/serial/option.ko
+/lib/modules/4.4.282/kernel/drivers/usb/serial/usb_wwan.ko
+/lib/modules/4.4.282/kernel/drivers/usb/serial/usbserial.ko
+/lib/modules/4.4.282/kernel/drivers/staging/fbtft/fbtft.ko
+/lib/modules/4.4.282/kernel/drivers/video/fbdev/core/fb.ko
+/lib/modules/4.4.282/kernel/drivers/video/fbdev/core/fb_sys_fops.ko
+/lib/modules/4.4.282/kernel/drivers/video/fbdev/core/syscopyarea.ko
+/lib/modules/4.4.282/kernel/drivers/video/fbdev/core/sysfillrect.ko
+/lib/modules/4.4.282/kernel/drivers/video/fbdev/core/sysimgblt.ko
+/lib/modules/4.4.282/kernel/drivers/video/backlight/backlight.ko
+/lib/modules/4.4.282/kernel/drivers/video/backlight/generic_bl.ko
+/lib/modules/4.4.282/kernel/drivers/video/backlight/lcd.ko

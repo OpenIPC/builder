@@ -1,0 +1,4 @@
+#
+# Nothing to leave out: ssc359g_lite carries one sensor, the GC5623 this
+# board has two of, and no Wi-Fi driver.
+#

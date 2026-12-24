@@ -69,6 +69,7 @@ BR2_PACKAGE_LIBEVENT_OPENIPC=y
 BR2_PACKAGE_LIBOGG_OPENIPC=y
 BR2_PACKAGE_MAJESTIC=y
 BR2_PACKAGE_MAJESTIC_WEBUI=y
+BR2_PACKAGE_MAJESTIC_FONTS=y
 BR2_PACKAGE_MBEDTLS_OPENIPC=y
 BR2_PACKAGE_MOTORS=y
 # No UART on the board: failsafe-rescue is the way back in when the image
@@ -82,7 +83,15 @@ BR2_PACKAGE_OPENIPC_FAILSAFE=y
 # until the STA has connected once, so while it is pending a power cycle
 # brings the AP back.
 BR2_PACKAGE_OPENIPC_WIFI_AP=y
+# The reset button on GPIO 5, pressed low: the vendor U-Boot debounces the
+# same pin, and 2 s of holding it prints "reset key pressed!" and boots its
+# SD recovery. gpio.conf sets button=5; held 5 s reboots, 15 s
+# factory-resets (firstboot wipes the overlay, the U-Boot env is kept).
+BR2_PACKAGE_RESET_BUTTON=y
 BR2_PACKAGE_OPUS_OPENIPC=y
+# QR Wi-Fi onboarding: the camera reads a Wi-Fi QR code shown to the lens
+# (OpenIPC generator or a phone's Wi-Fi share) and saves the credentials.
+BR2_PACKAGE_QUIRC_OPENIPC=y
 # The camera's radio is a USB RTL8733BU; the rtl8733bu-oqo-icf001 arm of
 # /etc/wireless/usb (OpenIPC/firmware) raises its 3.3 V rail and loads the
 # driver, on wlandev set by customizer.sh.

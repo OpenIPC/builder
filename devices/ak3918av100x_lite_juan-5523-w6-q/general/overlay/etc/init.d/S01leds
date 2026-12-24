@@ -1,0 +1,14 @@
+#!/bin/sh
+#
+# Early-boot LED state: the status LED (GPIO 6, active high) off while booting.
+# The shutdown state is set by S99leds, which rcK stops first.
+
+case "$1" in
+	start | "")
+		gpio clear 6 >/dev/null
+		;;
+	stop)
+		;;
+esac
+
+exit 0
