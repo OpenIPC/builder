@@ -25,10 +25,10 @@ fw_setenv sdpower 37
 # load_anyka detects the sensor but does not save it, and the WebUI and
 # S31hostname read only this variable.
 fw_setenv sensor sc3336
-# The SC3336 ISP tuning is not shipped, and there is no video without it. It
-# is the stock firmware's /usr/local/0x3336.conf: copy it before flashing, and
-# put it on the camera as /etc/sensor/isp_sc3336_mipi_2lane_av100.conf (again
-# after a factory reset), then restart majestic.
+# The SC3336 ISP tuning, /etc/sensor/isp_sc3336_mipi_2lane_av100.conf, is the
+# stock firmware's /usr/local/0x3336.conf; there is no video without it.
+# sha256:
+# eb6352be7f9cf9a64c155f46fd9944eae6ffa8efab63d3ea937f324c71517af4
 #
 #
 # Set custom majestic settings
