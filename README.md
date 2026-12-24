@@ -42,6 +42,7 @@ Escam QF002              HI3518EV100  JXH22     RTL8188EU_USB    NOR_8M    testi
 Foscam X5                SSC337DE     GC4653    RTL8188FU_USB    NOR_16M   done
 GARUS GSL-5030X-30AP-NM  HI3516EV200  SC2315E?  -                NOR_8M    done
 G.Craftsman GCA50        T31ZX        GC4653    -                NOR_16M   done
+Ginzzu HK-428W           FH8856V100   JXK05     MT7601U_USB      NOR       testing, video-ok (OpenIPC/firmware#3269), wifi untested with this profile (OpenIPC/firmware#3270)
 EC37-T11                 T20L         SC2232    RTL8188FU_USB    MOR_16M   in progress
 H3C TC2101               SSC337       JXQ03     RTL8188FU_USB    NOR_16M   done
 HB-WIFI-Z6 v1.2          T10          JXH62     RTL8188EU_USB    NOR_8M    in progress
@@ -179,6 +180,9 @@ Model names                            Our firmware
 
 Dahua IPC-HFW1230SP-V3          =>     Dahua IPC-HFW1230SP-V2
 Dahua IPC-C22C-LC               =>     Imou IPC-С22CP
+Ginzzu HK-429W                  =>     Ginzzu HK-428W
+Ginzzu HK-840W                  =>     Ginzzu HK-428W
+Ginzzu HK-841W                  =>     Ginzzu HK-428W
 Heimlink HM202                  =>     HeimVision HM202
 HeimVision HM202A               =>     HeimVision HM202
 Imou IPC-С22EP-A                =>     Imou IPC-С22CP
