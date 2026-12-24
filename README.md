@@ -51,6 +51,7 @@ HeimVision PE3020-W      AK3918EV300  JXF37     RTL8188FU_USB    NOR_8M    testi
 iFlytek XFP301-M         T31ZX        JXQ03     RTL8188FU_USB    NOR_16    research
 Imilab EC3 CMSXJ25A      SSC325       GC2053    MT7603UN_?       NOR_16M   in progress
 Dahua IPC-HFW1230SP-V2   SSC335DE     GC2053                     NOR_16M   done
+Dahua IPC-HFW4431R-Z     HI3516DV100  OV4689    -                NOR_16M   testing, this image booted (owner): video-ok, ethernet-ok, zoom/focus/af-ok (MS41909 SPI); ircut-ok, irled-ok on stock OpenIPC
 Imou IPC-C22E-S2-v2      SSC335DE     GC2053    RTL8188FU_USB    NOR_16M   done
 Imou IPC-C22EN (Cue 2)   HI3516EV200  SC2235    RTL8188FU_USB    NOR_8M    in progress
 Imou IPC-C22EP-S2        SSC325DE     SC2239    RTL8188FU_USB    NAND      testing stage 1
@@ -180,6 +181,7 @@ Model names                            Our firmware
 
 Dahua IPC-HFW1230SP-V3          =>     Dahua IPC-HFW1230SP-V2
 Dahua IPC-C22C-LC               =>     Imou IPC-С22CP
+Dahua IPC-HFW5431R-Z            =>     Dahua IPC-HFW4431R-Z
 Ginzzu HK-429W                  =>     Ginzzu HK-428W
 Ginzzu HK-840W                  =>     Ginzzu HK-428W
 Ginzzu HK-841W                  =>     Ginzzu HK-428W
