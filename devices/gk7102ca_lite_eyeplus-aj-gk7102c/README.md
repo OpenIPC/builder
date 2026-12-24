@@ -38,9 +38,9 @@ Homing and travel limits are left unset until the travel is measured in
 Majestic reads the photocell on `/dev/adc` channel 0. Higher readings mean
 darker. The profile defaults to a night threshold of 700 with a six-second
 delay and a day threshold of 450 with a twenty-second delay. Check
-`night_adc_raw` in `/metrics/night` for the live reading. The profile defaults
-the IR LEDs to GPIO 17 and the IR-cut filter to GPIOs 13 and 15 while
-preserving existing settings.
+`night_adc_raw` in `/metrics/night` for the live reading. The profile sets the
+IR LEDs to GPIO 17 and the IR-cut filter to GPIOs 13 and 15. These settings are
+applied once, on first boot, so later changes are kept.
 
 ## Audio
 
