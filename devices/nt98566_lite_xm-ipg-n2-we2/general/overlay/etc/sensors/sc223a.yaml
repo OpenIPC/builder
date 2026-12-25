@@ -6,3 +6,10 @@ sensor:
   sensor_mode: 0
   raw_frames: 2
   count: 2
+panorama:
+  stretch: 1056
+  bow: 102
+  keystone: 79
+  lean: 18
+  overlap: 144
+  rows: 56
