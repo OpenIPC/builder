@@ -1,0 +1,8 @@
+sensor:
+  name: gc5603
+  bus: i2c
+  width: 2960
+  height: 1668
+  stream_width: 2880
+  stream_height: 1616
+  sensor_mode: 0

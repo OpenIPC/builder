@@ -1,0 +1,29 @@
+#!/bin/sh
+#
+# XM G2-WR-V: pan/tilt and IR-cut behind the MX2208A, driven by mx2208a
+# (OpenIPC/motors xm-mx2208a) from /etc/mx2208a.conf. The coils are released
+# first: the chip keeps whatever word it last latched. The head is homed into
+# both stops, as the stock firmware does at boot, so the travel limits mean
+# something. The follower moves the IR-cut filter when majestic switches
+# between day and night.
+
+PID=/var/run/mx2208a.pid
+
+case "$1" in
+	start)
+		mx2208a off
+		mx2208a home
+		start-stop-daemon -S -b -m -p "$PID" -x /usr/bin/mx2208a -- follow
+		;;
+
+	stop)
+		[ -e "$PID" ] && start-stop-daemon -K -p "$PID" -s TERM
+		rm -f "$PID"
+		mx2208a off
+		;;
+
+	*)
+		echo "Usage: $0 {start|stop}"
+		exit 1
+		;;
+esac

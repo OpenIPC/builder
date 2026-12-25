@@ -1,0 +1,4 @@
+# oQo ICF001: the RTL8733BU needs its 3.3 V rail raised on GPIO 98, so the
+# generic rtl8733bu arm (no pad) cannot bring the radio up; the board has no
+# cellular modem either. The Network page offers only this arm.
+rtl8733bu-oqo-icf001

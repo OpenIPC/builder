@@ -1,0 +1,59 @@
+#!/bin/sh
+# Reset button (camera3, FH8852V200): GPIO27 on pad 60, idle=1, pressed=0.
+# Hold for 10 s -> factory reset (firstboot: wipe overlay + reboot). Short presses are ignored.
+# Arms only after the button has been seen released, so a stuck button cannot loop resets.
+GPIO=27
+PADREG=0xf0000170           # pad 60: sel 0 = SADC_XAIN1, sel 1 = GPIO27
+HOLD=50                     # 50 x 0.2 s = 10 s
+PIDFILE=/var/run/resetbtn.pid
+
+setup() {
+	devmem $PADREG 32 $(( ($(devmem $PADREG) & ~0x0f000000) | 0x01000000 ))
+	[ -d /sys/class/gpio/GPIO$GPIO ] || echo $GPIO > /sys/class/gpio/export
+	echo in > /sys/class/gpio/GPIO$GPIO/direction
+}
+
+watch() {
+	v=/sys/class/gpio/GPIO$GPIO/value
+	until [ "$(cat $v)" = 1 ]; do sleep 1; done
+	n=0
+	while :; do
+		if [ "$(cat $v)" = 0 ]; then
+			n=$((n + 1))
+			[ $n = 5 ] && logger -t resetbtn "button pressed, keep holding 10 s to factory reset"
+			if [ $n -ge $HOLD ]; then
+				logger -t resetbtn "held 10 s: factory reset (firstboot)"
+				if [ -n "$DRYRUN" ]; then echo "DRYRUN: would run firstboot now"; n=0
+					until [ "$(cat $v)" = 1 ]; do usleep 200000; done; continue; fi
+				firstboot
+				exit 0
+			fi
+		else
+			[ $n -ge 5 ] && logger -t resetbtn "released after $((n / 5)) s: nothing done"
+			n=0
+		fi
+		usleep 200000
+	done
+}
+
+case "$1" in
+	start)
+		if [ -f $PIDFILE ] && kill -0 "$(cat $PIDFILE)" 2>/dev/null; then
+			echo "Reset button watcher already running"
+			exit 0
+		fi
+		echo "Starting reset button watcher..."
+		setup
+		watch </dev/null >/dev/null 2>&1 &
+		echo $! > $PIDFILE
+		;;
+	stop)
+		[ -f $PIDFILE ] && kill $(cat $PIDFILE) 2>/dev/null; rm -f $PIDFILE
+		;;
+	test)
+		setup; DRYRUN=1 watch
+		;;
+	*)
+		echo "Usage: $0 {start|stop|test}"; exit 1
+		;;
+esac

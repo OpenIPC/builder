@@ -1,0 +1,8 @@
+# The reporter's camera associated with "-D wext"; the shared file tries nl80211
+# first, and that has not been seen working on this radio (OpenIPC/firmware#3270).
+# Otherwise a copy of OpenIPC/firmware's general/overlay/etc/network/interfaces.d/wlan0;
+# keep it in step with that file.
+iface wlan0 inet dhcp
+    pre-up umask 077; ssid=$(fw_printenv -n wlanssid 2>/dev/null); if [ -n "$ssid" ]; then wlan_conf "$ssid" "$(fw_printenv -n wlanpass)"; else cat /etc/wlan.conf; fi > /tmp/wpa_supplicant.conf
+    pre-up wpa_supplicant -B -i wlan0 -D wext -c /tmp/wpa_supplicant.conf
+    post-down killall -q wpa_supplicant

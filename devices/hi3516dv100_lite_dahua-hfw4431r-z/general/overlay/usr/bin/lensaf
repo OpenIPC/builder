@@ -1,0 +1,83 @@
+#!/bin/sh
+# lensaf - contrast autofocus for the Dahua IPC-HFW4431R-Z lens, using Majestic's
+# ISP sharpness value (/metrics/isp?value=isp_afmetrics) and lensctl.
+#   lensaf          search around the tracking curve for the current zoom
+#   lensaf full     search the whole focus range (slow, ~30 s)
+# Prints the chosen focus position. Exit 1 if Majestic reports no sharpness.
+# "touch /tmp/lensaf.cancel" or SIGTERM stops a running search.
+
+FMAX=3480
+BACK=60		# every point is approached from this far below, for the backlash
+LOCKDIR=/tmp/lensaf.run
+mkdir "$LOCKDIR" 2>/dev/null || { echo "busy"; exit 2; }
+trap 'lensctl save; rm -f /tmp/lensaf.cancel; rmdir "$LOCKDIR"' EXIT
+trap 'exit 143' INT TERM HUP
+rm -f /tmp/lensaf.cancel
+check_cancel() { [ ! -e /tmp/lensaf.cancel ] || { logger -t lensaf "cancelled"; exit 3; }; }
+
+read_metric() {
+	curl -s -m 2 'http://127.0.0.1/metrics/isp?value=isp_afmetrics' | awk '{v=$NF} END{printf "%d", v+0}'
+}
+metric() {
+	# two fresh readings after the move settles; keep the larger (frames may lag)
+	usleep 180000
+	a=$(read_metric)
+	usleep 80000
+	b=$(read_metric)
+	[ "${a:-0}" -gt "${b:-0}" ] && echo "$a" || echo "$b"
+}
+
+# -n: the position goes to flash once at the end (the EXIT trap), not on every move
+focus() {
+	# someone zoomed meanwhile: the search is for another zoom, and the zoom
+	# started from a search position, so put the focus on the curve and stop
+	set -- "$1" $(lensctl status)
+	if [ "$3" != "$z" ]; then
+		lensctl track >/dev/null
+		logger -t lensaf "stopped, the zoom changed"
+		exit 3
+	fi
+	lensctl -n focus "$1" >/dev/null || exit 1
+}
+
+# scan focus from $1 to $2 step $3; sets bestp and best
+# (not in a subshell: a signal must stop the search, not wait for it)
+scan() {
+	from=$1 to=$2 by=$3 best=-1
+	# below BACK there is no room to approach from below
+	[ $from -lt $BACK ] && from=$BACK
+	[ $to -gt $FMAX ] && to=$FMAX
+	bestp=$from
+	focus $((from - BACK))
+	p=$from
+	while [ $p -le $to ]; do
+		check_cancel
+		focus $p
+		v=$(metric)
+		[ "$v" -gt "$best" ] && { best=$v; bestp=$p; }
+		p=$((p + by))
+	done
+}
+
+mode=$1
+set -- $(lensctl status)
+z=$2 f=$4
+
+[ "$(metric)" -gt 0 ] || { echo "no sharpness reading from majestic"; exit 1; }
+
+if [ "$mode" = full ]; then
+	lo=0 hi=$FMAX st=160
+else
+	t=$(lensctl json | sed 's/.*"track":\([0-9]*\).*/\1/')
+	lo=$((t - 500)) hi=$((t + 300)) st=80
+fi
+lensctl reserve $((hi + st)) || exit 1
+
+scan $lo $hi $st; c=$bestp
+scan $((c - st)) $((c + st)) $((st / 4)); c=$bestp
+scan $((c - st / 4)) $((c + st / 4)) 8; c=$bestp
+check_cancel
+focus $((c - BACK))
+focus $c
+logger -t lensaf "zoom $z: focus $f -> $c (sharpness $best)"
+echo "$c"

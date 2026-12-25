@@ -1,0 +1,3 @@
+vfat
+exfat
+gpiostep pan_gpios=66,65,50,55 tilt_gpios=58,67,68,69

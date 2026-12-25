@@ -1,0 +1,20 @@
+#!/bin/sh
+
+if [ "$1" = "ssv6x5x-xm530v200-x2-wq-bl" ]; then
+	modprobe open_dwc2 2>/dev/null || modprobe dwc2
+	modprobe open_xm_usb0 2>/dev/null || modprobe xm_usb0
+	devmem 0x1002028c 32 0xc00 || exit 1
+	sleep 2
+	devmem 0x1002028c 32 0x400 || exit 1
+	sleep 2
+	modprobe ssv6x5x || exit 1
+	i=0
+	while [ ! -e /sys/class/net/wlan0 ] && [ $i -lt 10 ]; do
+		sleep 1
+		i=$((i + 1))
+	done
+	[ -e /sys/class/net/wlan0 ]
+	exit $?
+fi
+
+exit 1
