@@ -46,6 +46,22 @@ fixed it to 0.333 s. Re-checked after that fix: covering the lens brings the
 lamp on and the picture to black and white in about 8 s, and uncovering it
 returns to day in the same time.
 
+Dark room, the IR lamp lighting a wall 1-2 m away, six minutes: with the lamp
+on the gain reads 1719-1769, under `autoDayGain 4` (4000), so the policy does
+count toward day -- and majestic turns the lamp off and re-reads before it
+believes it:
+
+    day refused: with the lamp down the gain is 16384 -- the lamp was the daylight
+
+three times in the six minutes. `night_flips_1h` stayed at 5 and there was no
+`Change mode to DAY`, so the camera holds night. `night_auto_dwell_seconds`
+climbed 16 -> 32 -> 64 (the flap penalty at its 8x cap), so the worst case
+return-to-day delay is 64 s.
+
+Removing both gain thresholds to go back to the exposure trigger does not work
+on this part: the camera enters night and never returns to day, with
+`isp_exptime 30016` us and `isp_exposureismax 0` in both states.
+
 ## Web UI PTZ
 
 The PTZ controls in the webui are not a setting: `cgi-bin/p/common.cgi` derives
