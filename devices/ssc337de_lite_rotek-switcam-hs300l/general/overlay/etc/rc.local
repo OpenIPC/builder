@@ -1,0 +1,6 @@
+#!/bin/sh
+
+# Red power LED (GPIO1, active-high): keep off after every boot
+gpio clear 1 2>/dev/null
+
+exit 0
