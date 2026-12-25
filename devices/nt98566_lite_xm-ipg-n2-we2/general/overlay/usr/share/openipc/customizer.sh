@@ -10,6 +10,9 @@ cli -s .nightMode.irCutPin1 225
 cli -s .nightMode.backlightPin 232
 cli -s .nightMode.whiteLightPin 233
 cli -s .nightMode.switchBy exposure
+cli -s .nightMode.colorNight true
+cli -s .nightMode.whiteLight motion
+cli -s .motionDetect.enabled true
 cli -s .audio.speakerPin 132
 cli -s .audio.outputEnabled true
 cli -s .ptz.enabled true
