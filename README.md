@@ -124,6 +124,7 @@ VStarcam C8622           T23N         GC1084    AIC8800DC_USB    NOR_8M    testi
 XiongMai 85H50AI         HI3516EV300  IMX335    -                NOR_16M   testing, motorized zoom+focus (pelco-xm)
 XiongMai HI3516D_N81820  HI3516DV100  IMX291    -                NOR_16M   testing, motorized zoom+focus (ms41908 SPI)
 XiongMai IPC_G6S 20X     GK7205V300   IMX335    -                NOR_16M   untested, 20x zoom+focus (pelco-xm), board of Vixand IVG-G6S
+XiongMai IPG-N2-WE2      NT98566      2xSC223A  XM713G_USB       NOR_8M    testing, panorama + pan/tilt; one sensor streams so far (OpenIPC/majestic#501), this image untested
 XiongMai IVG-N8S         NT98566      IMX415    -                NOR_16M   testing, 4-lane video-ok (OpenIPC/majestic#390), this image untested
 XiongMai JZC-N51813L     HI3518CV100  AR0130    -                NOR_16M   testing, 18x zoom+focus (visca lens MCU)
 XiongMai XM72050200      GK7201V200   SC2336    RTL8733BU_USB    NOR_16M   done
