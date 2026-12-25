@@ -2,7 +2,7 @@
 # GPIO from stock fw etc/ipcdb.yml (hw-type 912)
 
 # Set custom upgrade url
-fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/ssc337de_lite_rotek-switcam-hs300l-nor.tgz'
+fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/ssc337de_lite_switcam-hs300l-nor.tgz'
 
 # Sensor / video
 cli -s .video0.codec h264
