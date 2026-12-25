@@ -57,11 +57,20 @@ microSD on mmc1.
   for 4x or more (`autoNightGain 4`), day again when it drops to 2x
   (`autoDayGain 2`), checked every 5 s (`monitorDelay 5`). Manual switching
   through the WebUI / `/night/toggle` stays available.
-- **Sensor and tuning** — `open_sensor_mis4001` with the factory ISP conf
-  `/etc/sensor/isp_mis4001_mipi_2lane_av100.conf` plus one measured 10-byte
-  WB override (the factory tuning gives a blue cast); module options in
+- **Sensor and tuning** — `open_sensor_mis4001` with the vendor ISP conf
+  `/etc/sensor/isp_mis4001_mipi_2lane_av100.conf` shipped unchanged (the
+  vendor auto-white-balance record, md5 `6722247a…`); module options in
   `/etc/modprobe.d/mis4001.conf` (`mode=1 lane_mbps=675`). Sensor drivers
-  and ISP tunings of the other chips are excluded from the image.
+  and ISP tunings of the other chips are excluded from the image. The
+  10-byte manual WB record this profile carried before (`wb_type=0`, gains
+  2048/256/128 at `+0x1405C`) was a static calibration for the cold light it
+  was measured in on 2026-12-08 and turned the picture orange under warm
+  light (R/G 5.23, B/G 0.23); the vendor auto-WB record gives a neutral
+  picture under that warm light (R/G 1.39, B/G 0.90, 2026-12-25,
+  OpenIPC/firmware#3185). Colour across illuminants is not settled yet: the
+  same vendor conf looked blue under the colder December light, so the
+  auto-WB behaviour needs checking (and possibly tuning) when the lighting
+  changes.
 - **Updates** stay on this profile — `customizer.sh` sets `upgrade` to
   `ak3918av100_lite_oqo-icf001-nor.tgz`; `sysupgrade` resolves the published
   `-nor-split.tgz` beside it.
