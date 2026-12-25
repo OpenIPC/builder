@@ -56,7 +56,17 @@ microSD on mmc1.
   reads the scene from the sensor's own AE gain: night when the gain asks
   for 4x or more (`autoNightGain 4`), day again when it drops to 2x
   (`autoDayGain 2`), checked every 5 s (`monitorDelay 5`). Manual switching
-  through the WebUI / `/night/toggle` stays available.
+  through the WebUI / `/night/toggle` stays available. The four automatic
+  values live twice on purpose: the customizer writes them on a fresh
+  install, and `S31oqo-nightmode` in the overlay applies the same bundle
+  once to a camera upgraded from the manual-only image — an upgrade keeps
+  the settings overlay and its `/etc/custom.ok`, so the customizer never
+  runs again there. The migration marks itself done with
+  `/etc/.oqo-nightmode-v1` and keeps an operator's own automatic settings
+  (`lightMonitor` already reading `true` stops it before anything is
+  written); an explicit `false` cannot be told from the old default — the
+  camera's yaml only holds keys somebody wrote — so it is switched over
+  once, and switching it back off after that is what sticks.
 - **Sensor and tuning** — `open_sensor_mis4001` with the vendor ISP conf
   `/etc/sensor/isp_mis4001_mipi_2lane_av100.conf` shipped unchanged (the
   vendor auto-white-balance record, md5 `6722247a…`); module options in
@@ -107,5 +117,11 @@ at the default volume and gain (confirmed by ear).
 - LED state script: `S99oqo-leds` is syntax- and logic-tested against a mock
   sysfs/ip only; the real `/sys/class/leds/{red,blue}` path needs the next
   image build (the current test image kernel has no leds-gpio).
+- Night-mode migration: `S31oqo-nightmode` is mock-tested (46 assertions:
+  upgraded/fresh/operator-preserved/failed-write-before-and-on-the-switch/
+  read-only-marker paths; the switch is written last, so an interrupted
+  migration replays whole instead of half-applying); the real path — an
+  upgrade that keeps the overlay, then one boot — has not been run on the
+  camera yet.
 
 [logo]: https://raw.githubusercontent.com/OpenIPC/.github/refs/heads/main/assets/openipc-logo-black.svg

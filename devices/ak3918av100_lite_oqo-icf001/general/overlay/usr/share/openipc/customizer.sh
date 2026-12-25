@@ -52,6 +52,10 @@ cli -s .nightMode.lightMonitor true
 cli -s .nightMode.monitorDelay 5
 cli -s .nightMode.autoNightGain 4
 cli -s .nightMode.autoDayGain 2
+# These four are repeated in S31oqo-nightmode: the customizer runs once
+# (guarded by /etc/custom.ok), an upgrade keeps that marker with the rest of
+# the overlay, so values first added here never reach a camera that ran its
+# first boot on the manual-only image -- the init script applies them there.
 # OSD text uses the font shipped by the majestic-fonts package.
 cli -s .osd.enabled true
 #
