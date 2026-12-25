@@ -51,3 +51,10 @@
 /lib/modules/4.19.91/novatek/nvt_sen_sc500ai.ko
 /lib/modules/4.19.91/novatek/nvt_sen_sc501ai.ko
 /lib/modules/4.19.91/novatek/nvt_sen_sc5336p.ko
+/etc/sensors/sc223a.yaml
+/etc/sensors/sen_sc223a.cfg
+/etc/sensors/profiles/isp_sc223a_0.cfg
+/etc/sensors/profiles/isp_sc223a_1.cfg
+/etc/sensors/profiles/isp_sc223a1_0.cfg
+/etc/sensors/profiles/isp_sc223a1_1.cfg
+/lib/modules/4.19.91/novatek/nvt_sen_sc223a.ko

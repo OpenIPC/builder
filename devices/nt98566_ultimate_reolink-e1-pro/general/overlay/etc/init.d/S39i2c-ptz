@@ -1,0 +1,16 @@
+#!/bin/sh
+# Reolink E1 Pro: the MS32006 stepper (pan/tilt + IR-cut coil) is on I2C3
+# (f03a0000) at 0x10, pins DSI_GPIO9/8: i2c pinmux 0x100. The kernel boots
+# with i2c pinmux 0x1 (I2C1, the GC5603 sensor), so enable both (0x101) and
+# re-bind the I2C3 controller so the chip answers.
+case "$1" in
+start)
+	echo "i2c 0x101" > /proc/nvt_info/nvt_pinmux/pinmux_set 2>/dev/null
+	if [ -e /sys/bus/platform/drivers/nvt_i2c/unbind ]; then
+		echo f03a0000.i2c3 > /sys/bus/platform/drivers/nvt_i2c/unbind 2>/dev/null
+		sleep 1
+		echo f03a0000.i2c3 > /sys/bus/platform/drivers/nvt_i2c/bind 2>/dev/null
+	fi
+	;;
+esac
+exit 0

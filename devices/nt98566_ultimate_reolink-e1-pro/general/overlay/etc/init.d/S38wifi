@@ -1,0 +1,11 @@
+#!/bin/sh
+# Reolink E1 Pro: load the AIC8800 driver before S39wifi-reset resets the
+# EHCI controller and S40network brings the interfaces up.
+case "$1" in
+start)
+	insmod /lib/modules/4.19.91/kernel/net/wireless/cfg80211.ko
+	insmod /lib/modules/4.19.91/aic_load_fw.ko
+	insmod /lib/modules/4.19.91/aic8800.ko
+	;;
+esac
+exit 0

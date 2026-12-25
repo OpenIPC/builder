@@ -15,15 +15,21 @@ fw_setenv board reolink-e1-pro
 #
 fw_setenv wlandev aic8800-generic
 #
-# Set sensor: GC5603 (ipcinfo has no gc5603 entry, set it explicitly)
+# Set sensor: GC5603 (set explicitly; ipcinfo does not probe it on Novatek)
 #
 fw_setenv sensor gc5603
 #
 # Set custom majestic settings
 #
 cli -s .isp.sensorConfig /etc/sensors/gc5603.yaml
-cli -s .video0.codec h265
+cli -s .video0.codec h264
 cli -s .video0.size 2880x1616
 cli -s .video0.fps 30
 cli -s .video0.bitrate 4096
+#
+# PTZ and IR-cut: the MS32006 stepper on I2C3 drives both (majestic-af)
+#
+cli -s .ptz.enabled true
+cli -s .ptz.actuator ms32006
+cli -s .nightMode.lightMonitor true
 exit 0

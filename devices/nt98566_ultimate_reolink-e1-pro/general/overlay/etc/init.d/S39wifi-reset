@@ -1,8 +1,9 @@
 #!/bin/sh
-# Reolink E1 Pro: the EHCI controller dies ("fatal error", "HC died") when
-# the AIC8800 re-enumerates after its firmware upload, and the re-enumerated
-# device is then never probed. Resetting the controller once makes it
-# enumerate and the aic8800 driver creates wlan0.
+# Reolink E1 Pro: the EHCI controller dies when the AIC8800 re-enumerates
+# after its firmware upload ("fatal error", "HC died"), so wlan0 never
+# appears. S38wifi loads the driver and the upload runs in the seconds after;
+# resetting the controller once then makes the device enumerate and the
+# aic8800 driver create wlan0.
 case "$1" in
 start)
 	sleep 12
