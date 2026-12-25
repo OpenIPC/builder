@@ -13,9 +13,19 @@ fill() {
 case "$1" in
 	start)
 		# Travel is gpiostep steps from one gearbox stop to the other, measured on the
-		# board.
-		fill headPanTravel 580
-		fill headTiltTravel 170
+		# board by stepping from stop to stop until the picture stopped changing: pan
+		# ~410, tilt ~147. A few steps short of that, so a move to the far end stops
+		# before the gearbox does. The motors have no feedback: with a longer travel
+		# the count runs on while the head stands at its stop, and every position and
+		# move after that is off by as much. This script used to set 580 and 170, so
+		# a camera that holds exactly those gets the measured ones.
+		if [ "$(cli -g .ptz.headPanTravel 2>/dev/null)" = 580 ] &&
+			[ "$(cli -g .ptz.headTiltTravel 2>/dev/null)" = 170 ]; then
+			cli -s .ptz.headPanTravel 406
+			cli -s .ptz.headTiltTravel 144
+		fi
+		fill headPanTravel 406
+		fill headTiltTravel 144
 		# Raw +steps turn the head right and up.
 		fill headPanLeft false
 		fill headTiltUp true
