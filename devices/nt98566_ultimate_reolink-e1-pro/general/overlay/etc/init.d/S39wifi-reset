@@ -1,0 +1,16 @@
+#!/bin/sh
+# Reolink E1 Pro: the EHCI controller dies ("fatal error", "HC died") when
+# the AIC8800 re-enumerates after its firmware upload, and the re-enumerated
+# device is then never probed. Resetting the controller once makes it
+# enumerate and the aic8800 driver creates wlan0.
+case "$1" in
+start)
+	sleep 12
+	if [ ! -e /sys/class/net/wlan0 ] && [ -e /sys/bus/platform/drivers/ehci-nvtivot/unbind ]; then
+		echo f0600000.nvt_usb2host > /sys/bus/platform/drivers/ehci-nvtivot/unbind
+		sleep 1
+		echo f0600000.nvt_usb2host > /sys/bus/platform/drivers/ehci-nvtivot/bind
+	fi
+	;;
+esac
+exit 0
