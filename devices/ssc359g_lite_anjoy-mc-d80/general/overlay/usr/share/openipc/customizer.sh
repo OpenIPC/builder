@@ -22,7 +22,7 @@ cli -s .image.flip true
 # panorama. Measured on one camera, so another may need a slightly different
 # number: Settings, "Raise the right lens". The stacked view does not use it.
 #
-cli -s .lenses.raise 37
+cli -s .lenses.raise 39
 #
 fw_setenv board anjoy-mc-d80
 #
