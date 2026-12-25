@@ -17,6 +17,13 @@ fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/s
 cli -s .image.mirror true
 cli -s .image.flip true
 #
+# The two sensors do not sit level, and without this everything
+# in the panorama steps down where the two pictures meet. In rows of the
+# panorama. Measured on one camera, so another may need a slightly different
+# number: Settings, "Raise the right lens". The stacked view does not use it.
+#
+cli -s .lenses.raise 37
+#
 fw_setenv board anjoy-mc-d80
 #
 (sleep 3 ; reboot -f) &
