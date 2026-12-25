@@ -51,9 +51,12 @@ microSD on mmc1.
   `ak3918av100-mis4001`. mDNS comes from majestic (`<name>.local` and
   `openipc.local`).
 - **Night mode** — the image ships no `majestic.yaml`; `customizer.sh` sets
-  the IR-cut pins 58/66 and the IR LED on GPIO 65 with `cli -s`. Automatic
-  day/night stays off on purpose: `nightMode.lightMonitor` keeps its default
-  `false`; day/night is switched manually through the WebUI/API.
+  the IR-cut pins 58/66 and the IR LED on GPIO 65 with `cli -s`, and turns
+  the automatic day/night on. The board has no photoresistor, so majestic
+  reads the scene from the sensor's own AE gain: night when the gain asks
+  for 4x or more (`autoNightGain 4`), day again when it drops to 2x
+  (`autoDayGain 2`), checked every 5 s (`monitorDelay 5`). Manual switching
+  through the WebUI / `/night/toggle` stays available.
 - **Sensor and tuning** — `open_sensor_mis4001` with the factory ISP conf
   `/etc/sensor/isp_mis4001_mipi_2lane_av100.conf` plus one measured 10-byte
   WB override (the factory tuning gives a blue cast); module options in
@@ -73,7 +76,11 @@ Night mode: the IR-cut filter clicks and moves the right way on pins 58/66 —
 with majestic's night position the reflection seen on the lens in day
 disappears (filter out of the optical path), and it comes back for day. The IR
 LED is on GPIO 65 (confirmed by eye; GPIO 10 and 68 held high do not light
-it).
+it). The automatic day/night switch is verified in the dark (2026-12-25):
+night in ~18 s of arming with the IR LED up, and no flapping — majestic
+refuses the day return while the camera's own IR lamp is what lights the
+scene ("day refused: with the lamp down the gain is 15972 — the lamp was the
+daylight").
 
 Speaker: the amplifier enable is GPIO 37, active low; with `audio.speakerPin
 37` and `audio.speakerPinInvert true` a tone sent to `/play_audio` is audible

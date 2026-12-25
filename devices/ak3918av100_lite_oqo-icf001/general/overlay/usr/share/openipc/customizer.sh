@@ -42,6 +42,16 @@ fw_setenv wlandev rtl8733bu-oqo-icf001
 cli -s .nightMode.irCutPin1 58
 cli -s .nightMode.irCutPin2 66
 cli -s .nightMode.backlightPin 65
+# Automatic day/night from the sensor's own gain: night at 4x, day again at
+# 2x. Majestic refuses the day return while the camera's own IR lamp is what
+# lights the scene ("day refused: with the lamp down the gain is 15972 — the
+# lamp was the daylight"), so the pair does not hunt with the backlight on.
+# Verified on the camera 2026-12-25 in the dark: night in ~18 s of arming,
+# day return refused with the lamp-fed gain, no flapping.
+cli -s .nightMode.lightMonitor true
+cli -s .nightMode.monitorDelay 5
+cli -s .nightMode.autoNightGain 4
+cli -s .nightMode.autoDayGain 2
 # OSD text uses the font shipped by the majestic-fonts package.
 cli -s .osd.enabled true
 #
