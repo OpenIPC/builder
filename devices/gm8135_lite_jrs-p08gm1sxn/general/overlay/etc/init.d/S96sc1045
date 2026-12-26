@@ -1,0 +1,19 @@
+#!/bin/sh
+#
+# JRS P08GM1SXN: SC1045 drive strength, register 0x3640. The stock firmware
+# sets it to 0x02, OpenIPC's sensor driver does not touch it, and without it
+# the picture is noisy with jagged edges. fisp_sc1045.ko has no source to fix,
+# so write the register once majestic is streaming.
+
+case "$1" in
+	start)
+		[ -d /sys/module/fisp_sc1045 ] || exit 0
+		(
+			until pidof majestic >/dev/null; do sleep 5; done
+			sleep 15
+			echo w sen_reg 0x3640 0x02 > /proc/isp328/command
+		) >/dev/null 2>&1 &
+		;;
+esac
+
+exit 0
