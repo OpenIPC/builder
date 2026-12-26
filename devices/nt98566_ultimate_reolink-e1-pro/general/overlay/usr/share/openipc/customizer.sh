@@ -45,4 +45,10 @@ cli -s .nightMode.lightMonitor true
 #
 cli -s .nightMode.irLightPwmChannel pwm6@gpio38
 cli -s .nightMode.backlightPwmFreq 20000
+#
+# Orientation: the sensor reads the room upside down in the stock housing,
+# mirror plus flip (a 180 degree rotation) makes the image upright.
+#
+cli -s .image.mirror true
+cli -s .image.flip true
 exit 0
