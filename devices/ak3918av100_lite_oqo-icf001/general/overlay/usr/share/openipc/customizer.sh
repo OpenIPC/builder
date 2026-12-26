@@ -42,6 +42,21 @@ fw_setenv wlandev rtl8733bu-oqo-icf001
 cli -s .nightMode.irCutPin1 58
 cli -s .nightMode.irCutPin2 66
 cli -s .nightMode.backlightPin 65
+# Automatic day/night from the sensor's own gain: night at 4x, day again at
+# 2x. Majestic refuses the day return while the camera's own IR lamp is what
+# lights the scene ("day refused: with the lamp down the gain is 15972 — the
+# lamp was the daylight"), so the pair does not hunt with the backlight on.
+# Verified on the camera 2026-12-25 in the dark: night in ~18 s of arming,
+# day return refused with the lamp-fed gain, no flapping.
+cli -s .nightMode.lightMonitor true
+cli -s .nightMode.monitorDelay 5
+cli -s .nightMode.autoNightGain 4
+cli -s .nightMode.autoDayGain 2
+# These four are repeated in S31oqo-nightmode: the customizer runs once
+# (guarded by /etc/custom.ok), an upgrade keeps that marker with the rest of
+# the overlay, so values first added here never reach a camera that ran its
+# first boot on the manual-only image -- the init script applies them there,
+# filling in only the keys the camera does not have yet.
 # OSD text uses the font shipped by the majestic-fonts package.
 cli -s .osd.enabled true
 #

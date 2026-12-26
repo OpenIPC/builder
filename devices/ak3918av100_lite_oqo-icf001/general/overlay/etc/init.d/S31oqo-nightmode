@@ -1,0 +1,88 @@
+#!/bin/sh
+#
+# One-time migration of the automatic day/night settings.
+#
+# S30customizer runs the board's customizer.sh once, on the first boot
+# without /etc/custom.ok, and an upgrade keeps the settings overlay with
+# that marker: the customizer never runs again on an upgraded camera, so
+# night-mode values added to it in a later image never reach one.  This
+# carries the automatic day/night bundle to cameras that ran their first
+# boot on the image that left night mode manual, where the bundle was
+# added afterwards.
+#
+# The four values are repeated from customizer.sh on purpose: the
+# customizer owns them on a fresh install (its first boot runs it before
+# this script), this script owns them on an upgraded one.  A change to the
+# bundle goes to both files and renames the marker below: a camera that
+# has not taken the bundle yet then runs the new migration once, while a
+# camera already running night mode -- or explicitly off -- keeps what it
+# has.
+#
+# The migration only fills keys the camera does not have yet.  The yaml
+# holds a key only where somebody wrote it -- `cli -g` answers empty for a
+# key that was never written -- so a lightMonitor that reads anything at
+# all, true or false, was written deliberately: night mode belongs to the
+# operator then, nothing here touches it, and the marker is stamped so the
+# check does not repeat on every boot.  An empty read is the pre-bundle
+# state this script is for; each bundle key is then written only while its
+# own read is still empty, so a value the owner has already set (a custom
+# autoNightGain, for one) survives.
+#
+# The writes are ordered so a partial boot is safe: lightMonitor true goes
+# last, and every failed write -- or a marker that cannot be written --
+# exits without the marker, so the next boot re-enters here and fills in
+# only the keys still missing.  Once the switch has landed, a boot without
+# the marker (the stamp failed) reads true, writes nothing and only
+# stamps.
+#
+# The IR-cut pins are not migrated: upgraded cameras already carry them
+# from their own first boot, and manual night mode (nightMode.enabled) is
+# not touched at all.
+#
+# Runs before majestic (S95): cli edits /etc/majestic.yaml directly -- the
+# wrapper only signals a running majestic, and at this point in rcS there
+# is none -- and the daemon reads the values as it starts.
+#
+# Mock-testable the way S99oqo-leds is: MARKER and CLI are env-overridable.
+#
+
+MARKER="${MARKER:-/etc/.oqo-nightmode-v1}"
+CLI="${CLI:-cli}"
+
+[ -e "$MARKER" ] && exit 0
+command -v "$CLI" >/dev/null 2>&1 || exit 0
+
+# Braced so the redirection's own failure is suppressed too (the extutils
+# `cli` wrapper does the same for /etc/ethaddr), and `true` rather than `:`
+# because a redirection error on the special builtin `:` exits the shell
+# instead of running the `||`.  A marker that cannot be written is retried
+# on the next boot.
+stamp() {
+	{ true > "$MARKER"; } 2>/dev/null
+}
+
+# Write a bundle key only while the camera does not have it: a key that
+# reads back was written by somebody and stays theirs.
+set_default() { # key default
+	[ -n "$("$CLI" -g ".nightMode.$1" 2>/dev/null)" ] && return 0
+	"$CLI" -s ".nightMode.$1" "$2"
+}
+
+light=$("$CLI" -g .nightMode.lightMonitor 2>/dev/null)
+if [ -n "$light" ]; then
+	stamp || exit 0
+	exit 0
+fi
+
+echo "nightmode: applying the automatic day/night bundle"
+set_default monitorDelay 5 || exit 0
+set_default autoNightGain 4 || exit 0
+set_default autoDayGain 2 || exit 0
+# The switch goes last: a bundle that dies anywhere before this line
+# leaves lightMonitor absent and the marker unwritten, so the next boot
+# fills in the keys still missing.  Once this write lands, every value of
+# the bundle is in, and a boot that finds it without the marker (the stamp
+# failed) has nothing left to write.
+"$CLI" -s .nightMode.lightMonitor true || exit 0
+stamp || exit 0
+exit 0
