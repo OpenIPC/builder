@@ -18,6 +18,9 @@ fw_setenv sdio_pdn 86
 #
 # Set custom majestic settings
 #
+# IR-cut, checked on a real board (OpenIPC/majestic#496): 78 closes the filter
+# (day), 76 opens it (night), as on the X2-WQ2. The stock IrCutSwap flag
+# suggests the opposite; the X6-WEQ and X6C-WEQ profiles follow it, untested.
 cli -s .nightMode.irCutPin1 76
 cli -s .nightMode.irCutPin2 78
 cli -s .nightMode.backlightPin 9
