@@ -1,0 +1,12 @@
+#!/bin/sh
+# Reolink E1 Pro: load the AIC8800 driver before S39wifi-reset checks for
+# wlan0 and S40network brings the interfaces up. modprobe resolves where the
+# aic8800-openipc package installs the modules (extra/aic8800_fdrv,
+# extra/aic_load_fw) and pulls in aic_load_fw for the firmware upload.
+case "$1" in
+start)
+	modprobe cfg80211
+	modprobe aic8800
+	;;
+esac
+exit 0
