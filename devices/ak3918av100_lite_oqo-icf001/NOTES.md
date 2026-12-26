@@ -61,12 +61,15 @@ microSD on mmc1.
   install, and `S31oqo-nightmode` in the overlay applies the same bundle
   once to a camera upgraded from the manual-only image — an upgrade keeps
   the settings overlay and its `/etc/custom.ok`, so the customizer never
-  runs again there. The migration marks itself done with
-  `/etc/.oqo-nightmode-v1` and keeps an operator's own automatic settings
-  (`lightMonitor` already reading `true` stops it before anything is
-  written); an explicit `false` cannot be told from the old default — the
-  camera's yaml only holds keys somebody wrote — so it is switched over
-  once, and switching it back off after that is what sticks.
+  runs again there. The migration only fills keys the camera does not
+  have yet and marks itself done with `/etc/.oqo-nightmode-v1`: a
+  `lightMonitor` that already reads anything — `true` or `false`, the key
+  exists only where somebody wrote it — means night mode is the
+  operator's and nothing is touched (the marker is still stamped, so the
+  check does not repeat on every boot), and an owner-set
+  `monitorDelay`/`autoNightGain`/`autoDayGain` survives. A boot that
+  fails part-way leaves the marker unwritten and the next boot fills in
+  only the keys still missing; the `lightMonitor true` switch goes last.
 - **Sensor and tuning** — `open_sensor_mis4001` with the vendor ISP conf
   `/etc/sensor/isp_mis4001_mipi_2lane_av100.conf` shipped unchanged (the
   vendor auto-white-balance record, md5 `6722247a…`); module options in
@@ -75,12 +78,14 @@ microSD on mmc1.
   10-byte manual WB record this profile carried before (`wb_type=0`, gains
   2048/256/128 at `+0x1405C`) was a static calibration for the cold light it
   was measured in on 2026-12-08 and turned the picture orange under warm
-  light (R/G 5.23, B/G 0.23); the vendor auto-WB record gives a neutral
-  picture under that warm light (R/G 1.39, B/G 0.90, 2026-12-25,
-  OpenIPC/firmware#3185). Colour across illuminants is not settled yet: the
-  same vendor conf looked blue under the colder December light, so the
-  auto-WB behaviour needs checking (and possibly tuning) when the lighting
-  changes.
+  light (R/G 5.23, B/G 0.23); the vendor auto-WB record gives a picture
+  much closer to neutral under that warm light (R/G 1.39, B/G 0.90 — a
+  slight warm tint remains; 2026-12-25, OpenIPC/firmware#3185). Colour
+  across illuminants is not settled yet: the same vendor conf looked blue
+  under the colder December light — a 2026-12-08 measurement, taken before
+  the driver fixes in OpenIPC/firmware#3242, i.e. on the picture as it was
+  before them — so it needs re-measuring (and possibly retuning) on the
+  current picture when the lighting changes.
 - **Updates** stay on this profile — `customizer.sh` sets `upgrade` to
   `ak3918av100_lite_oqo-icf001-nor.tgz`; `sysupgrade` resolves the published
   `-nor-split.tgz` beside it.
@@ -117,11 +122,12 @@ at the default volume and gain (confirmed by ear).
 - LED state script: `S99oqo-leds` is syntax- and logic-tested against a mock
   sysfs/ip only; the real `/sys/class/leds/{red,blue}` path needs the next
   image build (the current test image kernel has no leds-gpio).
-- Night-mode migration: `S31oqo-nightmode` is mock-tested (46 assertions:
-  upgraded/fresh/operator-preserved/failed-write-before-and-on-the-switch/
-  read-only-marker paths; the switch is written last, so an interrupted
-  migration replays whole instead of half-applying); the real path — an
-  upgrade that keeps the overlay, then one boot — has not been run on the
-  camera yet.
+- Night-mode migration: `S31oqo-nightmode` is mock-tested (69 assertions:
+  upgraded/fresh/false-preserved/operator-preserved/per-key-fill/failure-
+  on-first-middle-and-last-write/read-only-marker/missing-cli paths; each
+  bundle key is written only while its own read is empty and the switch
+  goes last, so an interrupted boot fills in the rest instead of
+  half-applying); the real path — an upgrade that keeps the overlay, then
+  one boot — has not been run on the camera yet.
 
 [logo]: https://raw.githubusercontent.com/OpenIPC/.github/refs/heads/main/assets/openipc-logo-black.svg
