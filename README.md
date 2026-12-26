@@ -70,6 +70,7 @@ LSC 3215672              T23N         SC2331    ATBM6012B_USB    NOR_8M    **INI
 MBK-IP4510A              RV1109       IMX335    -                eMMC      testing: stock-web-UI FLS upgrade-ok,video-ok; ircut-ok; irled-ok; audio-ok; sd-ok; zoom-no, af-no
 Meari Speed 6S           SSC333       JXF37     RTL8188FU_USB    NOR_16M   video-yes, wifi-yes, motors-no
 Mercury MS200C           SSC325       GC2053    RTL8188FU_USB    NOR_16M   done
+Mercury MIPC251-4 V2.0   SSC325       SC2231    -                NOR_8M    testing, video-ok, pan/tilt-ok, day/night-ok, audio-ok, sdcard-ok (OpenIPC/sensors#18)
 Misecu XM-63-AI-50W      XM550        SC5332    ATBM603X_USB     NOR_8M    testing, video-ok, wifi-ok (several-day owner test), ircut-ok, irled-ok, day/night-ok (exposure), speaker-ok, mic-ok
 Movols MO-805P           T40N         GC4653    -                NOR_8M    in progress, if NAND replaced to NOR
 Movols MO-805P           T40N         GC4653    -                NAND      in progress
