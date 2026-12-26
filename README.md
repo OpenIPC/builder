@@ -88,6 +88,7 @@ Smartwares CIP-37210     HI3518EV200  OV9732    RTL8188FU_USB    NOR_16M   done
 Smartwares CIP-37210AT   T21N         JXF37     RTL8188FU_USB    NOR_16M   done
 Smitch 360 PTZ           HI3518EV300  JXF23     RTL8188FU_USB    NOR_16M   video-yes, wifi-yes, motors-no
 SpezVision SVI-252B K202 HI3516CV200  IMX323    -                NOR_8M    done
+Switcam HS300L           SSC337DE     SC2336    RTL8188FU_USB    NOR_16M   testing, video-ok, wifi-ok, ircut-ok, irled-ok, audio-ok, mic-ok
 Switcam HS303 v1         HI3518EV200  JXF22     RTL8188FU_USB    NOR_16M   done
 Switcam HS303 v2         HI3518EV200  OV9732    RTL8188EU_USB    NOR_16M   done
 Tiandy TC-C321N          GK7205V200   OS02G10   -                NOR_8M    done
