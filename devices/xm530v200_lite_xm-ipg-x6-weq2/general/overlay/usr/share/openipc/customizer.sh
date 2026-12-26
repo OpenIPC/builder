@@ -18,8 +18,8 @@ fw_setenv sdio_pdn 86
 #
 # Set custom majestic settings
 #
-cli -s .nightMode.irCutPin1 78
-cli -s .nightMode.irCutPin2 76
+cli -s .nightMode.irCutPin1 76
+cli -s .nightMode.irCutPin2 78
 cli -s .nightMode.backlightPin 9
 cli -s .nightMode.whiteLightPin 8
 cli -s .nightMode.switchBy exposure
