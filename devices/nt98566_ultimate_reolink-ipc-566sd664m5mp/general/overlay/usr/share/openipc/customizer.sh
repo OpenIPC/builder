@@ -73,6 +73,8 @@ cli -s .video1.size 640x480
 
 cli -s .audio.enabled true
 cli -s .audio.srate 16000
+# The microphone is wired to the codec's left input.
+cli -s .audio.inputChannel left
 cli -s .audio.outputEnabled true
 cli -s .audio.speakerPin 234
 cli -s .rtsp.backchannel true
