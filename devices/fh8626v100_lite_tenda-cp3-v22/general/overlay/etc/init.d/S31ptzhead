@@ -1,0 +1,27 @@
+#!/bin/sh
+#
+# The pan/tilt head, for majestic's gpiostep actuator. Every boot, before
+# majestic starts, a key that is not set yet gets this board's value; one the
+# owner has set is left alone.
+
+fill() {
+	[ -n "$(cli -g .ptz.$1 2>/dev/null)" ] || cli -s .ptz.$1 "$2"
+}
+
+case "$1" in
+	start)
+		# Measured on the camera with the 4.19 kernel (OpenIPC/linux#366), in
+		# the same four-phase cycles as gpiostep's steps: 520 from stop to stop
+		# across, 230 up and down. Rising positions turn right and up.
+		fill headPanTravel 516
+		fill headTiltTravel 226
+		fill headPanLeft false
+		fill headTiltUp true
+		# 8 ms a phase to move and 4.8 ms to find the stops, as there
+		fill headPanSpeed 31
+		fill headTiltSpeed 31
+		fill headPanCalibrateSpeed 52
+		fill headTiltCalibrateSpeed 52
+		fill headCalibrate true
+		;;
+esac
