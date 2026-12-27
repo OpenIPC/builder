@@ -1,0 +1,17 @@
+#!/bin/sh
+
+# RTL8188FU (0bda:f179) on the internal USB port, driven by the kernel's own
+# rtl8xxxu. The USB host is a module, and nothing has loaded it this early.
+if [ "$1" = "rtl8188fu-fh8626v100-tenda" ]; then
+	modprobe dwc2
+	modprobe rtl8xxxu
+	i=0
+	while [ ! -e /sys/class/net/wlan0 ] && [ $i -lt 15 ]; do
+		sleep 1
+		i=$((i + 1))
+	done
+	[ -e /sys/class/net/wlan0 ]
+	exit $?
+fi
+
+exit 1

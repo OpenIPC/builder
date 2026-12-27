@@ -1,0 +1,24 @@
+# Wi-Fi firmware of other Realtek chips
+/lib/firmware/rtlwifi/rtl8188efw.bin
+/lib/firmware/rtlwifi/rtl8188eufw.bin
+/lib/firmware/rtlwifi/rtl8192cfw.bin
+/lib/firmware/rtlwifi/rtl8192cfwU.bin
+/lib/firmware/rtlwifi/rtl8192cfwU_B.bin
+/lib/firmware/rtlwifi/rtl8192cufw.bin
+/lib/firmware/rtlwifi/rtl8192cufw_A.bin
+/lib/firmware/rtlwifi/rtl8192cufw_B.bin
+/lib/firmware/rtlwifi/rtl8192cufw_TMSC.bin
+/lib/firmware/rtlwifi/rtl8192defw.bin
+/lib/firmware/rtlwifi/rtl8192eu_ap_wowlan.bin
+/lib/firmware/rtlwifi/rtl8192eu_nic.bin
+/lib/firmware/rtlwifi/rtl8192eu_wowlan.bin
+/lib/firmware/rtlwifi/rtl8192sefw.bin
+# Sensors other than this board's GC2083
+/etc/sensors/gc1054_mipi_attr.hex
+/etc/sensors/gc2053_mipi_attr.hex
+/usr/lib/sensors/libgc1054_mipi.so
+/usr/lib/sensors/libgc2053_mipi.so
+/etc/sensors/sc1345_mipi_attr.hex
+/usr/lib/sensors/libsc1345_mipi.so
+/etc/sensors/sc2336_mipi_attr.hex
+/usr/lib/sensors/libsc2336_mipi.so
