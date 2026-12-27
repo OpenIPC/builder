@@ -28,8 +28,8 @@ cli -s .nightMode.whiteLightPin 8
 cli -s .nightMode.switchBy exposure
 cli -s .audio.speakerPin 75
 cli -s .audio.outputEnabled true
-cli -s .image.mirror true
-cli -s .image.flip true
+cli -s .image.mirror false
+cli -s .image.flip false
 cli -s .image.rotate 0
 cli -s .ptz.enabled true
 cli -s .ptz.actuator gpiostep
