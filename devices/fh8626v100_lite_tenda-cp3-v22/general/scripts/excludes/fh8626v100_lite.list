@@ -18,3 +18,7 @@
 /etc/sensors/gc2053_mipi_attr.hex
 /usr/lib/sensors/libgc1054_mipi.so
 /usr/lib/sensors/libgc2053_mipi.so
+/etc/sensors/sc1345_mipi_attr.hex
+/usr/lib/sensors/libsc1345_mipi.so
+/etc/sensors/sc2336_mipi_attr.hex
+/usr/lib/sensors/libsc2336_mipi.so
