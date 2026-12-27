@@ -9,7 +9,7 @@ fw_setenv wlandev atbm603x-generic-usb
 cli -s .nightMode.irCutPin1 225
 cli -s .nightMode.backlightPin 232
 cli -s .nightMode.whiteLightPin 233
-cli -s .nightMode.switchBy exposure
+cli -s .nightMode.lightMonitor true
 cli -s .nightMode.colorNight true
 cli -s .nightMode.whiteLight motion
 cli -s .motionDetect.enabled true
