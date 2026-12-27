@@ -59,10 +59,6 @@ cli -s .video1.size 640x360
 cli -s .video1.bitrate 512
 cli -s .video1.codec h264
 #
-# ONVIF name plates: what discovery and NVR clients show.
-#
-cli -s .onvif.model "Reolink E1 Pro"
-#
 # Orientation: the sensor reads the room upside down in the stock housing,
 # mirror plus flip (a 180 degree rotation) makes the image upright.
 #
