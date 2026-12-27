@@ -1,0 +1,3 @@
+# The in-RAM circular log buffer read by logread and the WebUI.
+# 1 MiB is affordable on this 512 MiB board and keeps a longer backlog.
+SYSLOG_SIZE=1024
