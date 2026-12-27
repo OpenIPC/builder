@@ -48,16 +48,21 @@ cli -s .ptz.lensFocusBacklash 17
 cli -s .ptz.lensSweepLag 205
 
 # Head: MS32006 on I2C 2, with no limit switches. It calibrates against its
-# stops at start, and again after 58800 steps on an axis (Reolink's threshold),
-# since the count drifts with missed steps.
+# stops at start.
 cli -s .ptz.headPanTravel 7360
 cli -s .ptz.headTiltTravel 1240
 cli -s .ptz.headCalibrate true
-cli -s .ptz.headRecalibrateSteps 58800
-# The seek into the stops runs faster than a move and 100 steps past the travel,
-# to spend less time against them.
-cli -s .ptz.headPanCalibrateSpeed 1200
-cli -s .ptz.headTiltCalibrateSpeed 1200
+# Rates measured on this head: no steps lost at 1600 behind a ramp from 600 over
+# 300 steps. It loses steps at 2400.
+cli -s .ptz.headPanSpeed 1600
+cli -s .ptz.headTiltSpeed 1600
+cli -s .ptz.headPanStartSpeed 600
+cli -s .ptz.headTiltStartSpeed 600
+cli -s .ptz.headRampSteps 300
+cli -s .ptz.headPanCalibrateSpeed 1600
+cli -s .ptz.headTiltCalibrateSpeed 1600
+# The seek into the stops goes only 100 steps past the travel, to spend less
+# time against them.
 cli -s .ptz.headCalibrateOver 100
 
 # The sensor's 2592x1944 frame, cropped to 4:3 at 2560x1920
