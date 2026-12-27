@@ -81,10 +81,15 @@ lamp, microphone and speaker.
   this draft's `/etc/modules` mapping, and the stock app's own
   direction-override flags (`/tmp/S_MOTOR_UPDOWN_F`/`LEFTRIGHT_F`) hint
   the directions may need majestic's headPanLeft/headTiltUp keys — and
-  every travel/speed number in `S31ptzhead`, which are juan's values as a
-  starting point, commented as such in the script. One `gpiostep-ctl`
-  command per motor settles the axes, directions and coil order on
-  hardware.
+  the pan speed in `S31ptzhead`, which is juan's rate as a starting
+  point, commented as such in the script. The head ships uncalibrated:
+  no travel keys (at the schema default 0 the travel is "not known" — no
+  soft limits, no position, no calibration) and `headCalibrate false`,
+  so a boot never drives an unmeasured axis into its stops. One
+  `gpiostep-ctl` command per motor settles the axes, directions and coil
+  order on hardware; then count both travels, set
+  `headPanTravel`/`headTiltTravel` in `S31ptzhead`, and only then turn
+  calibration on.
 - **Night mode** — the IR-cut solenoid is on GPIO 65/66. The one config
   the stock app reads is its own copy `/usr/bin/ps_ir.conf` (`ircut_a=66`,
   `ircut_b=65`, day levels 1/0; the `/etc/ps_ir_*.conf` files serve other
@@ -127,7 +132,8 @@ lamp, microphone and speaker.
   speaker was checked; the active-low sense comes from the driver's DTB
   flag, not from a meter.
 - **Status LEDs** — green GPIO 26 and red GPIO 58, both active low (red
-  default-on in the stock DTB), planned as gpio-leds in the board DTS.
+  default-on in the stock DTB), gpio-leds in the board's draft DTS (not
+  yet in the linux tree).
   This draft ships no LED state script (the oQo one is board-specific and
   hardware-verified; copying it unverified would pretend more than it
   is). The kernel fragment already enables leds-gpio so the leds appear
@@ -203,7 +209,9 @@ No P52 has booted any of it.
 - The doorbell button (GPIO 56): if a use under OpenIPC is wanted, a
   gpio-keys node in the board DTS — future task, not part of this
   profile.
-- `S31ptzhead` travels and speeds, `image.mirror/flip`, and
+- `S31ptzhead`: the pan/tilt travels are absent until measured, and
+  calibration stays off until then (the mapping may be the reverse — see
+  Pan/tilt above); the pan speed is inherited. `image.mirror/flip` and
   `autoNightGain` are placeholders — measure and set.
 - fw_env on the stock layout: ENV/ENVBK live at 0x37000/0x38000 (unlike
   oQo's 0x3c000); the uboot-tools env-autosearch patch should find them,

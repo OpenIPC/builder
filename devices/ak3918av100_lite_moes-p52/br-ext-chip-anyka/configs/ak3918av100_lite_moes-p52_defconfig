@@ -57,8 +57,9 @@ BR2_OPENIPC_FLASH_SIZE="8"
 # Packages
 # Video, audio, SD, USB host and Ethernet: the vendor's prebuilt modules
 # (see the package's .mk). Carries this camera's sensor_sc3336.ko; the
-# userspace libraries majestic drives the modules with install beside
-# majestic from the same package.
+# vendor userspace libraries majestic drives the modules with (the
+# libplat_*/libmpi_venc set) install beside majestic from the same
+# package, when BR2_PACKAGE_MAJESTIC is on.
 BR2_PACKAGE_ANYKA_OSDRV_AK3918AV100=y
 # No anyka-opensdk-ak3918av100 here: it only builds open_sensor_sc5336 and
 # open_sensor_mis4001, and this camera's SC3336 runs on the osdrv package's
@@ -90,9 +91,10 @@ BR2_PACKAGE_OPENIPC_FAILSAFE=y
 # A camera installed on Wi-Fi only is onboarded over the upstream setup AP.
 BR2_PACKAGE_OPENIPC_WIFI_AP=y
 BR2_PACKAGE_OPUS_OPENIPC=y
-# No RESET_BUTTON yet: the stock dump does not pin the reset button down
-# (GPIO 56 and 98 are edge-both inputs with unclear roles). Set gpio.conf's
-# button= and this package together, once the pin is measured on hardware.
+# No RESET_BUTTON: this board has no factory-reset button -- the stock
+# "reset" is a cloud command. The one active button input, GPIO 56, is the
+# Tuya doorbell (the stock app polls it), and GPIO 98 is dead code in the
+# stock build; gpio.conf carries button=-1 accordingly.
 BR2_PACKAGE_VTUND_OPENIPC=y
 BR2_PACKAGE_YAML_CLI=y
 BR2_ROOTFS_POST_IMAGE_SCRIPT="$(BR2_EXTERNAL_GENERAL_PATH)/scripts/post-image-split.sh"
