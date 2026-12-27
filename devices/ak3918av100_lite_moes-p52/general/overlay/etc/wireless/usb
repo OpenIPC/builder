@@ -1,0 +1,26 @@
+#!/bin/sh
+
+# Moes P52: an AltoBeam ATBM6012B on USB (007a:888b, the one USB ID the stock
+# module claims), as the stock firmware drives it with its
+# atbm603x_comb_wifi_usb.ko. The stock loader passes wifi_bt_comb=1 for the
+# Tuya BLE side; the parameter only picks which built-in firmware image the
+# module loads (Wi-Fi+BLE comb at 1, Wi-Fi-only at 0, the driver default) --
+# no BLE daemon ships here, so this arm loads the module without it, like
+# every upstream arm. No power pad for the radio exists: the stock scripts
+# and DTB touch no GPIO around it (always powered from the bus), and so does
+# this arm.
+if [ "$1" = "atbm603x-ak3918av100-moes-p52" ]; then
+	# The load's own result: S40network falls back to the wired port only
+	# when this fails -- and this board has no wired port.
+	modprobe atbm603x_comb_wifi_usb || exit 1
+	# wlan0 appears once the dongle has enumerated and taken its firmware.
+	i=0
+	while [ ! -e /sys/class/net/wlan0 ] && [ $i -lt 15 ]; do
+		sleep 1
+		i=$((i + 1))
+	done
+	[ -e /sys/class/net/wlan0 ]
+	exit $?
+fi
+
+exit 1

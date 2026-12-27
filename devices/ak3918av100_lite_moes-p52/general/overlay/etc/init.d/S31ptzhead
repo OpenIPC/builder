@@ -1,0 +1,34 @@
+#!/bin/sh
+#
+# Moes P52 pan/tilt head, for majestic-af's gpiostep actuator: the ptz.head*
+# keys of majestic.yaml. Every boot, before majestic starts, a key the file
+# does not hold yet is set to this board's value. A key already set, by this
+# script or by the camera's owner, is left alone.
+
+fill() {
+	[ -n "$(cli -g .ptz.$1 2>/dev/null)" ] || cli -s .ptz.$1 "$2"
+}
+
+case "$1" in
+	start)
+		# The coils are on GPIO (gpiostep pan_gpios=7,6,4,8
+		# tilt_gpios=10,9,5,11, see /etc/modules) -- the stock device tree's
+		# motor0 and motor1 pwm-pins, order and pan/tilt assignment unverified.
+		# TODO(hardware): no head travel has been measured on a P52. The
+		# values below are the Juan 5523-W6-Q's (the merged OpenIPC profile
+		# closest to this board: the same steppers, the same SoC family), a
+		# place to start from, not a measurement: recalibrate on the camera
+		# and set the head's own travel by hand if these run it into a stop.
+		fill headPanTravel 1020
+		fill headTiltTravel 160
+		# Pan at 125 steps/s (1 ms a micro-step), as on juan and appix; tilt
+		# keeps the head's own rate.
+		fill headPanSpeed 125
+		# Find both stops once per boot, then centre the head.
+		fill headCalibrate true
+		# Direction keys (headPanLeft/headTiltUp) stay unset until the head's
+		# actual directions are seen on hardware; with the keys missing the
+		# WebUI's arrows may move the head the wrong way -- fix by setting
+		# them here or by hand, not by rewiring.
+		;;
+esac
