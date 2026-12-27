@@ -25,7 +25,7 @@ cli -s .isp.sensorConfig /etc/sensors/gc5603.yaml
 cli -s .video0.codec h264
 cli -s .video0.size 2880x1616
 cli -s .video0.fps 30
-cli -s .video0.bitrate 4096
+cli -s .video0.bitrate 6144
 #
 # PTZ and IR-cut: the MS32006 stepper on I2C3 drives both (majestic-af)
 #
