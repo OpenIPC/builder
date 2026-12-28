@@ -12,6 +12,9 @@
 #
 # Set custom upgrade url
 #
+# The plain -nor.tgz name must stay: CI renames the compound-device artifact
+# to exactly <device>-nor.tgz, and sysupgrade's nor_split_url() rewrites this
+# to the -nor-split.tgz (split-firmware) variant with a fallback to this URL.
 fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/ak3918av100_lite_moes-p52-nor.tgz'
 #
 #
@@ -83,17 +86,21 @@ cli -s .image.rotate 0
 #
 # The microphone and speaker run through the SoC codec (ak_pcm), as in the
 # stock firmware's G711 setup; RTSP carries Opus at 48 kHz here. The speaker
-# amplifier's enable is GPIO 69, active low -- the stock DTB's adc_dac
-# speak-gpios, which the stock ak_pcm driver drives when its DA path starts
-# and the app drives again from userspace (gpio_set(69)); speakerPinInvert
-# is that active-low enable. TODO(hardware): confirm by ear -- a tone to
-# /play_audio, the way the oQo speaker was checked.
+# amplifier's enable is GPIO 69, active high: the stock DTB declares
+# speak-gpios = <... 69 1> / speak-gpios-en = <1>, but ak_pcm's probe calls
+# of_get_named_gpio_flags(..., NULL) -- the DTB flag cell is ignored -- and
+# stock apps_main drives the enable with gpio_set(69, 1) to turn the
+# amplifier on and gpio_set(69, 0) to turn it off (sysfs value = physical
+# level, so enable = HIGH). majestic's speakerPinInvert defaults to false =
+# non-inverted = active high, so it is only set here to be explicit.
+# TODO(hardware): confirm by ear -- a tone to /play_audio, the way the oQo
+# speaker was checked.
 cli -s .audio.enabled true
 cli -s .audio.srate 48000
 cli -s .audio.codec opus
 cli -s .audio.outputEnabled true
 cli -s .audio.speakerPin 69
-cli -s .audio.speakerPinInvert true
+cli -s .audio.speakerPinInvert false
 #
 #
 # Set pan/tilt

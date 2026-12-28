@@ -123,14 +123,17 @@ lamp, microphone and speaker.
   libraries majestic needs come from the osdrv package itself).
 - **Audio** — microphone and speaker through the SoC codec (ak_pcm), as
   in the stock G711 setup; the profile sets Opus 48 kHz for RTSP. The
-  speaker amplifier's enable is **GPIO 69, active low** — the stock DTB's
-  `adc_dac speak-gpios`, which the stock `ak_pcm` driver drives when its
-  DA path starts and the app drives again around playback
-  (`gpio_set(69)` from its play/stop paths); the profile sets
-  `audio.speakerPin 69` and `audio.speakerPinInvert true` for it. TODO on
-  hardware: confirm by ear — a tone to `/play_audio`, the way the oQo
-  speaker was checked; the active-low sense comes from the driver's DTB
-  flag, not from a meter.
+  speaker amplifier's enable is **GPIO 69, active high** — stock apps_main
+  turns the amplifier on with `gpio_set(69, 1)` and off with `gpio_set(69, 0)`
+  (sysfs value = physical level), and ak_pcm's probe reads the u32
+  `speak-gpios-en` (default 1) while ignoring the DTB flags cell
+  (`of_get_named_gpio_flags(..., NULL)`), so the stock DTB's
+  `speak-gpios = <... 69 1>` flag does not make it active low. The profile
+  sets `audio.speakerPin 69` and `audio.speakerPinInvert false` — the
+  explicit non-inverted (active-high) majestic default. TODO on hardware:
+  confirm by ear — a tone to `/play_audio`, the way the oQo speaker was
+  checked; the active-high sense comes from the stock userspace calls, not
+  from a meter.
 - **Status LEDs** — green GPIO 26 and red GPIO 58, both active low (red
   default-on in the stock DTB), gpio-leds in the board's draft DTS (not
   yet in the linux tree).
@@ -151,7 +154,25 @@ lamp, microphone and speaker.
 - **Hostname** — not pinned: `customizer.sh` sets `sensor=sc3336`, so
   `S31hostname` names the camera `ak3918av100-sc3336`.
 - **Updates** stay on this profile — `customizer.sh` sets `upgrade` to
-  `ak3918av100_lite_moes-p52-nor.tgz`.
+  `ak3918av100_lite_moes-p52-nor.tgz` (the plain `-nor.tgz` name is what CI
+  renames the artifact to; sysupgrade's `nor_split_url()` rewrites it to the
+  split-firmware variant with a fallback to the plain URL).
+
+#### Installing OpenIPC from microSD (`installer/test_shell/install.sh`)
+
+The profile ships `installer/test_shell/install.sh`, the SD-card installer
+for this camera: the stock firmware executes everything under
+`/tmp/sdcard/test_shell/` as root ~5 s into APP-mode boot, and the script
+uses that to back up the stock flash and install OpenIPC in one boot —
+no UART or SPI programmer needed. The wiki install guide references this
+script; the user copies it to the card root as `test_shell/install.sh`
+next to the release's `firmware.bin.ak3918av100` (+ `.md5sum`) and
+`u-boot-ak3918av100-nor.bin`. It is **not** installed into the image:
+`installer/` sits outside `general/overlay/`, so nothing lands in the
+rootfs. The script derives its flash plan from the actual firmware file
+size (any builder release that fits 7168 KiB), backs up the full stock
+8 MiB (`stock-8M.bin` + per-partition images + MANIFEST) before touching
+anything, and keeps the `upgrade` env URL above for later sysupdates.
 
 #### Sources
 
