@@ -39,6 +39,8 @@ cli -s .nightMode.maxThreshold 150
 # majestic takes the JPEG size from this key: without it /image.jpg and /mjpeg
 # fail on this SoC with "bs_width 0 over 64" (OpenIPC/majestic#189).
 cli -s .video0.size 1280x720
+# The sensor is mounted so that the picture comes out mirrored.
+cli -s .image.mirror true
 #
 #
 # Set motors
@@ -46,7 +48,8 @@ cli -s .video0.size 1280x720
 fw_setenv ptz_control gpio
 fw_setenv ptz_gpio '28 29 30 31 52 53 54 57'
 fw_setenv ptz_caps 'pan tilt'
-fw_setenv ptz_invert 'pan tilt'
+# Right for the picture as set above: the WebUI turns the arrows with it.
+fw_setenv ptz_invert tilt
 # The WebUI's five steps at 10 ms barely turn this head: eight times as far,
 # at 1 ms.
 fw_setenv ptz_step 8

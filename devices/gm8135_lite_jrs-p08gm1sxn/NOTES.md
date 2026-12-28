@@ -52,8 +52,8 @@ setenv cmd1 mem=64M gmmem=30M console=ttyS0,115200 user_debug=31 init=/init
 
 #### What does not work
 
-- **The picture is mirrored.** majestic's `image.mirror` does nothing on this SoC, and the sensor's own mirror gives a purple line and noise. The capture unit can flip it: `pif_set_cap_flip(0, 2)` of `libgm.so`, called after `gm_apply()`, gives a clean picture on this camera. That call belongs in majestic.
-- **Audio.** The microphone and the speaker work through gmlib, but majestic does not use them on this SoC (OpenIPC/firmware#3348).
+- **The picture is mirrored** as the sensor is mounted, and the sensor's own mirror gives a purple line and noise. `image.mirror` turns it (OpenIPC/majestic#498).
+- **Audio.** The microphone is very quiet at the driver's 15 dB; `S97micgain` sets 30 dB.
 - **Automatic day/night** is off, see `customizer.sh`.
 
 

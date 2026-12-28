@@ -1,0 +1,4 @@
+#!/bin/sh
+# Run by the centre button of the WebUI pad: the head has no end switches, so it
+# is centred the same way as at boot.
+exec /etc/init.d/S97ptzhead start
