@@ -1,0 +1,3 @@
+# Wi-Fi is the ATBM603x on USB; nothing on this board loads these.
+/lib/modules/4.4.302/kernel/drivers/staging/rtl8188eu/r8188eu.ko
+/lib/modules/4.4.302/kernel/drivers/net/wireless/mediatek/mt7601u/mt7601u.ko
