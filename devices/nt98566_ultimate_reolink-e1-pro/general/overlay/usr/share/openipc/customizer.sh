@@ -25,7 +25,7 @@ cli -s .isp.sensorConfig /etc/sensors/gc5603.yaml
 cli -s .video0.codec h264
 cli -s .video0.size 2880x1616
 cli -s .video0.fps 30
-cli -s .video0.bitrate 4096
+cli -s .video0.bitrate 6144
 #
 # PTZ and IR-cut: the MS32006 stepper on I2C3 drives both (majestic-af)
 #
@@ -45,4 +45,23 @@ cli -s .nightMode.lightMonitor true
 #
 cli -s .nightMode.irLightPwmChannel pwm6@gpio38
 cli -s .nightMode.backlightPwmFreq 20000
+#
+# Audio: the E1 Pro has a built-in microphone (nvt_audio_module0).
+# alaw (G.711 a-law, 8 kHz) — the codec every ONVIF client accepts.
+#
+cli -s .audio.enabled true
+cli -s .audio.codec alaw
+#
+# Substream: 640x360 H.264 for ONVIF profile 2 and recorder thumbnails.
+#
+cli -s .video1.enabled true
+cli -s .video1.size 640x360
+cli -s .video1.bitrate 512
+cli -s .video1.codec h264
+#
+# Orientation: the sensor reads the room upside down in the stock housing,
+# mirror plus flip (a 180 degree rotation) makes the image upright.
+#
+cli -s .image.mirror true
+cli -s .image.flip true
 exit 0
