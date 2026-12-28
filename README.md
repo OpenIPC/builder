@@ -163,7 +163,7 @@ XM X4-WEQ                XM530V200    ?         SSV6158M_SDIO    NOR_8M    new, 
 XM X2S-WR-BL             XM530V200    ?         SSV6158M_SDIO    NOR_8M    wifi+sd-yes (clock phase 0), pan/tilt-yes (gpiostep), SC2336 (autodetected), 64 MB RAM
 XM X6C-WEQ               XM530V200    2xSC2336P ATBM6012B_USB    NOR_8M    new, untested on hardware
 XM X6-WEQ                XM530V200    ?         SSV6020_SDIO     NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
-XM IPG-X6-WEQ2           XM530V200    MIS2009x3 SSV6020_SDIO     NOR_8M    testing, video-ok (fixed lens and one of the two moving ones at a time), wifi scan-ok (clock phase 0)
+XM IPG-X6-WEQ2           XM530V200    MIS2009x3 SSV6020_SDIO     NOR_8M    testing, video-ok (fixed lens and one of the two moving ones at a time), wifi scan-ok (clock phase 0), ir+audio+sd-ok, pan/tilt-ok (gpiostep, calibrated)
 XM X3-WQ-B               XM533        ?         SSV6020_SDIO     NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware, pan/tilt via open_motor
 XM X6E-WEQ               XM535D1      ?         ATBM6012B_USB    NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
 XM 85X40                 XM530V200    ?         -                NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware; 64 MB RAM: no video expected until OpenIPC/firmware#3226 (unmerged) lands
