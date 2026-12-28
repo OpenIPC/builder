@@ -37,12 +37,11 @@ fw_setenv ptz_caps 'pan tilt'
 #
 # Night mode, confirmed on this board with the Day / Night pin map: the IR-cut
 # filter is a single pad (DSI 1, LOW at night), the IR lamp DSI 8 and the white
-# lamp DSI 9 (both lit HIGH). The photocell is not a GPIO: DSI 7 (231), which
-# read HIGH "in the dark", is the Wi-Fi module's power switch (stock
-# LIBXMDVR.json WlanParams PowerGpio [7, 7], on when low), and majestic holding
-# it as an input left the ATBM6062 unpowered. Stock reads the light level as
-# IRStatusGpio [6, 0] = A_GPIO0, the ADC's first input; not configured here
-# until that reading is verified.
+# lamp DSI 9 (both lit HIGH). No photocell is fitted: A_GPIO0, stock's
+# IRStatusGpio [6, 0], is an empty pad, and stock switches on exposure instead.
+# DSI 7 (231) is not a light sensor but the Wi-Fi module's power switch (stock
+# LIBXMDVR.json WlanParams PowerGpio [7, 7], on when low; see muxes.sh), and
+# majestic holding it as an input left the ATBM6062 unpowered.
 #
 cli -s .nightMode.irCutPin1 225
 cli -s .nightMode.irCutSingleInvert true
