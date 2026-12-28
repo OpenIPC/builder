@@ -1,0 +1,8 @@
+#
+# BR2_OPENIPC_SNS_MODEL="imx415" already leaves out every other sensor's
+# module and tuning file.
+#
+# Wired only. Without this the settings partition is 5 erase blocks, the
+# least jffs2 mounts.
+#
+/lib/modules/4.9.84/kernel/net/wireless/cfg80211.ko

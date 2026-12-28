@@ -20,6 +20,7 @@ anbiux A8B-3MP           XM530AI      SC3335    ATBM603X_USB     NOR_8M    in pr
 Anjoy MC-D80             SSC359G      GC5623x2  -                NOR_16M   testing, video-ok (stacked or panorama), day/night and lamp untested (OpenIPC/majestic#494)
 Anjoy MC-L12D2           SSC377D      IMX335    -                NOR_16M   testing, video-ok, zoom/focus-ok (pelco-xm ttyS2), af-pending (OpenIPC/majestic#373)
 Anjoy MC-L18             SSC30KQ      GC5603    -                NOR_16M   video-ok, no ir-cut or lamp (starlight, fixed lens) (OpenIPC/firmware#3210)
+Anjoy MC800S             SSC338Q      IMX415    -                NOR_16M   testing, video-ok, pan/tilt-ok, zoom/focus/af-ok (anjoy ttyS2), day/night untested (OpenIPC/firmware#2982)
 Anxinshi ASRIH698T       HI3516DV100  IMX291    -                NOR_8M    video-ok, pan/tilt-ok (pelco-d UART1), zoom/focus-no
 Aoni EP01J05             T31L         ?         RTL8188FU_USB    NOR_16M   new
 APPIX SC03-W             AK3918EV300L SC1346x2  ATBM603X_USB     NOR_8M    testing, video-ok (lower lens; upper not streamed), pan/tilt-ok (gpiostep), day/night-ok, ir-ok, wifi-ok (OpenIPC/majestic#380)
