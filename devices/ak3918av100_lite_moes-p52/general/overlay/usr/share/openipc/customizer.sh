@@ -105,11 +105,21 @@ cli -s .audio.speakerPinInvert false
 #
 # Set pan/tilt
 #
-# Pan/tilt through majestic-af's gpiostep actuator (/ptz, ONVIF, WebUI); the
-# head's travel and speed are described by /etc/init.d/S31ptzhead.
-cli -s .ptz.enabled true
+# The head is wired for majestic-af's gpiostep actuator (/ptz, ONVIF, WebUI;
+# the head's travel and speed are described by /etc/init.d/S31ptzhead), but
+# the axis mapping, the coil order, the directions and the travel have never
+# been seen on a P52 -- manual control before that is settled can drive a
+# possibly wrong motor into an unknown stop. So the controls stay disabled
+# until hardware verification: ptz.enabled false here and no ptz_control /
+# ptz_caps in the env, so the WebUI and ONVIF advertise no pan/tilt pad;
+# calibration stays off too (headCalibrate false in S31ptzhead). To enable
+# after verification: settle the axes, the coil order and the directions
+# with gpiostep-ctl, count both travels into headPanTravel/headTiltTravel
+# in S31ptzhead, then set ptz.enabled true and ptz_control gpiostep /
+# ptz_caps 'pan tilt' here (as the juan 5523-W6-Q and appix SC03-W do).
+cli -s .ptz.enabled false
 cli -s .ptz.actuator gpiostep
-fw_setenv ptz_control gpiostep
-fw_setenv ptz_caps 'pan tilt'
+#fw_setenv ptz_control gpiostep
+#fw_setenv ptz_caps 'pan tilt'
 
 exit 0

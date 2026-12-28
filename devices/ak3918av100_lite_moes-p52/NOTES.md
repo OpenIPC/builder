@@ -82,14 +82,20 @@ lamp, microphone and speaker.
   direction-override flags (`/tmp/S_MOTOR_UPDOWN_F`/`LEFTRIGHT_F`) hint
   the directions may need majestic's headPanLeft/headTiltUp keys — and
   the pan speed in `S31ptzhead`, which is juan's rate as a starting
-  point, commented as such in the script. The head ships uncalibrated:
-  no travel keys (at the schema default 0 the travel is "not known" — no
-  soft limits, no position, no calibration) and `headCalibrate false`,
-  so a boot never drives an unmeasured axis into its stops. One
+  point, commented as such in the script. The head ships with the PTZ
+  controls disabled and uncalibrated: `ptz.enabled false` in
+  `customizer.sh` and no `ptz_control`/`ptz_caps` in the env, so the WebUI
+  and ONVIF advertise no pan/tilt pad; no travel keys (at the schema
+  default 0 the travel is "not known" — no soft limits, no position, no
+  calibration) and `headCalibrate false`. With the mapping and the travel
+  unmeasured, manual control could drive a possibly wrong motor into an
+  unknown stop, so nothing — a boot, a stray WebUI/ONVIF/`cli` call —
+  drives an axis before that is settled. One
   `gpiostep-ctl` command per motor settles the axes, directions and coil
   order on hardware; then count both travels, set
   `headPanTravel`/`headTiltTravel` in `S31ptzhead`, and only then turn
-  calibration on.
+  the controls on (`ptz.enabled true`, `ptz_control`/`ptz_caps`, the juan
+  5523-W6-Q / appix SC03-W lines) and calibration with them.
 - **Night mode** — the IR-cut solenoid is on GPIO 65/66. The one config
   the stock app reads is its own copy `/usr/bin/ps_ir.conf` (`ircut_a=66`,
   `ircut_b=65`, day levels 1/0; the `/etc/ps_ir_*.conf` files serve other
@@ -216,8 +222,10 @@ No P52 has booted any of it.
   profile.
 - `S31ptzhead`: the pan/tilt travels are absent until measured, and
   calibration stays off until then (the mapping may be the reverse — see
-  Pan/tilt above); the pan speed is inherited. `image.mirror/flip` and
-  `autoNightGain` are placeholders — measure and set.
+  Pan/tilt above); the PTZ controls stay disabled until then too
+  (`ptz.enabled false`, no `ptz_control`/`ptz_caps` — see Pan/tilt for
+  the enabling steps); the pan speed is inherited. `image.mirror/flip`
+  and `autoNightGain` are placeholders — measure and set.
 - fw_env on the stock layout: ENV/ENVBK live at 0x37000/0x38000 (unlike
   oQo's 0x3c000); the uboot-tools env-autosearch patch should find them,
   check `fw_printenv` at the first boot.
