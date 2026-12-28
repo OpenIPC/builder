@@ -5,6 +5,9 @@
 fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/nt98566_ultimate_reolink-ipc-566sd664m5mp-nand.tgz'
 fw_setenv sensor os05a10
 fw_setenv wlandev rtl88x2cu-nt98566-reolink-ipc-566sd664m5mp
+# The head's I2C, its step clock and the lens's SPI are routed by the kernel's
+# reolink-ipc-566sd664m5mp overlay.
+fw_setenv dtoverlay reolink-ipc-566sd664m5mp
 
 # The lens drives zoom and focus; the MS32006 head beside it pans, tilts and
 # moves the IR-cut filter. The WebUI finds the PTZ backend through ptz_control.
@@ -14,8 +17,7 @@ cli -s .ptz.enabled true
 cli -s .ptz.actuator ms41908
 cli -s .ptz.head ms32006
 
-# Lens: AN41908 on SPI 1 (registered by the reolink-ipc-566sd664m5mp-board
-# module), move strobe VD_FZ on GPIO 227, no done signal.
+# Lens: AN41908 on SPI 1, move strobe VD_FZ on GPIO 227, no done signal.
 cli -s .ptz.lensSpiMode 3
 cli -s .ptz.lensSpiHz 4000000
 cli -s .ptz.lensHisilicon false
@@ -105,3 +107,7 @@ if [ -n "$sp" ]; then
 		;;
 	esac
 fi
+
+# U-Boot passes dtoverlay to the kernel at boot, so the head and the lens only
+# respond from the next boot on.
+(sleep 3 ; reboot -f) &

@@ -92,4 +92,3 @@ BR2_PACKAGE_WPA_SUPPLICANT_CLI=y
 # Without Ethernet, the camera takes its Wi-Fi network from a QR code held to the
 # lens (S97qrscan)
 BR2_PACKAGE_QUIRC_OPENIPC=y
-BR2_PACKAGE_REOLINK_IPC_566SD664M5MP_BOARD=y
