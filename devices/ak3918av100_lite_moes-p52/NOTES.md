@@ -158,22 +158,6 @@ lamp, microphone and speaker.
   renames the artifact to; sysupgrade's `nor_split_url()` rewrites it to the
   split-firmware variant with a fallback to the plain URL).
 
-#### Installing OpenIPC from microSD (`installer/test_shell/install.sh`)
-
-The profile ships `installer/test_shell/install.sh`, the SD-card installer
-for this camera: the stock firmware executes everything under
-`/tmp/sdcard/test_shell/` as root ~5 s into APP-mode boot, and the script
-uses that to back up the stock flash and install OpenIPC in one boot —
-no UART or SPI programmer needed. The wiki install guide references this
-script; the user copies it to the card root as `test_shell/install.sh`
-next to the release's `firmware.bin.ak3918av100` (+ `.md5sum`) and
-`u-boot-ak3918av100-nor.bin`. It is **not** installed into the image:
-`installer/` sits outside `general/overlay/`, so nothing lands in the
-rootfs. The script derives its flash plan from the actual firmware file
-size (any builder release that fits 7168 KiB), backs up the full stock
-8 MiB (`stock-8M.bin` + per-partition images + MANIFEST) before touching
-anything, and keeps the `upgrade` env URL above for later sysupdates.
-
 #### Sources
 
 - The stock full-NOR dump posted in
