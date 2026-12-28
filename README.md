@@ -20,6 +20,7 @@ anbiux A8B-3MP           XM530AI      SC3335    ATBM603X_USB     NOR_8M    in pr
 Anjoy MC-D80             SSC359G      GC5623x2  -                NOR_16M   testing, video-ok (stacked or panorama), day/night and lamp untested (OpenIPC/majestic#494)
 Anjoy MC-L12D2           SSC377D      IMX335    -                NOR_16M   testing, video-ok, zoom/focus-ok (pelco-xm ttyS2), af-pending (OpenIPC/majestic#373)
 Anjoy MC-L18             SSC30KQ      GC5603    -                NOR_16M   video-ok, no ir-cut or lamp (starlight, fixed lens) (OpenIPC/firmware#3210)
+Anjoy MC800S             SSC338Q      IMX415    -                NOR_16M   testing, video-ok, pan/tilt-ok, zoom/focus/af-ok (anjoy ttyS2), day/night untested (OpenIPC/firmware#2982)
 Anxinshi ASRIH698T       HI3516DV100  IMX291    -                NOR_8M    video-ok, pan/tilt-ok (pelco-d UART1), zoom/focus-no
 Aoni EP01J05             T31L         ?         RTL8188FU_USB    NOR_16M   new
 APPIX SC03-W             AK3918EV300L SC1346x2  ATBM603X_USB     NOR_8M    testing, video-ok (lower lens; upper not streamed), pan/tilt-ok (gpiostep), day/night-ok, ir-ok, wifi-ok (OpenIPC/majestic#380)
@@ -39,6 +40,7 @@ Cootli CAMV0103          GK7202V300   SC223A    SSV6355_USB      NOR_8M    in pr
 CP Plus CP-UNC-TA21L2C   GK7205V200   SC223A    -                NOR_16M   video-ok, ir-cut-no, audio-no
 Emax Wyvern Link         SSC338Q      IMX415/335                 NOR_16M   done
 Escam QF002              HI3518EV100  JXH22     RTL8188EU_USB    NOR_8M    testing, video-ok, wifi-ok, ethernet-ok, pan/tilt-ok
+EYEPLUS AJ-GK7102C       GK7102C_A    OV9732    RDA5995_USB      NOR_8M    video-ok, wifi-ok, pan/tilt-ok, mic-ok, speaker-ok, day/night-ok (OpenIPC/firmware#3255)
 Escam QF518              XM550        SC5332    ATBM603X_USB     NOR_8M    testing, video-ok, ircut-ok, irled-ok, speaker-ok, mic-ok, pan/tilt-ok, ethernet-ok
 Foscam X5                SSC337DE     GC4653    RTL8188FU_USB    NOR_16M   done
 GARUS GSL-5030X-30AP-NM  HI3516EV200  SC2315E?  -                NOR_8M    done
@@ -70,6 +72,7 @@ LSC 3215672              T23N         SC2331    ATBM6012B_USB    NOR_8M    **INI
 MBK-IP4510A              RV1109       IMX335    -                eMMC      testing: stock-web-UI FLS upgrade-ok,video-ok; ircut-ok; irled-ok; audio-ok; sd-ok; zoom-no, af-no
 Meari Speed 6S           SSC333       JXF37     RTL8188FU_USB    NOR_16M   video-yes, wifi-yes, motors-no
 Mercury MS200C           SSC325       GC2053    RTL8188FU_USB    NOR_16M   done
+Mercury MIPC251-4 V2.0   SSC325       SC2231    -                NOR_8M    testing, video-ok, pan/tilt-ok, day/night-ok, audio-ok, sdcard-ok (OpenIPC/sensors#18)
 Misecu XM-63-AI-50W      XM550        SC5332    ATBM603X_USB     NOR_8M    testing, video-ok, wifi-ok (several-day owner test), ircut-ok, irled-ok, day/night-ok (exposure), speaker-ok, mic-ok
 Movols MO-805P           T40N         GC4653    -                NOR_8M    in progress, if NAND replaced to NOR
 Movols MO-805P           T40N         GC4653    -                NAND      in progress
@@ -79,6 +82,7 @@ OpenIPC AIO Thinker      SSC338Q      IMX335                     NOR_16M   done
 OpenIPC AIO UltraSight   SSC338Q      IMX415    RTL8812AU_USB    NOR_16M   done
 OpenIPC URLLC            SSC338Q                                 NOR_16M   done
 Qtech QVC-IPC-136W       HI3518EV200  OV9732    RTL8188EU_USB    NOR_16M   done
+Reolink E1 Pro           NT98566      GC5603    AIC8800D80_USB   NAND      testing, video-ok, wifi-ok, eth-ok
 Rostelecom IPC8232SWC-WE HI3516EV300  SP2305    RTL8188FU_USB    NAND      done
 RunCam WiFiLink          SSC338Q      IMX415                     NOR_16M   done
 RVi-1NCMW2028 (2.8)      HI3516EV300  SC2330    RTL8188FU_USB    NAND      testing
@@ -89,6 +93,7 @@ Smitch 360 PTZ           HI3518EV300  JXF23     RTL8188FU_USB    NOR_16M   video
 SpezVision SVI-252B K202 HI3516CV200  IMX323    -                NOR_8M    done
 Switcam HS303 v1         HI3518EV200  JXF22     RTL8188FU_USB    NOR_16M   done
 Switcam HS303 v2         HI3518EV200  OV9732    RTL8188EU_USB    NOR_16M   done
+Tenda CP3 V2.2           FH8626V100   GC2083    RTL8188FU_USB    NOR_8M    untested (kernel 7.3, pins from OpenIPC/linux#366)
 Tiandy TC-C321N          GK7205V200   OS02G10   -                NOR_8M    done
 Tiandy TC-C321N v2       SSC337       SC2336P   -                NOR_8M    done
 Tiandy TC-C32QN          GK7205V210   OS02G10   -                NOR_8M    done
@@ -124,6 +129,7 @@ VStarcam C8622           T23N         GC1084    AIC8800DC_USB    NOR_8M    testi
 XiongMai 85H50AI         HI3516EV300  IMX335    -                NOR_16M   testing, motorized zoom+focus (pelco-xm)
 XiongMai HI3516D_N81820  HI3516DV100  IMX291    -                NOR_16M   testing, motorized zoom+focus (ms41908 SPI)
 XiongMai IPC_G6S 20X     GK7205V300   IMX335    -                NOR_16M   untested, 20x zoom+focus (pelco-xm), board of Vixand IVG-G6S
+XiongMai IPG-N2-WE2      NT98566      2xSC223A  XM713G_USB       NOR_8M    testing, both lenses + panorama video-ok (OpenIPC/majestic#501), pan/tilt, this image untested
 XiongMai IVG-N8S         NT98566      IMX415    -                NOR_16M   testing, 4-lane video-ok (OpenIPC/majestic#390), this image untested
 XiongMai JZC-N51813L     HI3518CV100  AR0130    -                NOR_16M   testing, 18x zoom+focus (visca lens MCU)
 XiongMai XM72050200      GK7201V200   SC2336    RTL8733BU_USB    NOR_16M   done
@@ -159,7 +165,7 @@ XM X4-WEQ                XM530V200    ?         SSV6158M_SDIO    NOR_8M    new, 
 XM X2S-WR-BL             XM530V200    ?         SSV6158M_SDIO    NOR_8M    wifi+sd-yes (clock phase 0), pan/tilt-yes (gpiostep), SC2336 (autodetected), 64 MB RAM
 XM X6C-WEQ               XM530V200    2xSC2336P ATBM6012B_USB    NOR_8M    new, untested on hardware
 XM X6-WEQ                XM530V200    ?         SSV6020_SDIO     NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
-XM IPG-X6-WEQ2           XM530V200    ?         SSV6020_SDIO     NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
+XM IPG-X6-WEQ2           XM530V200    MIS2009x3 SSV6020_SDIO     NOR_8M    testing, video-ok (fixed lens and one of the two moving ones at a time), wifi scan-ok (clock phase 0), ir+audio+sd-ok, pan/tilt-ok (gpiostep, calibrated)
 XM X3-WQ-B               XM533        ?         SSV6020_SDIO     NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware, pan/tilt via open_motor
 XM X6E-WEQ               XM535D1      ?         ATBM6012B_USB    NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
 XM 85X40                 XM530V200    ?         -                NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware; 64 MB RAM: no video expected until OpenIPC/firmware#3226 (unmerged) lands

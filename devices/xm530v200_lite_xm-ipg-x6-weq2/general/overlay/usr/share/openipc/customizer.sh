@@ -18,15 +18,18 @@ fw_setenv sdio_pdn 86
 #
 # Set custom majestic settings
 #
-cli -s .nightMode.irCutPin1 78
-cli -s .nightMode.irCutPin2 76
+# IR-cut, checked on a real board (OpenIPC/majestic#496): 78 closes the filter
+# (day), 76 opens it (night), as on the X2-WQ2. The stock IrCutSwap flag
+# suggests the opposite; the X6-WEQ and X6C-WEQ profiles follow it, untested.
+cli -s .nightMode.irCutPin1 76
+cli -s .nightMode.irCutPin2 78
 cli -s .nightMode.backlightPin 9
 cli -s .nightMode.whiteLightPin 8
 cli -s .nightMode.switchBy exposure
 cli -s .audio.speakerPin 75
 cli -s .audio.outputEnabled true
-cli -s .image.mirror true
-cli -s .image.flip true
+cli -s .image.mirror false
+cli -s .image.flip false
 cli -s .image.rotate 0
 cli -s .ptz.enabled true
 cli -s .ptz.actuator gpiostep

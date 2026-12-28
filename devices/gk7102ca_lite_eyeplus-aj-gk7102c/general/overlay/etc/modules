@@ -1,0 +1,5 @@
+vfat
+exfat
+
+# Direct GPIO coils on the EYEPLUS pan/tilt head.
+gpiostep pan_gpios=21,22,23,24 tilt_gpios=4,5,27,28 hold_ms=0

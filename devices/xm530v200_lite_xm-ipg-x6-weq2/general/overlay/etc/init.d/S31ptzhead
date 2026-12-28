@@ -1,0 +1,39 @@
+#!/bin/sh
+#
+# XM IPG-X6-WEQ2 pan/tilt head, for majestic-af's gpiostep actuator: the
+# ptz.head* keys of majestic.yaml. Every boot, before majestic starts, a key the
+# file does not hold yet is set to this board's value. A key already set, by
+# this script or by the camera's owner, is left alone.
+
+fill() {
+	[ -n "$(cli -g .ptz.$1 2>/dev/null)" ] || cli -s .ptz.$1 "$2"
+}
+
+case "$1" in
+	start)
+		# Travel from one stop to the other, in gpiostep steps, measured on the
+		# camera. Its own microphone hears the motor get louder against a stop: pan
+		# after 372-375 steps both ways, tilt after 133 on the way up. By the picture
+		# pan is 374, and tilt 141 on the way down. A little short of the least, so a
+		# move to the far end stops before the gearbox does.
+		fill headPanTravel 370
+		fill headTiltTravel 132
+		# As the picture shows it with mirror and flip off, this profile's default:
+		# raw +pan turns the view right, +tilt turns it up.
+		fill headPanLeft false
+		fill headTiltUp true
+		# 62 steps/s, 2 ms a micro-step, to move and to find the stops. Slower than
+		# 2.5 ms would sleep a whole 10 ms tick per micro-step on this kernel.
+		fill headPanSpeed 62
+		fill headTiltSpeed 62
+		fill headPanCalibrateSpeed 62
+		fill headTiltCalibrateSpeed 62
+		# Find both stops once per boot, then centre the head.
+		fill headCalibrate true
+		# Steps that turn the head by one whole frame of the wide lens, across and
+		# down, by image shift at 1920x1080 (about 14 px a pan step, 18 px a tilt
+		# step).
+		fill headPanFrame 135
+		fill headTiltFrame 60
+		;;
+esac

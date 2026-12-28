@@ -26,5 +26,5 @@ gpio clear 56
 gpio clear 55
 #
 # Pan/tilt: two 4-wire steppers on GPIO. majestic drives them through majestic-af's
-# gpiostep actuator; the head's travel is in /etc/gpiostep.conf.
+# gpiostep actuator; the head's travel is set by /etc/init.d/S31ptzhead.
 insmod /lib/modules/$(uname -r)/extra/gpiostep.ko pan_gpios=3,4,72,73 tilt_gpios=69,59,58,57
