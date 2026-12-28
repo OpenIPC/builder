@@ -18,8 +18,10 @@ fw_setenv sdio_pdn 90
 #
 # Set custom majestic settings
 #
-cli -s .nightMode.irCutPin1 91
-cli -s .nightMode.irCutPin2 92
+# IR-cut, checked on a real board (OpenIPC/firmware#3376): 91 closes the filter
+# (day), 92 opens it (night)
+cli -s .nightMode.irCutPin1 92
+cli -s .nightMode.irCutPin2 91
 cli -s .nightMode.backlightPin 8
 cli -s .nightMode.whiteLightPin 9
 cli -s .nightMode.switchBy exposure
