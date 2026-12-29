@@ -39,6 +39,20 @@ cli -s .ptz.actuator gpiostep
 # Up and down came out swapped on the web page with the picture turned as above;
 # left and right did not (OpenIPC/firmware#3376)
 cli -s .ptz.tiltInvert true
+# The head, measured on one camera (OpenIPC/firmware#3376): 377 pan and 145 tilt
+# steps from stop to stop, less about 7 steps of gear slack. Steps per frame are
+# the second lens's. The degrees and the field of view are worked out from the
+# steps, taking 512 to a turn. The head finds its stops once per boot, then
+# centres.
+cli -s .ptz.headPanTravel 370
+cli -s .ptz.headTiltTravel 138
+cli -s .ptz.headPanFrame 92
+cli -s .ptz.headTiltFrame 52
+cli -s .ptz.headPanDegrees 260
+cli -s .ptz.headTiltDegrees 97
+cli -s .ptz.lensFovH 64.7
+cli -s .ptz.lensFovV 36.6
+cli -s .ptz.headCalibrate true
 fw_setenv ptz_control gpiostep
 fw_setenv ptz_caps 'pan tilt'
 #
