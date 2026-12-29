@@ -121,6 +121,7 @@ SMOKE_TARGETS = [
     "fh8852v200_lite_tuya-f1602-d2",     # Fullhan
     "ak3918av100_lite_oqo-icf001",       # Anyka
     "rv1109_ultimate_mbk-ip4510a",       # Rockchip, the only eMMC/ext4 target
+    "gm8135_lite_jrs-p08gm1sxn",         # Grain Media, the only uclibcgnueabi
 ]
 
 # LICENSE and README anchored to whole filenames; unanchored they would also
