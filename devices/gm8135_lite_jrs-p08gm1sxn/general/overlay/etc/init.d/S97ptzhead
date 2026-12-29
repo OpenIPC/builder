@@ -24,9 +24,12 @@ case "$1" in
 		# Drive each axis past its negative stop, then half the travel back.
 		# Travel counted on the camera: pan 515 steps, tilt 180, about 6 of
 		# them backlash. Takes about 13 s.
+		# A second start while this runs is skipped, or the two sequences
+		# would interleave and leave the head past the middle.
 		(
+			flock -n 9 || exit 0
 			move -540 -200 && move 260 93
-		) >/dev/null 2>&1 &
+		) 9>/tmp/ptzhead.lock >/dev/null 2>&1 &
 		;;
 esac
 

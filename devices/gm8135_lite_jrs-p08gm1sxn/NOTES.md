@@ -50,10 +50,15 @@ setenv cmd1 mem=64M gmmem=30M console=ttyS0,115200 user_debug=31 init=/init
 
 - `customizer.sh` writes to that environment on the first boot. If it was not saved before that boot, save it, then `rm /etc/custom.ok` and reboot. If the environment is ever lost, set the two variables again over serial.
 
+#### Picture and audio
+
+Both need the majestic from OpenIPC/majestic#498.
+
+- The sensor is mounted mirrored, and its own mirror gives a purple line and noise. `image.mirror` turns the picture.
+- The microphone is very quiet at the default volume, so `audio.volume` is set to 86.
+
 #### What does not work
 
-- **The picture is mirrored** as the sensor is mounted, and the sensor's own mirror gives a purple line and noise. `image.mirror` turns it (OpenIPC/majestic#498).
-- **Audio.** The microphone is very quiet at the default volume (50, 15 dB); `audio.volume` is set to 86.
 - **Automatic day/night** is off, see `customizer.sh`.
 
 
