@@ -91,9 +91,6 @@ cli -s .nightMode.autoNightGain 64
 # on a bright morning.
 cli -s .nightMode.autoDayGain 8
 
-# majestic leaves motion detection off by default.
-cli -s .motionDetect.enabled true
-
 # U-Boot passes dtoverlay to the kernel at boot, so the head and the lens only
 # respond from the next boot on.
 (sleep 3 ; reboot -f) &
