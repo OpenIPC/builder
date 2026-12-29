@@ -116,6 +116,7 @@ size first (the README device table lists all of these for existing boards).
    `libsns_<sensor>.so` not provided by the SoC osdrv, a patched `load_hisilicon`, a sensor
    `.ini`), or a custom kernel config at `br-ext-chip-<vendor>/board/<family>/<soc>.generic.config`.
    Keep the file count minimal — anything reusable belongs upstream in `OpenIPC/firmware`.
+   Pins and clocks are not payload: see *Board wiring goes in a device tree overlay* below.
 6. **CI registration is automatic — there is nothing to add.** The build matrix is derived
    from the tree by `.github/scripts/ci-matrix.py`: a device is registered by having
    `devices/<dir>/.../<dir>_defconfig`, full stop. Do **not** add the device to
@@ -131,6 +132,31 @@ size first (the README device table lists all of these for existing boards).
    `archive/<device>/<timestamp>/` for the image and confirm it fits the flash size. Use
    `package.sh <pkg>` to iterate on a single package without a full re-clone. A non-draft PR
    builds it on CI too, but a local build is the faster loop while the defconfig is moving.
+
+## Board wiring goes in a device tree overlay
+
+A pin function, a clock or a controller's mode that only this camera needs is not written from its
+scripts. It is an overlay in [OpenIPC/linux](https://github.com/OpenIPC/linux), on the branch of the
+SoC family: `arch/arm/boot/dts/openipc-overlays/<name>.dtso`. The full rules are in *Add a device
+tree overlay* in OpenIPC/firmware's `CLAUDE.md`. For a profile here:
+
+- **Do not** use `devmem` in `muxes.sh`, `customizer.sh` or an init script, a kernel module, a
+  carried copy of the family's `.dts`, or a U-Boot build of the board's own.
+- **Merge the OpenIPC/linux pull request first.** Until then the kernel does not know the name, and
+  whatever the overlay sets up is missing on the camera.
+- **Select it in `customizer.sh`:** `fw_setenv dtoverlay <name>`, and `(sleep 3 ; reboot -f) &` just
+  before `exit 0`, because the kernel reads it at boot. `fh8626v100_lite_tenda-cp3-v22` is the
+  example.
+- **The bootloader has to pass it on:** `cat /proc/cmdline` must show `dtoverlay=`. A vendor U-Boot
+  does not, nor does an environment saved by an older OpenIPC one.
+  `hi3518ev200_lite_baolian-11r6w25-hx20y` adds the name to `bootargs` when it is missing.
+- **A profile with its own kernel config** needs `CONFIG_OF_DTOVERLAY=y` in it.
+- **`customizer.sh` runs once**, on first boot. On a camera already set up, run the `fw_setenv` by
+  hand and reboot.
+- **`devmem` is still right in two cases**, with a comment that says which: the family's kernel
+  config in OpenIPC/firmware has no `CONFIG_OF_DTOVERLAY=y` (`hi3516cv100`, `gm8136`, `xm530`,
+  `gk710x` and others), or a vendor module resets the pad after boot. A pad used as a GPIO often
+  needs neither: `gpio set` may switch it by itself, so read the register before and after.
 
 ## `package/` — builder-local Buildroot packages
 
