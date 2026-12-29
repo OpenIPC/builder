@@ -95,19 +95,6 @@ cli -s .nightMode.autoDayGain 8
 # majestic leaves motion detection off by default.
 cli -s .motionDetect.enabled true
 
-# The factory MAC: Reolink keeps it as text in the sp partition ("CSPS", then
-# XML with <TmpMacAddr>). Stored as ethaddr, where the network scripts take it.
-sp=$(grep '"sp"' /proc/mtd | cut -d: -f1)
-if [ -n "$sp" ]; then
-	mac=$(nanddump -l 2048 "/dev/$sp" 2>/dev/null | strings |
-		sed -n 's/.*<TmpMacAddr>\([0-9A-Fa-f:]\{17\}\)<\/TmpMacAddr>.*/\1/p' | head -n 1 | tr 'A-F' 'a-f')
-	case "$mac" in
-	[0-9a-f][02468ace]:??:??:??:??:??)
-		[ "$mac" = 00:00:00:00:00:00 ] || fw_setenv ethaddr "$mac"
-		;;
-	esac
-fi
-
 # U-Boot passes dtoverlay to the kernel at boot, so the head and the lens only
 # respond from the next boot on.
 (sleep 3 ; reboot -f) &
