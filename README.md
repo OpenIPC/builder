@@ -82,6 +82,7 @@ OpenIPC AIO Thinker      SSC338Q      IMX335                     NOR_16M   done
 OpenIPC AIO UltraSight   SSC338Q      IMX415    RTL8812AU_USB    NOR_16M   done
 OpenIPC URLLC            SSC338Q                                 NOR_16M   done
 Qtech QVC-IPC-136W       HI3518EV200  OV9732    RTL8188EU_USB    NOR_16M   done
+Reolink E1               SSC375       OS04L10   AIC8800DC_USB    NOR_16M   testing, video-pending
 Reolink E1 Pro           NT98566      GC5603    AIC8800D80_USB   NAND      testing, video-ok, wifi-ok, eth-ok
 Rostelecom IPC8232SWC-WE HI3516EV300  SP2305    RTL8188FU_USB    NAND      done
 RunCam WiFiLink          SSC338Q      IMX415                     NOR_16M   done

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Reolink E1: the AIC8800DC radio is powered through GPIO 71. Set it before
+# S40network loads the driver, or the USB probe fails and wlan0 never appears.
+case "$1" in
+start)
+	if [ -d /sys/class/gpio/gpio71 ]; then
+		echo out > /sys/class/gpio/gpio71/direction
+	else
+		echo 71 > /sys/class/gpio/export
+		echo out > /sys/class/gpio/gpio71/direction
+	fi
+	echo 1 > /sys/class/gpio/gpio71/value
+	sleep 1
+	;;
+esac
+exit 0
