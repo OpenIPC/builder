@@ -1,19 +1,13 @@
 #!/bin/sh
-# Reolink E1: MS32006 pan/tilt + IR-cut reference clock on PWM6 (PAD_SPI0_DI,
-# pad 11) and the vendor's 15 MHz figure is met at 14.4 MHz: the PWM clock
-# mux is set to the 86.4 MHz MPLL parent (the kernel's PWM driver captured
-# 12 MHz at probe, so a 500 ns period asks for 6 counts and gives 14.4 MHz).
+# Reolink E1: the MS32006 pan/tilt and IR-cut driver's reference clock on PWM6,
+# 14.4 MHz (the vendor's is 15): 6 counts of 86.4 MHz, half of them high. The
+# reolink-e1 device tree overlay sets the pin and the 86.4 MHz clock
+# (customizer.sh selects it).
 case "$1" in
 start)
-	# PWM6_MODE_2: PAD_SPI0_DI (pad 11)
-	v=$(devmem 0x1f207998 16)
-	devmem 0x1f207998 16 $(( (v & ~0x300) | 0x200 ))
-	# CLK_pm_pwm mux [14:12] = 5 (CLK_mpll_86m)
-	v=$(devmem 0x1f001c70 16)
-	devmem 0x1f001c70 16 $(( (v & ~0x7000) | 0x5000 ))
 	echo 0 > /sys/class/pwm/pwmchip6/export 2>/dev/null
-	echo 500 > /sys/class/pwm/pwmchip6/pwm0/period
-	echo 250 > /sys/class/pwm/pwmchip6/pwm0/duty_cycle
+	echo 70 > /sys/class/pwm/pwmchip6/pwm0/period
+	echo 35 > /sys/class/pwm/pwmchip6/pwm0/duty_cycle
 	echo 1 > /sys/class/pwm/pwmchip6/pwm0/enable
 	;;
 esac

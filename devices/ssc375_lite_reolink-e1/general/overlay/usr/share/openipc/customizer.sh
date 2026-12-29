@@ -11,6 +11,11 @@
 fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/ssc375_lite_reolink-e1-nor.tgz'
 fw_setenv board reolink-e1
 #
+# The kernel's device tree overlay for this board: PWM6 on its pin and the PWM
+# clock for S39ms32006. It takes the reboot below.
+#
+fw_setenv dtoverlay reolink-e1
+#
 # Set wlan device: AIC8800DC on USB (the radio's power is GPIO 71, S38wifi)
 #
 fw_setenv wlandev aic8800-generic
@@ -53,4 +58,7 @@ cli -s .ptz.headCalibrate true
 #
 cli -s .nightMode.irLightPwmChannel pwm7@gpio12
 cli -s .nightMode.backlightPwmFreq 20000
+
+(sleep 3 ; reboot -f) &
+
 exit 0
