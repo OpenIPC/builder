@@ -8,6 +8,18 @@
 fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/hi3518ev200_lite_baolian-11r6w25-hx20y-nor.tgz'
 #
 #
+# The kernel's device tree overlay for this board, UART1 on the RS-485 header's
+# pads. It takes the reboot below. A bootloader from before dtoverlay does not
+# pass the variable on, so there the name goes into bootargs itself.
+#
+fw_setenv dtoverlay baolian-11r6w25-hx20y
+args=$(fw_printenv -n bootargs 2>/dev/null)
+case "$args" in
+	''|*dtoverlay=*) ;;
+	*) fw_setenv bootargs "$args dtoverlay=baolian-11r6w25-hx20y" ;;
+esac
+#
+#
 # Sensor: a parallel JX-H65 wired to the low VI pins. The shared
 # jxh65_i2c_960p.ini does not fit it (pink picture), so the camera is pointed
 # at the profile measured on it (OpenIPC/firmware#2675).
@@ -41,5 +53,7 @@ fw_setenv ptz_caps 'pan tilt'
 fw_setenv wlandev mt7601u-generic
 #fw_setenv wlanssid Router
 #fw_setenv wlanpass 12345678
+
+(sleep 3 ; reboot -f) &
 
 exit 0

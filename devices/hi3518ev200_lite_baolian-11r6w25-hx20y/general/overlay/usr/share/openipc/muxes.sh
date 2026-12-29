@@ -4,17 +4,15 @@
 # GPIO7_7 boots as SAR_ADC_CH1. It only picks which lamps may light, high for
 # IR and low for white; the camera's own light sensor switches them on and off
 # (#2675). White lights that sensor up and flashes every few seconds, so IR is
-# the default. `gpio clear 63` selects white until the next boot.
-devmem 0x200f00fc 32 1
+# the default. `gpio clear 63` selects white until the next boot. The kernel
+# turns the pad into a GPIO when gpio takes it.
 gpio set 63 >/dev/null
 
-### pan/tilt: UART1 on its pads, the RS-485 transceiver listening ###
+### pan/tilt: the RS-485 transceiver listening ###
 # The mount's header is UART1 behind a half-duplex transceiver whose direction
 # is gpio 47, high to send (#2675). Low from boot, so the bus is quiet until
-# majestic-af opens /dev/ttyAMA1 and takes the pin over.
-devmem 0x200f00c0 32 3 # GPIO6_0 -> UART1_RXD
-devmem 0x200f00c8 32 3 # GPIO6_2 -> UART1_TXD
-devmem 0x200f00bc 32 0 # GPIO5_7 as a GPIO
+# majestic-af opens /dev/ttyAMA1 and takes the pin over. UART1's own pads come
+# from the device tree overlay that customizer.sh selects.
 gpio clear 47 >/dev/null
 
 ### home the lens, then park it at wide, focused at a few metres ###
