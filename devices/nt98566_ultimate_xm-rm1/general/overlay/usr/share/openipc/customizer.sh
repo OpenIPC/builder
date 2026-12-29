@@ -47,5 +47,16 @@ cli -s .nightMode.irCutPin1 225
 cli -s .nightMode.irCutSingleInvert true
 cli -s .nightMode.backlightPin 232
 cli -s .nightMode.whiteLightPin 233
+#
+# With no photocell, day and night are judged by exposure, as stock does (its
+# saved settings hold Flags/SoftPhotosensitiveFlag and DayNightColor 0x5).
+# Tuned on the board: back to day once the gain falls to 11, and 5 s in each
+# direction before switching, so the IR lamp lighting the scene does not
+# bounce it straight back.
+#
+cli -s .nightMode.lightMonitor true
+cli -s .nightMode.autoDayGain 11
+cli -s .nightMode.autoNightDelay 5
+cli -s .nightMode.autoDayDelay 5
 
 exit 0
