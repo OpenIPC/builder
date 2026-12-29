@@ -34,5 +34,26 @@ cli -s .ptz.enabled true
 cli -s .ptz.actuator gpiostep
 fw_setenv ptz_control gpiostep
 fw_setenv ptz_caps 'pan tilt'
+#
+# Each lens at 1920x1080, without the combined picture and the 640x360 streams
+# the automatic layout adds. Those fit only at mem=22M, without snapshots, and
+# Linux ran out of memory there with Wi-Fi and the web page in use
+# (OpenIPC/firmware#3376). The sensors are probed: SC2331 and SC2336 are both
+# seen on this board. The second lens is mounted turned.
+#
+cli -s .lenses.combined false
+cli -s .isp.layout "chip xm535d1;fps 12;sensor auto bus=0 addr=0x30 x0=1 width=1920 height=1080;sensor auto bus=0 addr=0x32 x0=1 width=1920 height=1080 phy=1 vi_idx=1 flip=0x66;stream 1920x1080 sensors=0;stream 1920x1080 sensors=1"
+#
+# The memory split for it, of 64 MB: at 29M the video zone had 168 KB left on
+# the camera. A vendor U-Boot has mem= written out in bootargs, OpenIPC's takes
+# it from osmem.
+#
+args=$(fw_printenv -n bootargs | sed 's/mem=[0-9]*M/mem=28M/')
+[ -n "$args" ] && fw_setenv bootargs "$args"
+fw_setenv osmem 28M
+#
+# mem= applies at boot
+#
+grep -q 'mem=28M' /proc/cmdline || (sleep 3 ; reboot -f) &
 
 exit 0
