@@ -41,6 +41,9 @@ cli -s .nightMode.maxThreshold 150
 cli -s .video0.size 1280x720
 # The sensor is mounted so that the picture comes out mirrored.
 cli -s .image.mirror true
+# The microphone is very quiet at the default volume, 50, which is the driver's
+# own 15 dB; 86 is 30 dB.
+cli -s .audio.volume 86
 #
 #
 # Set motors

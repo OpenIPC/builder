@@ -53,7 +53,7 @@ setenv cmd1 mem=64M gmmem=30M console=ttyS0,115200 user_debug=31 init=/init
 #### What does not work
 
 - **The picture is mirrored** as the sensor is mounted, and the sensor's own mirror gives a purple line and noise. `image.mirror` turns it (OpenIPC/majestic#498).
-- **Audio.** The microphone is very quiet at the driver's 15 dB; `S97micgain` sets 30 dB.
+- **Audio.** The microphone is very quiet at the default volume (50, 15 dB); `audio.volume` is set to 86.
 - **Automatic day/night** is off, see `customizer.sh`.
 
 

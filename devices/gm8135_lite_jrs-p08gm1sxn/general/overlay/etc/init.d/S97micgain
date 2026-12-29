@@ -1,4 +1,0 @@
-#!/bin/sh
-# The microphone is very quiet at the driver default of 15 dB.
-[ "$1" = start ] && echo 30 > /proc/adda308/LIV
-exit 0
