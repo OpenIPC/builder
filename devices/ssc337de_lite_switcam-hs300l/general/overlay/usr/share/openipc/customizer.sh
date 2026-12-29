@@ -28,7 +28,4 @@ cli -s .audio.speakerPinInvert true
 
 fw_setenv wlandev rtl8188fu-ssc337de-broadband
 
-# Red power LED (GPIO1, active-high): off after boot
-gpio clear 1 2>/dev/null
-
 exit 0
