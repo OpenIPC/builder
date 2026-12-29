@@ -24,7 +24,11 @@ cli -s .nightMode.irCutPin1 92
 cli -s .nightMode.irCutPin2 91
 cli -s .nightMode.backlightPin 8
 cli -s .nightMode.whiteLightPin 9
-cli -s .nightMode.switchBy exposure
+cli -s .nightMode.switchBy picture
+cli -s .nightMode.lightMonitor true
+# The white lamp beside the IR one: on "auto" it lights only a colour night, and
+# the web page has no button for it
+cli -s .nightMode.whiteLight manual
 cli -s .audio.speakerPin 94
 cli -s .audio.outputEnabled true
 cli -s .image.mirror true
@@ -32,6 +36,9 @@ cli -s .image.flip true
 cli -s .image.rotate 0
 cli -s .ptz.enabled true
 cli -s .ptz.actuator gpiostep
+# Up and down came out swapped on the web page with the picture turned as above;
+# left and right did not (OpenIPC/firmware#3376)
+cli -s .ptz.tiltInvert true
 fw_setenv ptz_control gpiostep
 fw_setenv ptz_caps 'pan tilt'
 #
