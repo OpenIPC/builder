@@ -29,7 +29,7 @@ cli -s .ptz.lensStopClear 8
 cli -s .ptz.lensWaitStream false
 cli -s .ptz.lensZoomSteps 1044
 # The far focus stop is about 1298 steps from the near stop, measured on this
-# lens. Reolink's driver config gives 1550, which drives focus into the stop.
+# lens.
 cli -s .ptz.lensFocusSteps 1290
 # Reolink sells the lens as 2.8-8 mm with 3x optical zoom. Measured on the
 # picture, the centre of the frame at the tele stop is 1.88 times its size at
