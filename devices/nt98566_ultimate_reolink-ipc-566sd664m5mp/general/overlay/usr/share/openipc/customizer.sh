@@ -65,7 +65,8 @@ cli -s .ptz.headTiltCalibrateSpeed 1600
 # time against them.
 cli -s .ptz.headCalibrateOver 100
 
-# The sensor's 2592x1944 frame, cropped to 4:3 at 2560x1920
+# 2560x1920 is the usual 5 MP size and players and recorders expect it. The
+# sensor gives 2592x1944, so the frame is cropped at the centre.
 cli -s .video0.size 2560x1920
 cli -s .video0.crop 16x12x2560x1920
 cli -s .video1.enabled true
