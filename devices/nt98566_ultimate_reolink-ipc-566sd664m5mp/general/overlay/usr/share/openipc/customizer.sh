@@ -3,7 +3,6 @@
 # Reolink IPC_566SD664M5MP (E340 5MP, E1 Zoom 5MP), on first boot
 #
 fw_setenv upgrade 'https://github.com/OpenIPC/builder/releases/download/latest/nt98566_ultimate_reolink-ipc-566sd664m5mp-nand.tgz'
-fw_setenv sensor os05a10
 fw_setenv wlandev rtl88x2cu-nt98566-reolink-ipc-566sd664m5mp
 # The head's I2C, its step clock and the lens's SPI are routed by the kernel's
 # reolink-ipc-566sd664m5mp overlay.
