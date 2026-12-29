@@ -12,7 +12,6 @@ fw_setenv dtoverlay reolink-ipc-566sd664m5mp
 # The lens drives zoom and focus; the MS32006 head beside it pans, tilts and
 # moves the IR-cut filter. The WebUI finds the PTZ backend through ptz_control.
 fw_setenv ptz_control ms41908
-cli -s .system.plugins true
 cli -s .ptz.enabled true
 cli -s .ptz.actuator ms41908
 cli -s .ptz.head ms32006
