@@ -1,5 +1,5 @@
 # OpenIPC builder build index
-# generated_at=2026-12-29T11:55:46Z
+# generated_at=2026-12-29T13:02:39Z
 # columns: build_id platform flash size url
 nightly-20261228-4b46a9e ak3918av100_lite_oqo-icf001 nor_split 7470439 https://github.com/OpenIPC/builder/releases/download/nightly-20261228-4b46a9e/ak3918av100_lite_oqo-icf001-nor-split.tgz
 nightly-20261228-4b46a9e ak3918av100x_lite_juan-5523-w6-q nor_split 7234272 https://github.com/OpenIPC/builder/releases/download/nightly-20261228-4b46a9e/ak3918av100x_lite_juan-5523-w6-q-nor-split.tgz
