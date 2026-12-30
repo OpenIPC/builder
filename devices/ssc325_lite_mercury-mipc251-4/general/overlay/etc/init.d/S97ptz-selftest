@@ -1,0 +1,45 @@
+#!/bin/sh
+#
+# Mercury MIPC251-4 pan/tilt self-test: on every boot a small sweep so a head
+# that has lost a coil or worked loose shows up without opening the app.
+#
+# This board has no end switches (ptz_limits is not set), so the sweep is kept
+# small: pan +/-20 steps and tilt +/-10, at 10 ms a micro-step, is about 1.6 s
+# and 0.8 s each way (20 pan steps turn the picture about 20 degrees on the
+# board). Each direction is driven out and back by the same number of steps,
+# so the head ends where it started: left, back, right, back, then up, back,
+# down, back. gpio-motors moves one axis per call on a 5-wire shared-coil
+# head, hence the eight calls.
+#
+# The pins and the tilt inversion come from the U-Boot env (ptz_gpio,
+# ptz_invert tilt), which customizer.sh sets, so nothing is configured here.
+# On a camera where that has not run yet there is no env to read: do nothing.
+
+GPIO_MOTORS=/usr/bin/gpio-motors
+
+case "$1" in
+	start)
+		[ -x $GPIO_MOTORS ] || exit 0
+		[ -n "$(fw_printenv -n ptz_gpio 2>/dev/null)$(fw_printenv -n gpio_motors 2>/dev/null)" ] || exit 0
+		(
+			# let the system come up first; the sweep takes about 10 s
+			sleep 10
+			$GPIO_MOTORS  20 0 10	# pan left
+			$GPIO_MOTORS -20 0 10	# back to centre
+			$GPIO_MOTORS -20 0 10	# pan right
+			$GPIO_MOTORS  20 0 10	# back to centre
+			$GPIO_MOTORS 0  10 10	# tilt up
+			$GPIO_MOTORS 0 -10 10	# back to centre
+			$GPIO_MOTORS 0 -10 10	# tilt down
+			$GPIO_MOTORS 0  10 10	# back to centre
+		) &
+		;;
+
+	stop)
+		;;
+
+	*)
+		echo "Usage: $0 {start}"
+		exit 1
+		;;
+esac

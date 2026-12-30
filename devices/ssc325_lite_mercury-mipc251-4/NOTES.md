@@ -62,6 +62,27 @@ Removing both gain thresholds to go back to the exposure trigger does not work
 on this part: the camera enters night and never returns to day, with
 `isp_exptime 30016` us and `isp_exposureismax 0` in both states.
 
+## PTZ self-test
+
+`S97ptz-selftest` sweeps the head on every boot, 10 s after init starts and in
+the background so the boot does not wait for it: left, back, right, back
+(pan +20, -20, -20, +20), then up, back, down, back (tilt +10, -10, -10,
++10), all at 10 ms a micro-step. Each direction goes out and back by the same
+number of steps, so the head ends where it started. 20 pan steps turn the
+picture about 20 degrees, eyeballed from the picture shift rather than
+measured; that is what the amplitude is sized on.
+Checked on the board: it runs from `/etc/init.d/S97ptz-selftest start` and
+again on every reboot.
+
+There are no end switches: `ptz_limits` is unset, and the one candidate pin a
+3-position GPIO scan turned up (GPIO 54: 0 at centre, 1 at every end on both
+axes) failed a longer read -- it flips 0/1 at random in every position, so it
+is a floating pin like the 82/83/85 the light-sensor hunt found. So the sweep
+is kept small on purpose and there is no homing.
+
+The pins and the tilt inversion come from the U-Boot env `customizer.sh` sets;
+with no env the script does nothing.
+
 ## Web UI PTZ
 
 The PTZ controls in the webui are not a setting: `cgi-bin/p/common.cgi` derives
