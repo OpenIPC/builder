@@ -46,11 +46,20 @@ cli -s .ptz.lensFocusBacklash 17
 # A focus reading shows the lens where it was 2.05 frames before, measured at
 # 25 fps. With it set, autofocus sweeps the lens and reads every frame.
 cli -s .ptz.lensSweepLag 205
+# The field of view at the wide stop, measured on the picture. The lens has
+# strong barrel distortion: from the wide stop to 1.5x the field narrows by the
+# magnification itself.
+cli -s .ptz.lensFovH 96.7
+cli -s .ptz.lensFovV 69.7
+cli -s .ptz.lensProjection equidistant
 
 # Head: MS32006 on I2C 2, with no limit switches. It calibrates against its
 # stops at start.
 cli -s .ptz.headPanTravel 7360
 cli -s .ptz.headTiltTravel 1240
+# The angles between the stops, measured on this head.
+cli -s .ptz.headPanDegrees 352
+cli -s .ptz.headTiltDegrees 58.9
 cli -s .ptz.headCalibrate true
 # Rates measured on this head: no steps lost at 1600 behind a ramp from 600 over
 # 300 steps. It loses steps at 2400.
