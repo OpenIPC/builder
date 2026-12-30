@@ -64,14 +64,21 @@ on this part: the camera enters night and never returns to day, with
 
 ## PTZ self-test
 
-`S97ptz-selftest` sweeps the head on every boot, 10 s after init starts and in
-the background so the boot does not wait for it: left, back, right, back
-(pan +20, -20, -20, +20), then up, back, down, back (tilt +10, -10, -10,
-+10), all at 10 ms a micro-step. Each direction goes out and back by the same
-number of steps, so the head ends where it started. 20 pan steps turn the
-picture about 20 degrees, eyeballed from the picture shift rather than
-measured; that is what the amplitude is sized on.
-Checked on the board: it runs from `/etc/init.d/S97ptz-selftest start` and
+`S94ptz-selftest` sweeps the head on every boot: left, back, right, back
+(pan +20, -20, -20, +20), then up, back, down, back (tilt +10, -10, -10, +10),
+all at 10 ms a micro-step. Each direction goes out and back by the same number
+of steps, so the head ends where it started. 20 pan steps turn the picture
+about 20 degrees, eyeballed from the picture shift rather than measured; that
+is what the amplitude is sized on.
+
+It is numbered S94 so it runs *before* S95majestic, and it runs in the
+foreground: until majestic is up there is no webui and no CGI (the PTZ pad
+calls `cgi-bin/j/ptz.cgi`), so no user command can land in the middle of the
+sweep. That costs about 10 s of boot time, before the camera would have been
+streaming anyway. A `gpio-motors` call that fails stops the sweep and says so
+-- the rest of the sequence could not bring the head back.
+
+Checked on the board: it runs from `/etc/init.d/S94ptz-selftest start` and
 again on every reboot.
 
 There are no end switches: `ptz_limits` is unset, and the one candidate pin a

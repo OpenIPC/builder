@@ -1,0 +1,58 @@
+#!/bin/sh
+#
+# Mercury MIPC251-4 pan/tilt self-test: on every boot a small sweep so a head
+# that has lost a coil or worked loose shows up without opening the app.
+#
+# S94 -- it runs *before* S95majestic. Until majestic is up there is no webui
+# and no CGI, and the CGI is what the PTZ pad calls, so no user command can
+# arrive in the middle of the sweep and leave either the user's move or the
+# sweep's return-to-start assumption wrong. For the same reason the sweep is
+# in the foreground, not backgrounded: a background one would still be moving
+# after majestic had started taking commands. It costs about 10 s of boot
+# time, before the camera would have been streaming anyway.
+#
+# This board has no end switches (ptz_limits is not set), so the sweep is kept
+# small: pan +/-20 steps and tilt +/-10, at 10 ms a micro-step, is about 1.6 s
+# and 0.8 s each way (20 pan steps turn the picture about 20 degrees,
+# eyeballed from the picture shift). Each direction is driven out and back by
+# the same number of steps, so the head ends where it started: left, back,
+# right, back, then up, back, down, back. A call that fails stops the sweep --
+# the rest of it could not bring the head back -- and says so.
+# gpio-motors moves one axis per call on a 5-wire shared-coil head, hence
+# eight calls.
+#
+# The pins and the tilt inversion come from the U-Boot env (ptz_gpio,
+# ptz_invert tilt), which customizer.sh sets, so nothing is configured here.
+# On a camera where that has not run yet there is no env to read: do nothing.
+
+GPIO_MOTORS=/usr/bin/gpio-motors
+
+move() {
+	$GPIO_MOTORS $1 $2 10 || {
+		echo "ptz-selftest: gpio-motors $1 $2 failed - sweep stopped, the head is not at its start"
+		return 1
+	}
+}
+
+case "$1" in
+	start)
+		[ -x $GPIO_MOTORS ] || exit 0
+		[ -n "$(fw_printenv -n ptz_gpio 2>/dev/null)$(fw_printenv -n gpio_motors 2>/dev/null)" ] || exit 0
+		move  20 0 || exit 0	# pan left
+		move -20 0 || exit 0	# back to centre
+		move -20 0 || exit 0	# pan right
+		move  20 0 || exit 0	# back to centre
+		move 0  10 || exit 0	# tilt up
+		move 0 -10 || exit 0	# back to centre
+		move 0 -10 || exit 0	# tilt down
+		move 0  10 || exit 0	# back to centre
+		;;
+
+	stop)
+		;;
+
+	*)
+		echo "Usage: $0 {start}"
+		exit 1
+		;;
+esac
