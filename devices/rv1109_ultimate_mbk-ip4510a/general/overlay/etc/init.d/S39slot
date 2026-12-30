@@ -1,8 +1,13 @@
 #!/bin/sh
-# Mark the current OpenIPC slot successful with the stock updateEngine,
-# run in place from the read-only stock slot. No vendor file is copied
-# into the OpenIPC rootfs. An unmarked slot runs out of boot attempts and
-# U-Boot falls back to the other one, so every failure here is logged.
+# Mark the current OpenIPC slot successful in the Rockchip A/B misc record.
+#
+# Preferred: /usr/sbin/slot-misc now, a self-contained helper that edits the
+# AvbABData at misc offset 2048 directly and needs no vendor binary and no
+# mounting of the stock slot. Fallback for a rootfs without the helper: run
+# the stock updateEngine in place from the read-only other slot, which only
+# works while that slot is still the stock vendor squashfs. No vendor file is
+# copied into the OpenIPC rootfs. An unmarked slot runs out of boot attempts
+# and U-Boot falls back to the other one, so every failure here is logged.
 log() {
 	echo "S39slot: $1"
 	echo "<3>S39slot: $1" > /dev/kmsg 2>/dev/null
@@ -11,12 +16,25 @@ log() {
 case "$1" in
 start)
 	case "$(cat /proc/cmdline 2>/dev/null)" in
-		*slot_suffix=_a*) OTHER=p7 ;;  # OpenIPC on A, stock on B
-		*slot_suffix=_b*) OTHER=p6 ;;  # OpenIPC on B, stock on A
+		*slot_suffix=_a*) SUFFIX=_a ;;
+		*slot_suffix=_b*) SUFFIX=_b ;;
 		*)
 			log "no slot_suffix in /proc/cmdline, slot not marked successful"
 			exit 0
 			;;
+	esac
+
+	if [ -x /usr/sbin/slot-misc ]; then
+		if /usr/sbin/slot-misc now; then
+			log "slot ${SUFFIX} marked successful via slot-misc"
+			exit 0
+		fi
+		log "slot-misc now failed, trying the vendor updateEngine"
+	fi
+
+	case "$SUFFIX" in
+		_a) OTHER=p7 ;;  # OpenIPC on A, stock on B
+		_b) OTHER=p6 ;;  # OpenIPC on B, stock on A
 	esac
 	mkdir -p /mnt/vendor /dev/block/by-name
 	if ! mount -t squashfs -o ro "/dev/mmcblk0${OTHER}" /mnt/vendor 2>/dev/null; then
