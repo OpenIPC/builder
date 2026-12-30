@@ -31,14 +31,15 @@ cli -s .nightMode.lightMonitor true
 cli -s .nightMode.whiteLight manual
 cli -s .audio.speakerPin 94
 cli -s .audio.outputEnabled true
-cli -s .image.mirror true
-cli -s .image.flip true
+# Off is upright: the turn of the lens modules is in the layout below
+cli -s .image.mirror false
+cli -s .image.flip false
 cli -s .image.rotate 0
 cli -s .ptz.enabled true
 cli -s .ptz.actuator gpiostep
-# Up and down came out swapped on the web page with the picture turned as above;
-# left and right did not (OpenIPC/firmware#3376)
-cli -s .ptz.tiltInvert true
+# The pan motor's forward direction turns the head right. Checked with all four
+# arrows of the web page, the camera upright (OpenIPC/firmware#3376)
+cli -s .ptz.headPanLeft false
 # The head, measured on one camera (OpenIPC/firmware#3376): 377 pan and 145 tilt
 # steps from stop to stop, less about 7 steps of gear slack. Steps per frame are
 # the second lens's. The degrees and the field of view are worked out from the
@@ -60,10 +61,12 @@ fw_setenv ptz_caps 'pan tilt'
 # the automatic layout adds. Those fit only at mem=22M, without snapshots, and
 # Linux ran out of memory there with Wi-Fi and the web page in use
 # (OpenIPC/firmware#3376). The sensors are probed: SC2331 and SC2336 are both
-# seen on this board. The second lens is mounted turned.
+# seen on this board. Both lenses are turned on the one assembled camera checked,
+# with SC2331 sensors. The stock firmware turned only the first lens in an emulator
+# and the reason isn't known, so check this on other boards (SC2336).
 #
 cli -s .lenses.combined false
-cli -s .isp.layout "chip xm535d1;fps 12;sensor auto bus=0 addr=0x30 x0=1 width=1920 height=1080;sensor auto bus=0 addr=0x32 x0=1 width=1920 height=1080 phy=1 vi_idx=1 flip=0x66;stream 1920x1080 sensors=0;stream 1920x1080 sensors=1"
+cli -s .isp.layout "chip xm535d1;fps 12;sensor auto bus=0 addr=0x30 x0=1 width=1920 height=1080 flip=0x66;sensor auto bus=0 addr=0x32 x0=1 width=1920 height=1080 phy=1 vi_idx=1 flip=0x66;stream 1920x1080 sensors=0;stream 1920x1080 sensors=1"
 #
 # The memory split for it, of 64 MB: at 29M the video zone had 168 KB left on
 # the camera. A vendor U-Boot has mem= written out in bootargs, OpenIPC's takes
