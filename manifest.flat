@@ -1,5 +1,5 @@
 # OpenIPC builder build index
-# generated_at=2026-12-31T23:43:22Z
+# generated_at=2026-12-31T23:44:34Z
 # columns: build_id platform flash size url
 nightly-20261231-fbfd428 ak3918av100_lite_oqo-icf001 nor_split 7486665 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ak3918av100_lite_oqo-icf001-nor-split.tgz
 nightly-20261231-fbfd428 ak3918av100x_lite_juan-5523-w6-q nor_split 7262349 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ak3918av100x_lite_juan-5523-w6-q-nor-split.tgz
@@ -128,9 +128,22 @@ nightly-20261231-fbfd428 ssc335de_lite_uniview-c1l-2wn-g nor_split 7481561 https
 nightly-20261231-fbfd428 ssc337_lite_h3c-tc2101 nor_split 7534673 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc337_lite_h3c-tc2101-nor-split.tgz
 nightly-20261231-fbfd428 ssc337_lite_tiandy-tc-c321n-v2 nor_split 6906925 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc337_lite_tiandy-tc-c321n-v2-nor-split.tgz
 nightly-20261231-fbfd428 ssc337_lite_tp-link-tapo-c110-v1 nor_split 7508696 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc337_lite_tp-link-tapo-c110-v1-nor-split.tgz
+nightly-20261231-fbfd428 ssc337de_lite_zte-k543 nor_split 7517958 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc337de_lite_zte-k543-nor-split.tgz
+nightly-20261231-fbfd428 ssc337de_ultimate_foscam-x5 nor_split 8528271 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc337de_ultimate_foscam-x5-nor-split.tgz
 nightly-20261231-fbfd428 ssc338q_apfpv nor_split 10205460 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/openipc.ssc338q-nor-apfpv-split.tgz
+nightly-20261231-fbfd428 ssc338q_apfpv_greg-generic-bu-eu nor_split 9421194 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_apfpv_greg-generic-bu-eu-nor-split.tgz
+nightly-20261231-fbfd428 ssc338q_apfpv_greg-generic-cu-eu nor_split 9514748 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_apfpv_greg-generic-cu-eu-nor-split.tgz
+nightly-20261231-fbfd428 ssc338q_rubyfpv_generic nor_split 10129234 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_rubyfpv_generic-nor-split.tgz
+nightly-20261231-fbfd428 ssc338q_rubyfpv_thinker_internal_wifi nor_split 10092988 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_rubyfpv_thinker_internal_wifi-nor-split.tgz
+nightly-20261231-fbfd428 ssc338q_ultimate_anjoy-mc800s nor_split 15944180 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_ultimate_anjoy-mc800s-nor-split.tgz
+nightly-20261231-fbfd428 ssc338q_waybeam_generic nor_split 9263812 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_waybeam_generic-nor-split.tgz
 nightly-20261231-fbfd428 ssc338q_wfbng nand 10517699 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/openipc.ssc338q-nand-wfbng.tgz
 nightly-20261231-fbfd428 ssc338q_wfbng nor_split 10505675 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/openipc.ssc338q-nor-wfbng-split.tgz
+nightly-20261231-fbfd428 ssc338q_wfbng_caddx-fly nor_split 10431292 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_wfbng_caddx-fly-nor-split.tgz
+nightly-20261231-fbfd428 ssc338q_wfbng_emax-wyvern-link nor_split 10385690 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_wfbng_emax-wyvern-link-nor-split.tgz
+nightly-20261231-fbfd428 ssc338q_wfbng_openipc-mario-aio nor_split 10451794 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_wfbng_openipc-mario-aio-nor-split.tgz
+nightly-20261231-fbfd428 ssc338q_wfbng_openipc-thinker-aio nor_split 10414914 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_wfbng_openipc-thinker-aio-nor-split.tgz
+nightly-20261231-fbfd428 ssc338q_wfbng_openipc-urllc-aio nor_split 10437662 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_wfbng_openipc-urllc-aio-nor-split.tgz
 nightly-20261231-fbfd428 ssc378qe_apfpv nor_split 9284653 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/openipc.ssc378qe-nor-apfpv-split.tgz
 nightly-20261231-fbfd428 ssc378qe_wfbng nor_split 8809005 https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/openipc.ssc378qe-nor-wfbng-split.tgz
 nightly-20261230-8fa511a ak3918av100_lite_oqo-icf001 nor_split 7485659 https://github.com/OpenIPC/builder/releases/download/nightly-20261230-8fa511a/ak3918av100_lite_oqo-icf001-nor-split.tgz

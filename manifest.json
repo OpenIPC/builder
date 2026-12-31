@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T23:43:22Z",
+  "generated_at": "2026-12-31T23:44:34Z",
   "channels": {
     "nightly": "nightly-20261231-fbfd428",
     "latest": "nightly-20261231-fbfd428"
@@ -785,6 +785,84 @@
           "nor_split": {
             "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc337_lite_tp-link-tapo-c110-v1-nor-split.tgz",
             "size": 7508696
+          }
+        },
+        "ssc337de_lite_zte-k543": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc337de_lite_zte-k543-nor-split.tgz",
+            "size": 7517958
+          }
+        },
+        "ssc337de_ultimate_foscam-x5": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc337de_ultimate_foscam-x5-nor-split.tgz",
+            "size": 8528271
+          }
+        },
+        "ssc338q_apfpv_greg-generic-bu-eu": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_apfpv_greg-generic-bu-eu-nor-split.tgz",
+            "size": 9421194
+          }
+        },
+        "ssc338q_apfpv_greg-generic-cu-eu": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_apfpv_greg-generic-cu-eu-nor-split.tgz",
+            "size": 9514748
+          }
+        },
+        "ssc338q_rubyfpv_generic": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_rubyfpv_generic-nor-split.tgz",
+            "size": 10129234
+          }
+        },
+        "ssc338q_rubyfpv_thinker_internal_wifi": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_rubyfpv_thinker_internal_wifi-nor-split.tgz",
+            "size": 10092988
+          }
+        },
+        "ssc338q_ultimate_anjoy-mc800s": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_ultimate_anjoy-mc800s-nor-split.tgz",
+            "size": 15944180
+          }
+        },
+        "ssc338q_waybeam_generic": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_waybeam_generic-nor-split.tgz",
+            "size": 9263812
+          }
+        },
+        "ssc338q_wfbng_caddx-fly": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_wfbng_caddx-fly-nor-split.tgz",
+            "size": 10431292
+          }
+        },
+        "ssc338q_wfbng_emax-wyvern-link": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_wfbng_emax-wyvern-link-nor-split.tgz",
+            "size": 10385690
+          }
+        },
+        "ssc338q_wfbng_openipc-mario-aio": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_wfbng_openipc-mario-aio-nor-split.tgz",
+            "size": 10451794
+          }
+        },
+        "ssc338q_wfbng_openipc-thinker-aio": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_wfbng_openipc-thinker-aio-nor-split.tgz",
+            "size": 10414914
+          }
+        },
+        "ssc338q_wfbng_openipc-urllc-aio": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_wfbng_openipc-urllc-aio-nor-split.tgz",
+            "size": 10437662
           }
         }
       }
