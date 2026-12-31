@@ -64,4 +64,11 @@ cli -s .video1.codec h264
 #
 cli -s .image.mirror true
 cli -s .image.flip true
+#
+# Motion detection: on by default. majestic leaves it off, so the camera emits
+# no ONVIF motion events at all -- HomeKit (HKSV), NVR motion recording and
+# ONVIF clients all see a camera that never moves. It runs on the ISP's MDBC
+# hardware engine (320x180 frames, ~3 MB), so the cost is small.
+#
+cli -s .motionDetect.enabled true
 exit 0
