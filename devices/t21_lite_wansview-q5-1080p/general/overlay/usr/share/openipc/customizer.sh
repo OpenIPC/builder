@@ -20,9 +20,9 @@ cli -s .nightMode.adcReadout true
 cli -s .nightMode.autoNightGain 10
 cli -s .video0.codec h264
 cli -s .audio.enabled true
-cli -s .audio.volume: 40
+cli -s .audio.volume 40
 cli -s .audio.outputEnabled true
-cli -s .audio.outputVolume: 30
+cli -s .audio.outputVolume 30
 cli -s .audio.speakerPinInvert true
 cli -s .audio.speakerPin 63
 cli -s .ptz.enabled true
