@@ -1,0 +1,11 @@
+# The generic image's USB Wi-Fi drivers for other dongles, and mac80211 under
+# them. This board's 8188fu.ko needs only cfg80211.
+/lib/modules/4.9.129/kernel/net/mac80211/mac80211.ko
+/lib/modules/4.9.129/kernel/drivers/staging/rtl8188eu/r8188eu.ko
+/lib/modules/4.9.129/kernel/drivers/net/wireless/mediatek/mt7601u/mt7601u.ko
+/lib/modules/4.9.129/kernel/drivers/net/wireless/realtek/rtlwifi/rtlwifi.ko
+/lib/modules/4.9.129/kernel/drivers/net/wireless/realtek/rtlwifi/rtl_usb.ko
+/lib/modules/4.9.129/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192c/rtl8192c-common.ko
+/lib/modules/4.9.129/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192cu/rtl8192cu.ko
+/lib/firmware/mt7601u.bin
+/lib/firmware/mediatek/mt7601u.bin

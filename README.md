@@ -150,6 +150,7 @@ XVI ISI-2010C            T31N         GC2053    -                NOR_8M    done
 Yeskamo NK02             HI3518EV200  SC2135    RTL8188EU_USB    NOR_8M    done, long first boot
 Yoton WS03               AK3918AV130  SC3B2AQ?  ATBM6132_USB     NOR_8M    testing: RAM boot only, wifi-ok (OpenIPC/firmware#2962), no sensor driver yet
 YuanCam DGK-423403       HI3518EV300  JXH62     RTL8188FU_USB    NOR_8M    research
+Yoosee SC-B3             FH8626V200   SC2336    RTL8188FU_USB    NOR_8M    testing, image not booted yet; run by hand from RAM: video-ok, wifi-ok, audio-ok, day/night-ok (SADC), pan/tilt-ok (gpiostep) (OpenIPC/firmware#3149)
 Zenointel SD-2N-4G       GK7205V510   MIS2009   EC200A_USB       NAND      done, pan/tilt (gpiostep), IR + white lamps
 ZMODO ZP-IBH15-S         HI3518CV100  JXH22     -                NOR_16M   testing, video-ok and ircut-ok by hand on stock-OpenIPC (owner), this image untested
 ZTE K540                 T31X         SC4336    ATBM6012B_USB    NOR_16M   done

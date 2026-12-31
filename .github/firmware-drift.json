@@ -568,6 +568,20 @@
       "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
     },
     {
+      "builder": "devices/fh8852v201_lite_yoosee-sc-b3/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-31",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/fh8852v201_lite_yoosee-sc-b3/general/overlay/etc/wireless/usb",
+      "firmware": "general/overlay/etc/wireless/usb",
+      "blob": "ebcb3a40b86cf2c7b2877e22be661bb8872c34bc",
+      "reconciled": "2026-12-31",
+      "note": "only the rtl8188fu-fh8852v201 arm: dwc2, then 8188fu, and waits for wlan0"
+    },
+    {
       "builder": "devices/xm530v200_lite_xm-x2-wq-bl/general/overlay/etc/modules",
       "firmware": "general/overlay/etc/modules",
       "blob": "4841de402a40bbabbe0924b7403409f42a350504",
