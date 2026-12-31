@@ -14,7 +14,17 @@ cli -s .isp.blkCnt 1
 cli -s .nightMode.irCutPin1 80
 cli -s .nightMode.irCutPin2 79
 cli -s .nightMode.backlightPin 49
+cli -s .nightMode.lightMonitor true
+cli -s .nightMode.adcReadout true
+cli -s .nightMode.minThreshold 800
+cli -s .nightMode.maxThreshold 1200
 cli -s .video0.codec h264
+cli -s .audio.enabled true
+cli -s .audio.volume 40
+cli -s .audio.outputEnabled true
+cli -s .audio.outputVolume 30
+cli -s .audio.speakerPinInvert true
+cli -s .audio.speakerPin 63
 #
 #
 # Set wlan device and credentials if need
@@ -28,5 +38,9 @@ fw_setenv wlandev rtl8188fu-generic
 #
 fw_setenv osmem 39M
 fw_setenv rmem 25M@0x2700000
+#
+fw_setenv ptz_control gpio
+fw_setenv ptz_gpio '81 82 51 53 77 76 75 78'
+fw_setenv ptz_caps 'pan tilt'
 #
 exit 0
