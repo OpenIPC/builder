@@ -3,11 +3,15 @@
 #
 # Preferred: /usr/sbin/slot-misc now, a self-contained helper that edits the
 # AvbABData at misc offset 2048 directly and needs no vendor binary and no
-# mounting of the stock slot. Fallback for a rootfs without the helper: run
-# the stock updateEngine in place from the read-only other slot, which only
-# works while that slot is still the stock vendor squashfs. No vendor file is
-# copied into the OpenIPC rootfs. An unmarked slot runs out of boot attempts
-# and U-Boot falls back to the other one, so every failure here is logged.
+# mounting of the stock slot. When the firmware also ships the common
+# /etc/init.d/S99slotmark hook, defer to it: that hook waits for sustained
+# majestic health before marking the slot, whereas this early script runs
+# before userspace is proven healthy. Fallback for a rootfs without the
+# helper: run the stock updateEngine in place from the read-only other slot,
+# which only works while that slot is still the stock vendor squashfs. No
+# vendor file is copied into the OpenIPC rootfs. An unmarked slot runs out of
+# boot attempts and U-Boot falls back to the other one, so every failure here
+# is logged.
 log() {
 	echo "S39slot: $1"
 	echo "<3>S39slot: $1" > /dev/kmsg 2>/dev/null
@@ -25,6 +29,8 @@ start)
 	esac
 
 	if [ -x /usr/sbin/slot-misc ]; then
+		# Common health-checked hook takes over when the firmware has it.
+		[ -x /etc/init.d/S99slotmark ] && exit 0
 		if /usr/sbin/slot-misc now; then
 			log "slot ${SUFFIX} marked successful via slot-misc"
 			exit 0
