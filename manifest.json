@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T23:44:34Z",
+  "generated_at": "2026-12-31T23:45:27Z",
   "channels": {
     "nightly": "nightly-20261231-fbfd428",
     "latest": "nightly-20261231-fbfd428"
@@ -863,6 +863,36 @@
           "nor_split": {
             "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_wfbng_openipc-urllc-aio-nor-split.tgz",
             "size": 10437662
+          }
+        },
+        "ssc338q_wfbng_runcam-wifilink": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc338q_wfbng_runcam-wifilink-nor-split.tgz",
+            "size": 10430583
+          }
+        },
+        "ssc359g_lite_anjoy-mc-d80": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc359g_lite_anjoy-mc-d80-nor-split.tgz",
+            "size": 8570147
+          }
+        },
+        "ssc377_lite_tp-link-tapo-c120": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc377_lite_tp-link-tapo-c120-nor-split.tgz",
+            "size": 7823718
+          }
+        },
+        "ssc377d_lite_anjoy-mc-l12d2": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc377d_lite_anjoy-mc-l12d2-nor-split.tgz",
+            "size": 7057484
+          }
+        },
+        "ssc377qe_wfbng_ccdcam-im50q01-tipoman": {
+          "nor_split": {
+            "url": "https://github.com/OpenIPC/builder/releases/download/nightly-20261231-fbfd428/ssc377qe_wfbng_ccdcam-im50q01-tipoman-nor-split.tgz",
+            "size": 10326507
           }
         }
       }
