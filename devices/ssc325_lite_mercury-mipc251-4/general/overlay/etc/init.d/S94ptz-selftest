@@ -1,0 +1,55 @@
+#!/bin/sh
+#
+# Mercury MIPC251-4 pan/tilt self-test: a small sweep at boot -- left, back,
+# right, back, then up, back, down, back -- for somebody watching the camera to
+# see that both axes turn. Off unless the owner asks for it:
+#
+#   fw_setenv ptz_selftest on
+#
+# Off by default because it has a price on every boot:
+# - majestic starts only after it, so video and recording begin about 10 s
+#   later (pan +/-20 and tilt +/-10 steps at 10 ms a micro-step).
+# - there are no end switches (ptz_limits is not set) and gpio-motors cannot
+#   see a stalled motor. A head parked closer to a mechanical stop than the
+#   sweep goes loses the outward steps but not the return, and ends up to 20
+#   pan / 10 tilt steps away from where it was aimed.
+#
+# S94, in the foreground: until S95majestic there is no webui, so no command
+# from the PTZ pad can land between a move and its return.
+#
+# The pins and the tilt inversion come from the U-Boot env (ptz_gpio,
+# ptz_invert) that customizer.sh sets. gpio-motors moves one axis at a time on
+# this 5-wire head, hence eight calls.
+
+GPIO_MOTORS=/usr/bin/gpio-motors
+
+move() {
+	$GPIO_MOTORS $1 $2 10 || {
+		logger -s -t ptz-selftest "gpio-motors $1 $2 failed - sweep stopped, the head may not be at its start"
+		return 1
+	}
+}
+
+case "$1" in
+	start)
+		[ "$(fw_printenv -n ptz_selftest 2>/dev/null)" = on ] || exit 0
+		[ -x $GPIO_MOTORS ] || exit 0
+		[ -n "$(fw_printenv -n ptz_gpio 2>/dev/null)$(fw_printenv -n gpio_motors 2>/dev/null)" ] || exit 0
+		move  20 0 || exit 0	# pan left
+		move -20 0 || exit 0	# back to centre
+		move -20 0 || exit 0	# pan right
+		move  20 0 || exit 0	# back to centre
+		move 0  10 || exit 0	# tilt up
+		move 0 -10 || exit 0	# back to centre
+		move 0 -10 || exit 0	# tilt down
+		move 0  10 || exit 0	# back to centre
+		;;
+
+	stop)
+		;;
+
+	*)
+		echo "Usage: $0 {start}"
+		exit 1
+		;;
+esac

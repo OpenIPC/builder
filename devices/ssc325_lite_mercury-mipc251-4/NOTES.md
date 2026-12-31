@@ -62,6 +62,41 @@ Removing both gain thresholds to go back to the exposure trigger does not work
 on this part: the camera enters night and never returns to day, with
 `isp_exptime 30016` us and `isp_exposureismax 0` in both states.
 
+## PTZ self-test
+
+`S94ptz-selftest` sweeps the head at boot: left, back, right, back
+(pan +20, -20, -20, +20), then up, back, down, back (tilt +10, -10, -10, +10),
+all at 10 ms a micro-step. 20 pan steps turn the picture about 20 degrees,
+eyeballed from the picture shift rather than measured. It is off by default;
+turn it on with
+
+    fw_setenv ptz_selftest on
+
+and off again with `fw_setenv ptz_selftest`.
+
+It is numbered S94 so it runs *before* S95majestic, and it runs in the
+foreground: until majestic is up there is no webui and no CGI (the PTZ pad
+calls `cgi-bin/j/ptz.cgi`), so no user command can land in the middle of the
+sweep. The price is that video and recording start about 10 s later.
+
+Somebody has to be watching the camera: `gpio-motors` cannot see a dead coil or
+a stalled motor and reports success for both. Only a call that fails outright
+stops the sweep, with a line in syslog under `ptz-selftest`.
+
+For the same reason the head returns to its start only if it was clear of the
+mechanical stops. Parked closer to one than the sweep goes, it loses the
+outward steps but not the return, and ends up to 20 pan / 10 tilt steps from
+where it was aimed.
+
+There are no end switches: `ptz_limits` is unset, and the one candidate pin a
+3-position GPIO scan turned up (GPIO 54: 0 at centre, 1 at every end on both
+axes) failed a longer read -- it flips 0/1 at random in every position, so it
+is a floating pin like the 82/83/85 the light-sensor hunt found. So the sweep
+is kept small on purpose and there is no homing.
+
+The pins and the tilt inversion come from the U-Boot env `customizer.sh` sets;
+with no env the script does nothing.
+
 ## Web UI PTZ
 
 The PTZ controls in the webui are not a setting: `cgi-bin/p/common.cgi` derives
