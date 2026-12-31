@@ -638,6 +638,20 @@
       "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
     },
     {
+      "builder": "devices/xm530v200_lite_xm-x6c-weq-sv6355/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-31",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
+      "builder": "devices/xm530v200_lite_xm-x6c-weq-sv6355/general/overlay/etc/wireless/usb",
+      "firmware": "general/overlay/etc/wireless/usb",
+      "blob": "ebcb3a40b86cf2c7b2877e22be661bb8872c34bc",
+      "reconciled": "2026-12-31",
+      "note": "only the ssv6x5x-xm530v200-x6c-weq arm: the vendor dwc2 + xm_usb0, then power pad 87 cycled as firmware's xm_v200_wifi does"
+    },
+    {
       "builder": "devices/xm530v200_lite_xm-x6-weq/general/overlay/etc/modules",
       "firmware": "general/overlay/etc/modules",
       "blob": "4841de402a40bbabbe0924b7403409f42a350504",
