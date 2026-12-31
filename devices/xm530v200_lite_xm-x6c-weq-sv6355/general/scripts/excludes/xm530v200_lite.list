@@ -1,0 +1,11 @@
+# open_dwc2 does not power the USB port on the X4C-WQ-BL, and Wi-Fi may be the only
+# way into this camera: load_xiongmai and /etc/wireless/usb use the vendor
+# dwc2.ko + xm_usb0.ko, as the stock firmware does.
+/lib/modules/3.10.103+/extra/open_dwc2.ko
+/lib/modules/3.10.103+/extra/open_xm_usb0.ko
+# ssv6x5x is a full-MAC driver: it needs cfg80211 alone.
+/lib/modules/3.10.103+/kernel/net/mac80211/mac80211.ko
+# USB Wi-Fi from the generic kernel config; this board has an SV6355.
+/lib/modules/3.10.103+/kernel/drivers/net/wireless/zd1201.ko
+# SDIO Wi-Fi host; this board's Wi-Fi is on USB.
+/lib/modules/3.10.103+/kernel/drivers/mmc/host/xm_v200_sdio_wifi.ko
