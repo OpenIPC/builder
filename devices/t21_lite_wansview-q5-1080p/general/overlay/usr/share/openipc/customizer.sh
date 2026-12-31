@@ -15,9 +15,9 @@ cli -s .nightMode.irCutPin1 80
 cli -s .nightMode.irCutPin2 79
 cli -s .nightMode.backlightPin 49
 cli -s .nightMode.lightMonitor true
-cli -s .nightMode.autoDayGain 5
 cli -s .nightMode.adcReadout true
-cli -s .nightMode.autoNightGain 10
+cli -s .nightMode.minThreshold 800
+cli -s .nightMode.maxThreshold 1200
 cli -s .video0.codec h264
 cli -s .audio.enabled true
 cli -s .audio.volume 40
@@ -25,7 +25,6 @@ cli -s .audio.outputEnabled true
 cli -s .audio.outputVolume 30
 cli -s .audio.speakerPinInvert true
 cli -s .audio.speakerPin 63
-cli -s .ptz.enabled true
 #
 #
 # Set wlan device and credentials if need
