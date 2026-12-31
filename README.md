@@ -138,7 +138,7 @@ XiongMai 7201V2_02M10    GK7201V200   SP2308    RTL8733BU_USB    NOR_16M   done,
 VStarcam C23S            HI3518EV200  OV2710    MT7601U_USB      NOR_16M   testing, video-ok, pan coils held off (pins known), tilt-no, ircut-ok, IR LEDs not switched by any SoC pin, local switch did not fire on the one unit checked (#255)
 VStarcam C8892WIP        HI3518EV200  AR0237    MT7601U_USB      NOR_16M   done
 VStarcam C8896WIP        GK7102C_A    GC2033    RTL8189ES_SDIO   NOR_8M    wip
-Wansview Q5 1080p        T21Z         OV2735B   RTL8188FU_USB    NOR_16M   in progress
+Wansview Q5 1080p        T21Z         OV2735B   RTL8188FU_USB    NOR_16M   done, video-ok, wifi-ok, pan/tilt-ok (gpio), day/night-ok, ir-ok, audio-ok
 Wansview Q5 2K           T31L         SC2336    ATBM6031_SDIO    NOR_8M    done
 Wyze V3 (WYZEC3B)        T31X         GC2053    RTL8189FS_SDIO   NOR_16M   done
 X-06S v2.2               T21          JXH62     RTL8188FU_USB    NOR_8M    in progress
