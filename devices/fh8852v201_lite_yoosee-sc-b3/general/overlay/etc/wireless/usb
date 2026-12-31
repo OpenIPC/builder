@@ -1,0 +1,19 @@
+#!/bin/sh
+
+# RTL8188FU (0bda:f179) on the internal USB port, powered from GPIO 47, which
+# the kernel's board file switches on. The USB host is a module, and nothing
+# else loads it.
+if [ "$1" = "rtl8188fu-fh8852v201" ]; then
+	modprobe dwc2 || exit 1
+	modprobe 8188fu || exit 1
+	i=0
+	while [ ! -e /sys/class/net/wlan0 ] && [ $i -lt 15 ]; do
+		sleep 1
+		i=$((i + 1))
+	done
+	# S40network falls back to the wired port only when this fails.
+	[ -e /sys/class/net/wlan0 ]
+	exit $?
+fi
+
+exit 1
