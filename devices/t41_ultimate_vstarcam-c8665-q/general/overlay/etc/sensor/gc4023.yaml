@@ -1,0 +1,8 @@
+sensor:
+  name: gc4023
+  # Vstarcam C8665-Q: GC4023 strapped to 7-bit address 0x21 (stock sinfo.ko);
+  # the generic yaml says 0x29.
+  address: 0x21
+  width: 2560
+  height: 1440
+  bus: i2c
