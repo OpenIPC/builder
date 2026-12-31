@@ -12,6 +12,11 @@
 #
 # Set custom majestic settings
 #
+# The sensor is mounted rotated 180 degrees on this board; mirror + flip
+# gives the normal image orientation.
+cli -s .image.mirror true
+cli -s .image.flip true
+#
 # IR-cut filter coil: GPIO 105 (3 B1, the DTS ircut-open pin) is the night
 # position, GPIO 104 (3 B0, ircut-close) is day. If day and night come out
 # reversed on the picture, swap the two.
