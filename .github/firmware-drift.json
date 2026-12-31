@@ -8,6 +8,13 @@
   ],
   "shadows": [
     {
+      "builder": "devices/ak3918ev200_lite_jortan-a03ak2h1n/general/overlay/etc/modules",
+      "firmware": "general/overlay/etc/modules",
+      "blob": "4841de402a40bbabbe0924b7403409f42a350504",
+      "reconciled": "2026-12-31",
+      "note": "firmware's list plus the gpiostep line with this board's pan/tilt pins"
+    },
+    {
       "builder": "devices/ak3918av100x_lite_juan-5523-w6-q/general/overlay/etc/modules",
       "firmware": "general/overlay/etc/modules",
       "blob": "4841de402a40bbabbe0924b7403409f42a350504",
