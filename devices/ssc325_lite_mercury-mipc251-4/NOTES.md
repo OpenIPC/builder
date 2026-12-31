@@ -64,22 +64,29 @@ on this part: the camera enters night and never returns to day, with
 
 ## PTZ self-test
 
-`S94ptz-selftest` sweeps the head on every boot: left, back, right, back
+`S94ptz-selftest` sweeps the head at boot: left, back, right, back
 (pan +20, -20, -20, +20), then up, back, down, back (tilt +10, -10, -10, +10),
-all at 10 ms a micro-step. Each direction goes out and back by the same number
-of steps, so the head ends where it started. 20 pan steps turn the picture
-about 20 degrees, eyeballed from the picture shift rather than measured; that
-is what the amplitude is sized on.
+all at 10 ms a micro-step. 20 pan steps turn the picture about 20 degrees,
+eyeballed from the picture shift rather than measured. It is off by default;
+turn it on with
+
+    fw_setenv ptz_selftest on
+
+and off again with `fw_setenv ptz_selftest`.
 
 It is numbered S94 so it runs *before* S95majestic, and it runs in the
 foreground: until majestic is up there is no webui and no CGI (the PTZ pad
 calls `cgi-bin/j/ptz.cgi`), so no user command can land in the middle of the
-sweep. That costs about 10 s of boot time, before the camera would have been
-streaming anyway. A `gpio-motors` call that fails stops the sweep and says so
--- the rest of the sequence could not bring the head back.
+sweep. The price is that video and recording start about 10 s later.
 
-Checked on the board: it runs from `/etc/init.d/S94ptz-selftest start` and
-again on every reboot.
+Somebody has to be watching the camera: `gpio-motors` cannot see a dead coil or
+a stalled motor and reports success for both. Only a call that fails outright
+stops the sweep, with a line in syslog under `ptz-selftest`.
+
+For the same reason the head returns to its start only if it was clear of the
+mechanical stops. Parked closer to one than the sweep goes, it loses the
+outward steps but not the return, and ends up to 20 pan / 10 tilt steps from
+where it was aimed.
 
 There are no end switches: `ptz_limits` is unset, and the one candidate pin a
 3-position GPIO scan turned up (GPIO 54: 0 at centre, 1 at every end on both
