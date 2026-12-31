@@ -58,6 +58,11 @@ cli -s .ptz.headCalibrate true
 #
 cli -s .nightMode.irLightPwmChannel pwm7@gpio12
 cli -s .nightMode.backlightPwmFreq 20000
+#
+# Motion detection: on by default (majestic leaves it off), so ONVIF/HomeKit
+# motion and motion-triggered recording work out of the box.
+#
+cli -s .motionDetect.enabled true
 
 (sleep 3 ; reboot -f) &
 
