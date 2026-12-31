@@ -167,7 +167,7 @@ XM X2-WQ2                XM530V200    ?         XM713G_USB       NOR_8M    new, 
 XM X4-WEQ                XM530V200    ?         SSV6158M_SDIO    NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
 XM X2S-WR-BL             XM530V200    ?         SSV6158M_SDIO    NOR_8M    wifi+sd-yes (clock phase 0), pan/tilt-yes (gpiostep), SC2336 (autodetected), 64 MB RAM
 XM X6C-WEQ               XM530V200    2xSC2336P ATBM6012B_USB    NOR_8M    new, untested on hardware
-XM X6C-WEQ SV6355        XM530V200    2xSC2331  SV6355_USB       NOR_8M    new, image untested on hardware; both lenses and the wifi driver ran under the stock firmware (openxiongmai#177), reset button, white lamp and speaker pins confirmed, IR-cut, IR lamp and pan/tilt pins from the X6C-WEQ not confirmed
+XM X6C-WEQ SV6355        XM530V200    2xSC2331  SV6355_USB       NOR_8M    new, image untested on hardware; both lenses and the wifi driver ran under the stock firmware (openxiongmai#177), pins confirmed there too
 XM X6-WEQ                XM530V200    ?         SSV6020_SDIO     NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware
 XM IPG-X6-WEQ2           XM530V200    MIS2009x3 SSV6020_SDIO     NOR_8M    testing, video-ok (fixed lens and one of the two moving ones at a time), wifi scan-ok (clock phase 0), ir+audio+sd-ok, pan/tilt-ok (gpiostep, calibrated)
 XM X3-WQ-B               XM533        ?         SSV6020_SDIO     NOR_8M    new, sensor not named by the stock firmware (autodetected), untested on hardware, pan/tilt via open_motor

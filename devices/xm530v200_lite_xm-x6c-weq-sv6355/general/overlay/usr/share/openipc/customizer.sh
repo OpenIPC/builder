@@ -18,8 +18,9 @@ fw_setenv sdio_pdn 86
 #
 # Set custom majestic settings
 #
-cli -s .nightMode.irCutPin1 78
-cli -s .nightMode.irCutPin2 76
+# majestic pulses irCutPin1 for night: the stock firmware pulses 76 then, 78 for day
+cli -s .nightMode.irCutPin1 76
+cli -s .nightMode.irCutPin2 78
 cli -s .nightMode.backlightPin 10
 cli -s .nightMode.whiteLightPin 11
 cli -s .nightMode.switchBy exposure
