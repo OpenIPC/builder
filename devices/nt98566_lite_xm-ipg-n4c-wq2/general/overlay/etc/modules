@@ -1,0 +1,2 @@
+vfat
+gpiostep pan_gpios=224,234,67,66 tilt_gpios=227,228,229,230
