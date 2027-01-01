@@ -24,6 +24,9 @@ cli -s .ptz.enabled true
 cli -s .ptz.actuator gpiostep
 cli -s .ptz.headPanLeft false
 cli -s .ptz.headTiltUp false
+cli -s .ptz.headPanTravel 1020
+cli -s .ptz.headTiltTravel 150
+cli -s .ptz.headCalibrate true
 fw_setenv ptz_control gpiostep
 fw_setenv ptz_caps 'pan tilt'
 
