@@ -18,7 +18,7 @@ https://openipc.org. There is no shared secret. The job needs
   gh release view "$BUILD_ID" --json assets > release.json
   push_build.py --source firmware --build-id nightly-20260925-230295e \
       --sha <40 hex> --built-at 2026-09-25T17:48:37Z --reports reports \
-      --release-json release.json --match '^openipc\..*\.tgz$' --aliases-root .
+      --release-json release.json --match '^openipc\\..*\\.tgz$' --aliases-root .
 
   push_build.py ... --out payload.json    assemble and write, do not send
 

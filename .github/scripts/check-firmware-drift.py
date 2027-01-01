@@ -506,7 +506,6 @@ def check(firmware, buildroot, config, repo_root=REPO_ROOT):
 def self_test():
     """Exercise the classifier on synthetic trees; no network, no clones."""
     import tempfile
-    import textwrap
     problems = []
 
     with tempfile.TemporaryDirectory() as tmp:
