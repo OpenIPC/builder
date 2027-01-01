@@ -24,14 +24,14 @@ fw_setenv sensor mis2003
 #cli -s .video0.codec h264
 #
 #
-# Set wlan device and credentials if need
+# Set wlan device, and credentials if need
 #
-#fw_setenv wlandev rda5995-generic
+fw_setenv wlandev rda5995-generic
 #fw_setenv wlanssid Router
 #fw_setenv wlanpass 12345678
 #
 #
 # reset gpio - 16
-# wifi gpio - 4
+# wifi gpio - 4, power, active low (muxes.sh)
 #
 exit 0
