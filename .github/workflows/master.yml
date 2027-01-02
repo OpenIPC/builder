@@ -401,6 +401,15 @@ jobs:
             exit 1
           fi
 
+      # builder.sh copies the device defconfig over firmware's, replacing the
+      # BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES line outright: a device that
+      # lists its own fragment silently drops firmware's board config. That is
+      # how gk7102ca_lite_393-2m-4g lost gk7102ca.lite.config and shipped a
+      # dead SD slot behind a green build. Reads the clone this job produced.
+      - name: Check the kernel fragments reached the build
+        if: env.NORFW || env.NORSPLIT || env.NANDFW
+        run: python3 .github/scripts/check-kernel-fragments.py --tree openipc --device "${{ matrix.platform }}"
+
       - name: Build size report
         if: env.NORFW || env.NORSPLIT || env.NANDFW || env.EMMCFW
         run: |
