@@ -774,6 +774,7 @@
     "BR2_PACKAGE_AUTONIGHT": "day/night switching for specific retail models",
     "BR2_PACKAGE_BWM_NG": "upstream Buildroot bandwidth monitor, FPV debugging",
     "BR2_PACKAGE_FFMPEG_OPENIPC": "only the waybeam/venc profiles need it",
+    "BR2_PACKAGE_HALD": "OpenIPC/firmware#3515: no firmware board has a button or a status LED in a gpio.conf (the package is in its NOT_BUILT), so only builder profiles that do enable it",
     "BR2_PACKAGE_HISILICON_OSDRV_HI3536DV100": "hi3536dv100 is a builder-only family",
     "BR2_PACKAGE_HOSTAPD": "upstream Buildroot; AP mode for the apfpv profiles",
     "BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_3_4": "upstream Buildroot; the 3.4 kernel families here",

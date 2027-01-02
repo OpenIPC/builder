@@ -45,5 +45,11 @@ cli -s .audio.codec aac
 cli -s .audio.outputEnabled true
 cli -s .audio.speakerPin 43
 cli -s .audio.speakerPinInvert false
+# Pan/tilt for the web interface and ONVIF. The pins are in /etc/modules, the
+# travel, directions and speeds in /etc/init.d/S31ptzhead.
+cli -s .ptz.enabled true
+cli -s .ptz.actuator gpiostep
+fw_setenv ptz_control gpiostep
+fw_setenv ptz_caps 'pan tilt'
 
 exit 0
