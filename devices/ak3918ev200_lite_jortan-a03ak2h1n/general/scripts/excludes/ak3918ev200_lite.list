@@ -1,0 +1,20 @@
+# MT7601U driver from the generic EV200 kernel config; this board has an RDA5995.
+/lib/modules/4.4.302/kernel/drivers/net/wireless/mediatek/mt7601u/mt7601u.ko
+# The staging RTL8188EU driver: this board has an RDA5995 (1e04:8888).
+/lib/modules/4.4.302/kernel/drivers/staging/rtl8188eu/r8188eu.ko
+# mac80211: rdawfmac needs cfg80211 alone, and rda5995-generic never loads it.
+/lib/modules/4.4.302/kernel/net/mac80211/mac80211.ko
+# Other EV200 sensor ISP tunings; this board carries only the SC1345.
+/etc/sensor/gc1004.conf
+/etc/sensor/gc1034.conf
+/etc/sensor/gc1054.conf
+/etc/sensor/jxh62.conf
+/etc/sensor/mis2006.conf
+/etc/sensor/sc1135.conf
+/etc/sensor/sc1145.conf
+/etc/sensor/sc1235.conf
+/etc/sensor/jxh63p.conf
+/etc/sensor/sc1346.conf
+/etc/sensor/sc2145h.conf
+/etc/sensor/sc2235p.conf
+/etc/sensor/sc2335.conf
