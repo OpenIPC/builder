@@ -1,0 +1,30 @@
+#!/bin/sh
+#
+# Pan/tilt head of the Zintronic IKPW430CMV2, described in majestic.yaml for
+# majestic-af's gpiostep actuator. On every boot, before majestic starts, each
+# ptz.head* key that is not set yet gets this camera's value. A key that is
+# already set (by the owner or by this script) is left alone.
+
+fill() {
+	[ -n "$(cli -g .ptz.$1 2>/dev/null)" ] || cli -s .ptz.$1 "$2"
+}
+
+case "$1" in
+	start)
+		# Travel from stop to stop in gpiostep steps (one step is one 8-phase
+		# cycle). Measured on the camera; the same as the stock firmware's
+		# pan_all and titl_all.
+		fill headPanTravel 430
+		fill headTiltTravel 145
+		# Positive steps turn the head right and up.
+		fill headPanLeft false
+		fill headTiltUp true
+		# Top speed in steps per second.
+		fill headPanSpeed 100
+		fill headTiltSpeed 100
+		# Seek both end stops once per boot and centre the head.
+		fill headCalibrate true
+		# headPanFrame and headTiltFrame (steps for one picture width and
+		# height) are not set, so tap-to-centre is approximate.
+		;;
+esac

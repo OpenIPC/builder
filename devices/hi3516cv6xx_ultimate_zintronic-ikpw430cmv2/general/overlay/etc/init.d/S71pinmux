@@ -1,0 +1,43 @@
+#!/bin/sh
+#
+# Re-apply the pinmux after the vendor modules and set up everything that
+# depends on it, before majestic starts.
+#
+# The vendor modules loaded by S70vendor (board type dmeb_qfn) reset the pad
+# of the Wi-Fi enable pin, so the Wi-Fi chip drops off the USB bus, and they
+# leave GPIO 9 (tilt motor) as an input if gpiostep was loaded before them.
+# That is why muxes.sh runs again here and why gpiostep is loaded here and not
+# from /etc/modules.
+
+case "$1" in
+  start|"")
+    [ -x /usr/share/openipc/muxes.sh ] && /usr/share/openipc/muxes.sh
+
+    # SD card: load the controller driver once the pads are set.
+    modprobe mmc_block 2>/dev/null
+    modprobe sdhcinebula 2>/dev/null
+
+    # Pan/tilt driver. It sets all eight motor pins as outputs when it loads.
+    modprobe gpiostep pan_gpios=49,51,48,50 tilt_gpios=9,63,62,6 2>/dev/null
+
+    if [ -n "$(fw_printenv -n wlandev 2>/dev/null)" ]; then
+      (
+        # Wait until the Wi-Fi chip is back on the bus (up to 30 s).
+        i=0
+        while [ ! -d /sys/class/net/wlan0 ] && [ $i -lt 30 ]; do sleep 1; i=$((i + 1)); done
+        [ -d /sys/class/net/wlan0 ] || exit 0
+        if [ -n "$(fw_printenv -n wlanssid 2>/dev/null)" ] || [ -s /etc/wlan.conf ]; then
+          ifdown wlan0 2>/dev/null
+          ifup wlan0
+        else
+          # No credentials yet: S40network does not start wlan0 then. Run a bare
+          # wpa_supplicant with a control socket, so the WebUI can scan for networks.
+          killall -q wpa_supplicant 2>/dev/null
+          ( umask 077; echo 'ctrl_interface=/var/run/wpa_supplicant' > /tmp/wpa_supplicant.conf )
+          wpa_supplicant -B -i wlan0 -D nl80211 -c /tmp/wpa_supplicant.conf
+        fi
+      ) >/dev/null 2>&1 &
+    fi
+    ;;
+esac
+exit 0

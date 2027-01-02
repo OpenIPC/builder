@@ -1,0 +1,18 @@
+#!/bin/sh
+# Wi-Fi profile for the Realtek RTL8733BU on USB (wlandev=rtl8733bu-ikpw430cmv2).
+set_gpio() {
+	[ "$2" -eq 1 ] && gpio set $1 || gpio clear $1
+	sleep 1
+}
+
+if [ "$1" = "rtl8733bu-ikpw430cmv2" ]; then
+	# Select the GPIO function of the enable pad (GPIO 61), then drive it low:
+	# the chip is enabled by a low level.
+	devmem 0x11130050 32 0x1005
+	set_gpio 61 0
+	sleep 2
+	modprobe 8733bu rtw_power_mgnt=0 rtw_ips_mode=0 rtw_enusbss=0
+	exit 0
+fi
+
+exit 1
