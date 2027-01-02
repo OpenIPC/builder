@@ -44,6 +44,7 @@ EYEPLUS AJ-GK7102C       GK7102C_A    OV9732    RDA5995_USB      NOR_8M    video
 Escam QF518              XM550        SC5332    ATBM603X_USB     NOR_8M    testing, video-ok, ircut-ok, irled-ok, speaker-ok, mic-ok, pan/tilt-ok, ethernet-ok
 Foscam X5                SSC337DE     GC4653    RTL8188FU_USB    NOR_16M   done
 GARUS GSL-5030X-30AP-NM  HI3516EV200  SC2315E?  -                NOR_8M    done
+G.Craftsman PS9X5D-M8S   SSC338Q      IMX415    -                NOR_16M   testing, video-ok, day/night-ok, pan/tilt/zoom/focus-ok (pelco-d ttyS2 57600), detection-pending
 G.Craftsman GCA50        T31ZX        GC4653    -                NOR_16M   done
 Ginzzu HK-428W           FH8856V100   JXK05     MT7601U_USB      NOR       testing, video-ok (OpenIPC/firmware#3269), wifi untested with this profile (OpenIPC/firmware#3270)
 EC37-T11                 T20L         SC2232    RTL8188FU_USB    MOR_16M   in progress
