@@ -1,0 +1,4 @@
+#!/bin/sh
+# After S70vendor, which loads hi_i2c
+[ "$1" = start ] && modprobe i2cstep
+exit 0

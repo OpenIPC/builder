@@ -1,0 +1,7 @@
+config BR2_PACKAGE_I2CSTEP
+	bool "i2cstep"
+	depends on BR2_LINUX_KERNEL
+	help
+	  Pan/tilt steppers on a PCA9535-style I2C expander, with end
+	  stops, on HiSilicon hi_i2c (Biltema 24-0430). Takes the same
+	  /dev/motorDev ioctl as gpiostep, so majestic-af drives it.
