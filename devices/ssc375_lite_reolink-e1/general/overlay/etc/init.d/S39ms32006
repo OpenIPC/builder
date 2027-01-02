@@ -1,0 +1,14 @@
+#!/bin/sh
+# Reolink E1: the MS32006 pan/tilt and IR-cut driver's reference clock on PWM6,
+# 14.4 MHz (the vendor's is 15): 6 counts of 86.4 MHz, half of them high. The
+# reolink-e1 device tree overlay sets the pin and the 86.4 MHz clock
+# (customizer.sh selects it).
+case "$1" in
+start)
+	echo 0 > /sys/class/pwm/pwmchip6/export 2>/dev/null
+	echo 70 > /sys/class/pwm/pwmchip6/pwm0/period
+	echo 35 > /sys/class/pwm/pwmchip6/pwm0/duty_cycle
+	echo 1 > /sys/class/pwm/pwmchip6/pwm0/enable
+	;;
+esac
+exit 0
