@@ -26,5 +26,14 @@ J10, at the curved edge of the main board, 115200 8N1, 3.3 V. Do not connect 3V3
 
 Up and down are swapped compared with `t21_lite_wansview-q5-1080p`, hence `ptz_invert tilt`. If they are the wrong way round on yours, clear it with `fw_setenv ptz_invert`.
 
+#### Status LED
+
+One two-colour LED, both colours active low: blue on GPIO 73, red on GPIO 72. `S39leds` shows red until `wlan0` is connected and has an address, then blue, and red again if the connection is lost. To keep it dark:
+
+```
+fw_setenv led_disabled 1
+/etc/init.d/S39leds restart
+```
+
 
 [logo]: https://openipc.org/assets/openipc-logo-black.svg

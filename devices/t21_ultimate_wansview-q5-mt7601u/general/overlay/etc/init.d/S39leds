@@ -1,0 +1,61 @@
+#!/bin/sh
+#
+# Two-colour status LED, both active low: blue on GPIO 73, red on GPIO 72.
+# Red from here until wlan0 is associated and has an address, then blue, and
+# back to red when the connection is lost. led_disabled=1 keeps both dark, as
+# on other OpenIPC cameras.
+
+BLUE=73
+RED=72
+GPIO=/sys/class/gpio
+PID=/var/run/leds.pid
+
+# $1: pin, $2: on or off. "high" and "low" set the level together with the
+# direction, so taking the pin over does not flash the LED.
+led() {
+	[ -d $GPIO/gpio$1 ] || echo $1 > $GPIO/export
+	[ "$2" = on ] && echo low > $GPIO/gpio$1/direction || echo high > $GPIO/gpio$1/direction
+}
+
+online() {
+	[ "$(cat /sys/class/net/wlan0/carrier 2>/dev/null)" = 1 ] &&
+		ip -4 addr show dev wlan0 2>/dev/null | grep -q "inet "
+}
+
+watch() {
+	was=
+	while true; do
+		online && now=blue || now=red
+		if [ "$now" != "$was" ]; then
+			[ "$now" = blue ] && { led $RED off; led $BLUE on; } || { led $BLUE off; led $RED on; }
+			was=$now
+		fi
+		sleep 3
+	done
+}
+
+stop() {
+	[ -f $PID ] && kill "$(cat $PID)" 2>/dev/null
+	rm -f $PID
+	led $RED off
+	led $BLUE off
+}
+
+case "$1" in
+	start)
+		stop
+		[ "$(fw_printenv -n led_disabled 2>/dev/null)" = 1 ] && exit 0
+		watch < /dev/null > /dev/null 2>&1 &
+		echo $! > $PID
+		;;
+	stop)
+		stop
+		;;
+	restart)
+		"$0" start
+		;;
+	*)
+		echo "Usage: $0 {start|stop|restart}"
+		exit 1
+		;;
+esac
