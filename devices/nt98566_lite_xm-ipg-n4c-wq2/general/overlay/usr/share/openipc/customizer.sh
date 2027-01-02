@@ -8,8 +8,6 @@ fw_setenv wlandev atbm603x-generic-usb
 #fw_setenv wlanssid Router
 #fw_setenv wlanpass 12345678
 
-cli -s .image.mirror true
-cli -s .image.flip true
 cli -s .nightMode.irCutPin1 225
 cli -s .nightMode.irCutSingleInvert true
 cli -s .nightMode.backlightPin 232
