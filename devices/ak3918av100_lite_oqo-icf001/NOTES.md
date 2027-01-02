@@ -28,7 +28,8 @@ id. The driver and the tuning therefore carry the mis4001 names
   `/etc/modules`, and the dongle enumerates as a hot-plug.
   `/etc/wireless/adapters` declares `rtl8733bu-oqo-icf001` as the only
   adapter of this board. The Network page therefore hides the generic arm
-  (this board has no pad) and the cellular arms (OpenIPC/majestic-webui#817).
+  (it does not raise GPIO 98) and the cellular arms
+  (OpenIPC/majestic-webui#817).
 - **Onboarding**: the `openipc-wifi-ap` setup AP (`OpenIPC_<last4mac>`,
   192.168.42.1) runs 900 s per power-up while the camera is unclaimed.
 - **Status LEDs**: red on GPIO 2, blue on GPIO 3, both active-high. The
