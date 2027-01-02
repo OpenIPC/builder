@@ -92,6 +92,7 @@ SIP K662C6S              HI3516CV610  IMX662    -                NOR_16M   testi
 Smartwares CIP-37210     HI3518EV200  OV9732    RTL8188FU_USB    NOR_16M   done
 Smartwares CIP-37210AT   T21N         JXF37     RTL8188FU_USB    NOR_16M   done
 Smitch 360 PTZ           HI3518EV300  JXF23     RTL8188FU_USB    NOR_16M   video-yes, wifi-yes, motors-no
+Sonoff GK-200MP2-B       GK7102C_A    GC2053    RTL8188FU_USB    NOR_8M    testing, video-ok, wifi-ok, pan/tilt-ok (gpiostep), day/night-ok (light sensor), ir-ok, mic-ok, speaker-ok
 SpezVision SVI-252B K202 HI3516CV200  IMX323    -                NOR_8M    done
 Switcam HS303 v1         HI3518EV200  JXF22     RTL8188FU_USB    NOR_16M   done
 Switcam HS303 v2         HI3518EV200  OV9732    RTL8188EU_USB    NOR_16M   done

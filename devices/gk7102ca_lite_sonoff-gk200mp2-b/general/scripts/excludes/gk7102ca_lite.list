@@ -1,0 +1,11 @@
+# Sensor tables of other boards. This camera has a GC2053 only.
+/etc/sensors/sc1135.bin
+/etc/sensors/gc1034.bin
+/etc/sensors/jxf37.bin
+/etc/sensors/jxf37_hw.bin
+/etc/sensors/ov9732.bin
+/etc/sensors/ov9732_hw.bin
+/etc/sensors/gc2033.bin
+/etc/sensors/gc2033_hw.bin
+/etc/sensors/mis2003.bin
+/etc/sensors/mis2003_hw.bin

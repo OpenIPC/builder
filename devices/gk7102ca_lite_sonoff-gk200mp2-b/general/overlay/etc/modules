@@ -1,0 +1,4 @@
+vfat
+exfat
+# Two 4-wire steppers on SoC GPIOs through a ULN2803A.
+gpiostep pan_gpios=28,27,5,4 tilt_gpios=32,31,13,11
