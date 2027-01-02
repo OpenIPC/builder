@@ -1,0 +1,4 @@
+# Moes P52: the ATBM6012B is on USB. The generic atbm603x arm would load the
+# driver and return without waiting for wlan0, and the board has no wired
+# port for S40network to fall back to. The Network page offers only this arm.
+atbm603x-ak3918av100-moes-p52

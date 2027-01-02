@@ -1,0 +1,41 @@
+#!/bin/sh
+#
+# Moes P52 pan/tilt head, for majestic-af's gpiostep actuator: the ptz.head*
+# keys of majestic.yaml. Every boot, before majestic starts, a key the file
+# does not hold yet is set to this board's value. A key already set, by this
+# script or by the camera's owner, is left alone.
+
+fill() {
+	[ -n "$(cli -g .ptz.$1 2>/dev/null)" ] || cli -s .ptz.$1 "$2"
+}
+
+case "$1" in
+	start)
+		# The coils are on GPIO (gpiostep pan_gpios=7,6,4,8
+		# tilt_gpios=10,9,5,11, see /etc/modules) -- the stock device tree's
+		# motor0 and motor1 pwm-pins. Neither the coil order within a motor
+		# nor which motor is pan and which is tilt has been seen on a P52:
+		# the dump does not tell the axes apart, and the travels argue the
+		# reverse of the /etc/modules line (motor1's 4096 steps a circle
+		# would be the pan, motor0's 512 the tilt). TODO(hardware): settle
+		# the axes, the coil order and the directions with gpiostep-ctl.
+		# No travel keys: no travel has been measured on this head (the Juan
+		# 5523-W6-Q's 1020/160 belong to another camera). At the schema
+		# default 0 the travel is "not known": no soft limits, no position
+		# and no calibration on that axis. TODO(hardware): count both travels
+		# on the camera, then set headPanTravel/headTiltTravel here.
+		# Calibration stays off: it drives each axis into its stops, and with
+		# the mapping and the travel unmeasured that seek would run a possibly
+		# wrong motor into an unknown stop on every boot. The schema default
+		# is false already; the key is set so it stays off on purpose.
+		fill headCalibrate false
+		# Pan at 125 steps/s (1 ms a micro-step), as on juan and appix; tilt
+		# keeps the head's own rate. Inherited, not measured: revisit it
+		# together with the travel.
+		fill headPanSpeed 125
+		# Direction keys (headPanLeft/headTiltUp) stay unset until the head's
+		# actual directions are seen on hardware; with the keys missing the
+		# WebUI's arrows may move the head the wrong way -- fix by setting
+		# them here or by hand, not by rewiring.
+		;;
+esac

@@ -1,0 +1,51 @@
+# Moes P52: the sensor is a SmartSens SC3336, driven by the osdrv package's
+# prebuilt sensor_sc3336.ko with the stock firmware's ISP tuning (this
+# profile's overlay /etc/sensor/isp_sc3336_mipi_2lane_av100.conf). What is
+# not part of the image are the sensor drivers and ISP tunings the family
+# image ships for other cameras: load_anyka modprobes each with check_id=1
+# when it cannot name the driver, and none of these can bind this chip, so
+# they are only rootfs size.
+#
+# Kernel module paths carry the kernel version the anyka-ak3918av100 branch
+# builds (4.4.282), the way the goke lists do. A kernel bump stales these
+# lines; rootfs_script reports stale entries at build time.
+
+# Sensor drivers the family image carries for other cameras. sensor_sc3336.ko
+# is this camera's and stays.
+/lib/modules/4.4.282/anyka/sensor_gc2063.ko
+/lib/modules/4.4.282/anyka/sensor_gc3003.ko
+/lib/modules/4.4.282/anyka/sensor_gc4653.ko
+/lib/modules/4.4.282/anyka/sensor_mis2008.ko
+/lib/modules/4.4.282/anyka/sensor_sc1346.ko
+/lib/modules/4.4.282/anyka/sensor_sc223a.ko
+/lib/modules/4.4.282/anyka/sensor_sc2336.ko
+/lib/modules/4.4.282/anyka/sensor_sc2336x.ko
+/lib/modules/4.4.282/anyka/sensor_sc401ai.ko
+/lib/modules/4.4.282/anyka/sensor_sc5238.ko
+
+# Their ISP tunings, ~190 kB each, installed to /etc/sensor.
+/etc/sensor/isp_gc3003_mipi_2lane_av100_hp.conf
+/etc/sensor/isp_gc4653_mipi_2lane_av100_hp.conf
+/etc/sensor/isp_sc2336_mipi_2lane_av100.conf
+/etc/sensor/isp_sc5238_mipi_2lane_av100_hp.conf
+
+# The anyka-opensdk-ak3918av100 package is not in this profile's defconfig
+# (it builds open_sensor_sc5336 and open_sensor_mis4001, neither of which
+# drives this camera's SC3336), so its modules are never built and need no
+# entries here.
+
+# Kernel modules nothing on this board loads: the ATBM6012B comb driver
+# carries its own mac80211 inside the module and needs only the kernel's
+# cfg80211, the board has no LTE modem, and no display.
+/lib/modules/4.4.282/kernel/net/mac80211/mac80211.ko
+/lib/modules/4.4.282/kernel/drivers/usb/serial/option.ko
+/lib/modules/4.4.282/kernel/drivers/usb/serial/usb_wwan.ko
+/lib/modules/4.4.282/kernel/drivers/usb/serial/usbserial.ko
+/lib/modules/4.4.282/kernel/drivers/video/fbdev/core/fb.ko
+/lib/modules/4.4.282/kernel/drivers/video/fbdev/core/fb_sys_fops.ko
+/lib/modules/4.4.282/kernel/drivers/video/fbdev/core/syscopyarea.ko
+/lib/modules/4.4.282/kernel/drivers/video/fbdev/core/sysfillrect.ko
+/lib/modules/4.4.282/kernel/drivers/video/fbdev/core/sysimgblt.ko
+/lib/modules/4.4.282/kernel/drivers/video/backlight/backlight.ko
+/lib/modules/4.4.282/kernel/drivers/video/backlight/generic_bl.ko
+/lib/modules/4.4.282/kernel/drivers/video/backlight/lcd.ko

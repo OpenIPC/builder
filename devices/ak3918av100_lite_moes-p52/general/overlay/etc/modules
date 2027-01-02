@@ -1,0 +1,11 @@
+vfat
+exfat
+# The pan/tilt steppers: GPIO numbers straight from the stock firmware's
+# device tree, motor0 pwm-pins <7 6 4 8> and motor1 pwm-pins <10 9 5 11>.
+# TODO(hardware): neither the coil order within a motor nor which motor is
+# pan and which is tilt is verified -- the stock vendor driver (ak_motor.ko)
+# clocked its own half-step tables, and gpiostep needs the four wires in its
+# pan/tilt order. Juan 5523-W6-Q's stock DTB lied about the order the same
+# way, and the working order there came from the driver's boot log. Correct
+# by measurement (gpiostep-ctl 10 0 3 moves the head).
+gpiostep pan_gpios=7,6,4,8 tilt_gpios=10,9,5,11
