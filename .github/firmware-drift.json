@@ -449,6 +449,13 @@
       "note": "device-local copy of a firmware file"
     },
     {
+      "builder": "devices/t21_ultimate_wansview-q5-mt7601u/br-ext-chip-ingenic/board/t21/t21.generic.config",
+      "firmware": "br-ext-chip-ingenic/board/t21/t21.generic.config",
+      "blob": "df3fd2fc05961522d07389fc39e84b1d43f1d331",
+      "reconciled": "2027-01-02",
+      "note": "same copy as t21_lite_wansview-q5-1080p: MMC1 off, its port C pins drive the motors and IR-cut"
+    },
+    {
       "builder": "devices/t23_lite_jooan-a6m-u/general/overlay/etc/rc.local",
       "firmware": "general/overlay/etc/rc.local",
       "blob": "1426ecbbba979c0005f2dd5e465fc75284d4c5b3",
